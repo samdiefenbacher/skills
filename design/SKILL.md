@@ -1,6 +1,6 @@
 ---
 name: design
-description: Sam's house design language for any UI he asks Claude to build or restyle, modeled on Raycast's marketing site (raycast.com/core-features/ai) — near-black canvas, white-at-opacity text hierarchy, Inter + JetBrains Mono eyebrows, glassy hairline-bordered surfaces, tactile light primary buttons, big-radius bento cards, product-UI "window" mockups, and a single restrained red accent. Use this skill whenever Sam asks to design, style, restyle, polish, or "make it look good" for a landing page, marketing site, web app, dashboard, settings page, pricing page, component, Artifact page, or Svelte/React/HTML UI — or says "Raycast style", "dark and sleek", "premium dark UI", or "use my design skill" — unless the project already has its own established design system he wants kept.
+description: Sam's house design language for any UI he asks Claude to build or restyle, modeled on Raycast's marketing site (raycast.com/core-features/ai) — near-black canvas, white-at-opacity text hierarchy, Inter + JetBrains Mono eyebrows, glassy hairline-bordered surfaces, tactile light primary buttons, sharp small-radius cards, product-UI "window" mockups, and a single restrained red accent. Use this skill whenever Sam asks to design, style, restyle, polish, or "make it look good" for a landing page, marketing site, web app, dashboard, settings page, pricing page, component, Artifact page, or Svelte/React/HTML UI — or says "Raycast style", "dark and sleek", "premium dark UI", or "use my design skill" — unless the project already has its own established design system he wants kept.
 ---
 
 # Design (Raycast-style design language)
@@ -18,7 +18,7 @@ A dark, quiet, precise aesthetic: the page is almost black, content is white at 
 | `references/tailwind.md` | Tailwind v3/v4 theme mapping and class recipes, for Tailwind projects (Svelte/React). |
 | `assets/example.html` | A complete reference page using every pattern. Open it to see the target look; copy sections from it. |
 
-## The seven rules
+## The eight rules
 
 1. **Near-black canvas, never pure black or gray.** Page `#07080A`. Cards sit on it as *layers*: `rgba(255,255,255,0.02–0.05)` fills or a 137° gradient `#111214 → #0C0D0F`. No mid-gray panels.
 2. **Hierarchy by white opacity, not by color.** Headings `#fff`, lead/body `rgba(255,255,255,.5)`, captions `.4`, disabled or inactive `.35`, labels `.6`. Never reach for colored text to create hierarchy.
@@ -27,6 +27,7 @@ A dark, quiet, precise aesthetic: the page is almost black, content is white at 
 5. **Inter, medium weight, tight tracking at size.** Display headings are weight 500 (not bold) with negative letter-spacing (−0.04em at 48px, −0.025em at 32px). Body is 400. Eyebrows are JetBrains Mono, 12px, uppercase, +0.12em, red.
 6. **Show the product.** Instead of stock imagery or icon grids, show real UI: a framed app window, a command palette, a list of rows, a chat bubble. These mockups *are* the illustrations. Fade them out at the edges with `mask-image`.
 7. **Generous, calm rhythm.** Sections are separated by 120–170px of empty space. Content is narrow: section intros center at ~450px wide, bento grids at ~1020px, the nav at 1204px. Let it breathe.
+8. **Sharp corners.** Radii stay small: 8px for the biggest cards, 6px for nav and panels, 4–5px for buttons, inputs and chips, 2–3px for rows and tags. Nothing fully round except avatars and dots. Use the `--r-*` tokens; never reintroduce 16–30px rounding.
 
 ## Workflow
 
@@ -40,11 +41,11 @@ A dark, quiet, precise aesthetic: the page is almost black, content is white at 
 ## Page skeleton (marketing / landing)
 
 ```
-[Floating glass nav: 1204px max, 16px radius, sticky, 12px from top]
+[Floating glass nav: 1204px max, 6px radius, sticky, 12px from top]
 [Hero: centered H1 48px (2 lines max) → lead 16–18px @.5 → primary button → mono fine print @.4]
 [Hero visual: app window mock on dark abstract art, wide (1060–1204px), soft shadow]
 [Chip row: example prompts/use-cases, first chip active]
-[Bento: 2-col grid of 30px-radius cards, each = mini mockup + H3 + 1–2 line description]
+[Bento: 2-col grid of 8px-radius cards, each = mini mockup + H3 + 1–2 line description]
 [Feature section ×N: eyebrow (mono, red) → H2 32px → lead @.5; alternate centered and two-column text/visual]
 [Privacy/trust: 2×2 small cards]
 [Pricing: segmented toggle → 3 cards, middle one elevated + lighter gradient]
@@ -52,7 +53,7 @@ A dark, quiet, precise aesthetic: the page is almost black, content is white at 
 [Ambient red diagonal glow → footer: 6 link columns + newsletter row]
 ```
 
-For **apps and dashboards** (not marketing): use the same tokens, but drop the big section gaps. The app shell *is* the "window mock": 240px sidebar with 13px items (selected = `rgba(255,255,255,.1)`, radius 4–6px), toolbar row, content area on `#07080A` or the window gradient, cards at radius 10–16px. Put a command bar (⌘K/Ctrl K) at the top center. Show kbd hints next to actions.
+For **apps and dashboards** (not marketing): use the same tokens, but drop the big section gaps. The app shell *is* the "window mock": 240px sidebar with 13px items (selected = `rgba(255,255,255,.1)`, radius 2–3px), toolbar row, content area on `#07080A` or the window gradient, cards at radius 5–8px. Put a command bar (⌘K/Ctrl K) at the top center. Show kbd hints next to actions.
 
 ## Type scale
 
@@ -97,6 +98,7 @@ On mobile (<640px): H1 36px, H2 26px, lead 16px. Keep the tracking ratios.
 - [ ] No gradient text, gradient buttons, or gradient borders anywhere; at most one gradient on the page, in background art only.
 - [ ] At least one real product mockup (window, palette, rows) instead of generic imagery.
 - [ ] Section spacing ≥120px on desktop; content widths follow 450 / 700 / 1060 / 1204.
+- [ ] Corners are sharp: no radius above 8px (except circles), using the `--r-*` tokens.
 - [ ] Hover states: background/border/color transitions at 150ms; press = `translateY(1px)` at 100ms.
 - [ ] Works at 375px wide: nav collapses, bento becomes 1 column, no horizontal scroll.
 - [ ] Focus rings are visible: `0 0 0 2px #07080A, 0 0 0 4px rgba(255,99,99,.6)`.

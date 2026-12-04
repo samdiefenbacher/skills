@@ -20,8 +20,8 @@ Use this in Tailwind projects instead of hand-writing CSS. Keep `tokens.css` var
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px;
-  --radius-xl: 16px; --radius-2xl: 30px;
+  --radius-xs: 2px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 5px;
+  --radius-xl: 6px; --radius-2xl: 8px;
 
   --text-display: 48px;  --text-display--line-height: 1.05; --text-display--letter-spacing: -0.04em; --text-display--font-weight: 500;
   --text-section: 32px;  --text-section--line-height: 1.2;  --text-section--letter-spacing: -0.025em; --text-section--font-weight: 500;
@@ -43,7 +43,7 @@ export default {
     extend: {
       colors: { bg: '#07080a', accent: '#ff6363', info: '#56c2ff', 'gray-1': '#9c9c9d', 'gray-2': '#6a6b6c', 'line-solid': '#2f3031' },
       fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], mono: ['"JetBrains Mono"', 'ui-monospace'] },
-      borderRadius: { xs: '4px', sm: '6px', md: '8px', lg: '10px', xl: '16px', '2xl': '30px' },
+      borderRadius: { xs: '2px', sm: '3px', md: '4px', lg: '5px', xl: '6px', '2xl': '8px' },
       fontSize: {
         display: ['48px', { lineHeight: '1.05', letterSpacing: '-0.04em', fontWeight: '500' }],
         section: ['32px', { lineHeight: '1.2', letterSpacing: '-0.025em', fontWeight: '500' }],
@@ -76,7 +76,7 @@ export default {
 | Ghost button | `inline-flex h-[30px] items-center gap-1 rounded-md bg-white/10 px-2 text-sm text-white/75 hover:bg-white/15 hover:text-white` |
 | Chip | `inline-flex h-[30px] items-center gap-1.5 rounded-lg pl-1.5 pr-2.5 text-sm text-white/35 shadow-chip aria-pressed:bg-white/[.07] aria-pressed:text-white/90` |
 | Bento card | `rounded-2xl border border-white/[.04] bg-white/[.02] p-6` |
-| Row | `flex items-center gap-3 rounded-[15px] border border-white/[.04] bg-white/[.03] px-5 py-4` |
+| Row | `flex items-center gap-3 rounded-[5px] border border-white/[.04] bg-white/[.03] px-5 py-4` |
 | Panel | `rounded-xl border border-line-solid bg-[linear-gradient(137deg,#111214_4.87%,#0c0d0f_75.88%)]` |
 | Raised panel | `rounded-xl border border-line-solid shadow-hl bg-[linear-gradient(137deg,#222326_4.87%,#151619_75.88%)]` |
 | Glass nav | `sticky top-3 mx-auto max-w-[1204px] rounded-xl border border-white/[.06] bg-[linear-gradient(137deg,rgba(17,18,20,.75)_4.87%,rgba(12,13,15,.9)_75.88%)] px-8 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,.15)] backdrop-blur-[5px]` |
