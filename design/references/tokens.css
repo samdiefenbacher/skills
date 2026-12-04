@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Design tokens: Raycast-style dark design language
+   Measured from raycast.com/core-features/ai (Dec 2026).
+   Fonts: Inter 400/500/600 + JetBrains Mono 500
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* --- Canvas & surfaces --------------------------------------------- */
+  --bg: #07080a;                                   /* page */
+  --surface-1: rgba(255, 255, 255, 0.02);          /* bento card */
+  --surface-2: rgba(255, 255, 255, 0.03);          /* row / list item */
+  --surface-3: rgba(255, 255, 255, 0.05);          /* input, chat bubble */
+  --surface-hover: rgba(255, 255, 255, 0.07);      /* chip active, hover */
+  --surface-selected: rgba(255, 255, 255, 0.10);   /* selected list row, ghost button */
+  --panel: linear-gradient(137deg, #111214 4.87%, #0c0d0f 75.88%);          /* large panel */
+  --panel-raised: linear-gradient(137deg, #222326 4.87%, #151619 75.88%);   /* featured panel */
+  --panel-glass: linear-gradient(137deg, rgba(17,18,20,.75) 4.87%, rgba(12,13,15,.9) 75.88%); /* nav */
+  --window: linear-gradient(rgba(38,38,38,.96), rgba(30,30,30,.96));       /* app-window mock */
+
+  /* --- Borders -------------------------------------------------------- */
+  --line-faint: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.08);
+  --line-solid: #2f3031;                           /* pricing card edge */
+
+  /* --- Text (white at opacity) --------------------------------------- */
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.9);   /* active chip label */
+  --text-label: rgba(255, 255, 255, 0.6);/* sidebar group label, kbd */
+  --text-body: rgba(255, 255, 255, 0.5);/* lead + body copy */
+  --text-muted: rgba(255, 255, 255, 0.4);/* captions, meta, fine print */
+  --text-faint: rgba(255, 255, 255, 0.35);/* inactive chip */
+  --gray-1: #9c9c9d;                     /* solid gray text (pricing) */
+  --gray-2: #6a6b6c;                     /* strikethrough, FAQ subtitle */
+
+  /* --- Accent --------------------------------------------------------- */
+  --accent: #ff6363;                     /* eyebrows, focal state */
+  --accent-glow: rgba(255, 73, 57, 0.25);/* focal glow */
+  --accent-deep: #c8102e;                /* ambient art */
+  --info: #56c2ff;                       /* "New" badge only */
+  --on-light: #2f3031;                   /* text on light primary button */
+
+  /* --- Type ----------------------------------------------------------- */
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- Radii ---------------------------------------------------------- */
+  --r-xs: 4px;    /* list row, tag, input inside window */
+  --r-sm: 6px;    /* kbd */
+  --r-md: 8px;    /* buttons, inputs, window */
+  --r-lg: 10px;   /* chips, small cards */
+  --r-xl: 16px;   /* nav, panels, pricing */
+  --r-row: 15px;  /* rows inside bento */
+  --r-2xl: 30px;  /* bento card */
+  --r-pill: 999px;
+
+  /* --- Spacing scale -------------------------------------------------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-14: 56px; --s-16: 64px;
+  --section-gap: clamp(96px, 12vw, 168px);
+
+  /* --- Widths --------------------------------------------------------- */
+  --w-intro: 450px;
+  --w-faq: 700px;
+  --w-content: 1060px;
+  --w-nav: 1204px;
+
+  /* --- Shadows / materials ------------------------------------------- */
+  --hl-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --hl-top-strong: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  --shadow-window: 0 12px 24px 6px rgba(0, 0, 0, 0.2);
+  --shadow-popover: 0 0 20px rgba(0, 0, 0, 0.25);
+  --shadow-btn-primary:
+    0 0 0 2px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(255, 255, 255, 0.19),
+    inset 0 -1px 0.4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0.4px #fff;
+  --shadow-btn-secondary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --shadow-chip:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 0 10px rgba(255, 255, 255, 0.024);
+  --shadow-tile:
+    0 1px 4px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 0, 0, 0.33),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-tile-focus:
+    0 4px 40px 15px rgba(8, 9, 11, 0.9),
+    0 0 100px 20px var(--accent-glow),
+    0 1px 4px rgba(0, 0, 0, 0.4),
+    inset 0 0 15px 2px var(--accent-glow),
+    inset 0 0 0 1px rgba(255, 99, 99, 0.45);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(255, 99, 99, 0.6);
+
+  /* --- Motion --------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+
+  color-scheme: dark;
+}
+
+/* Optional light variant (the reference is dark-only; use only where light is required, e.g. Artifacts) */
+:root[data-theme="light"] {
+  --bg: #f7f7f8;
+  --surface-1: rgba(0, 0, 0, 0.02);
+  --surface-2: rgba(0, 0, 0, 0.03);
+  --surface-3: rgba(0, 0, 0, 0.04);
+  --surface-hover: rgba(0, 0, 0, 0.05);
+  --surface-selected: rgba(0, 0, 0, 0.07);
+  --panel: linear-gradient(137deg, #ffffff 4.87%, #f3f3f5 75.88%);
+  --panel-raised: linear-gradient(137deg, #ffffff 4.87%, #ececef 75.88%);
+  --panel-glass: linear-gradient(137deg, rgba(255,255,255,.8) 4.87%, rgba(247,247,248,.9) 75.88%);
+  --window: linear-gradient(#ffffff, #f4f4f5);
+  --line-faint: rgba(0, 0, 0, 0.05);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.11);
+  --line-solid: #dedee0;
+  --text: #0b0c0e;
+  --text-2: rgba(11, 12, 14, 0.9);
+  --text-label: rgba(11, 12, 14, 0.65);
+  --text-body: rgba(11, 12, 14, 0.6);
+  --text-muted: rgba(11, 12, 14, 0.5);
+  --text-faint: rgba(11, 12, 14, 0.4);
+  --gray-1: #6a6b6c;
+  --gray-2: #9c9c9d;
+  --accent: #e5484d;
+  --hl-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --hl-top-strong: inset 0 1px 0 #fff;
+  --shadow-window: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-btn-primary: 0 1px 2px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.15);
+  --shadow-btn-secondary: 0 0 0 1px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-chip: inset 0 0 0 0.5px rgba(0,0,0,.12);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(229, 72, 77, 0.5);
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 var(--font-sans);
+  font-feature-settings: "cv11", "ss01";   /* Inter: single-storey a, open digits */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: rgba(255, 99, 99, 0.35); color: #fff; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+.h1 { font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.04em; margin: 0; }
+.h2 { font-size: 32px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em; margin: 0; }
+.h3 { font-size: 16px; line-height: 1.5; font-weight: 500; letter-spacing: -0.015em; margin: 0; }
+.lead { font-size: 18px; line-height: 1.5; letter-spacing: 0.01em; color: var(--text-body); margin: 0; }
+.body { font-size: 16px; line-height: 1.5; color: var(--text-body); margin: 0; }
+.small { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+.meta { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-muted); }
+.eyebrow {
+  font: 500 12px/16px var(--font-mono);
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+}
+.mono-fine { font: 500 13px/1 var(--font-mono); color: var(--text-muted); }
+@media (max-width: 640px) {
+  .h1 { font-size: 36px; }
+  .h2 { font-size: 26px; }
+  .lead { font-size: 16px; }
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.container { width: 100%; max-width: var(--w-content); margin-inline: auto; padding-inline: 20px; }
+.section { padding-block: calc(var(--section-gap) / 2); }
+.intro { max-width: var(--w-intro); margin-inline: auto; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+@media (max-width: 760px) { .bento { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ==========================================================================
+   Components (see components.md for usage)
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 8px 12px; border: 0; border-radius: var(--r-md);
+  font: 500 14px/16px var(--font-sans); letter-spacing: 0.2px; cursor: pointer;
+  transition: background-color var(--t-fast), box-shadow var(--t-fast) ease-in-out, color var(--t-fast), transform 100ms;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #e6e6e6; color: var(--on-light); box-shadow: var(--shadow-btn-primary); }
+.btn-primary:hover { background: #fff; }
+.btn-secondary {
+  background: linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.1));
+  color: var(--text); box-shadow: var(--shadow-btn-secondary);
+}
+.btn-secondary:hover { background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.14)); }
+.btn-ghost {
+  height: 30px; padding: 6px 8px; background: var(--surface-selected); color: rgba(255,255,255,.75);
+  font-weight: 400;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.14); color: #fff; }
+:root[data-theme="light"] .btn-primary { background: #111214; color: #fff; }
+:root[data-theme="light"] .btn-primary:hover { background: #000; }
+:root[data-theme="light"] .btn-ghost { color: var(--text-body); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 1px 10px 1px 6px;
+  border: 0; border-radius: var(--r-lg); background: transparent; box-shadow: var(--shadow-chip);
+  font: 400 14px/20px var(--font-sans); color: var(--text-faint); cursor: pointer;
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+.chip:hover { color: var(--text-body); }
+.chip[aria-pressed="true"], .chip.is-active { background: var(--surface-hover); color: var(--text-2); }
+
+.card {
+  background: var(--surface-1); border-radius: var(--r-2xl); padding: 24px;
+  border: 1px solid var(--line-faint);
+}
+.panel { background: var(--panel); border: 1px solid var(--line-solid); border-radius: var(--r-xl); }
+.panel-raised { background: var(--panel-raised); border: 1px solid var(--line-solid); border-radius: var(--r-xl); box-shadow: var(--hl-top); }
+.row {
+  display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+  background: var(--surface-2); border: 1px solid var(--line-faint); border-radius: var(--r-row);
+}
+.row-title { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; }
+
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px;
+  padding: 0 4px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+  font: 400 11px/1 var(--font-sans); color: var(--text-label);
+}
+.badge-new {
+  display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: var(--r-pill);
+  font: 500 10px/13px var(--font-sans); letter-spacing: 0.2px; color: var(--info);
+  background: rgba(86, 194, 255, .12); box-shadow: inset 0 0 0 1px rgba(86, 194, 255, .25);
+}
+.input {
+  height: 42px; padding: 8px 12px; border-radius: var(--r-md);
+  background: var(--surface-3); border: 1px solid var(--line); color: var(--text);
+  font: 400 14px/1 var(--font-sans);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+.input::placeholder { color: var(--text-muted); }
+.input:hover { border-color: var(--line-strong); }
+
+.segmented {
+  display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.04); border: 1px solid var(--line);
+}
+.segmented button {
+  height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent;
+  font: 500 14px/1 var(--font-sans); color: var(--gray-1); cursor: pointer;
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+.segmented button[aria-pressed="true"] { background: rgba(255,255,255,.09); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+
+.window {
+  background: var(--window); border-radius: var(--r-md); box-shadow: var(--shadow-window), inset 0 0 0 1px rgba(255,255,255,.06);
+  overflow: hidden; font-size: 13px;
+}
+.fade-bottom { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--t-med) ease-out, transform var(--t-med) ease-out; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
