@@ -1,0 +1,35 @@
+# Skills
+
+Claude Code skills by Sam Diefenbacher. Each folder is one self-contained skill: a `SKILL.md` plus any references and assets it needs.
+
+| Skill | What it does |
+|---|---|
+| [`design/`](design/) | A dark, precise UI design language modeled on Raycast's marketing site: near-black canvas, white-at-opacity type hierarchy, glassy hairline surfaces, tactile buttons, bento cards, product-UI mockups, and one restrained red accent. Ships with CSS tokens, component recipes, a Tailwind mapping, and a full example page. |
+
+## Install
+
+Claude Code loads skills from `~/.claude/skills/<name>/`. Link a skill folder there so edits in this repo go live right away.
+
+**Windows (PowerShell):**
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\design" -Target "$HOME\Documents\GitHub\skills\design"
+```
+
+**macOS / Linux:**
+
+```bash
+ln -s ~/Documents/GitHub/skills/design ~/.claude/skills/design
+```
+
+Or copy the folder instead of linking it.
+
+## Adding a skill
+
+1. Create `<skill-name>/SKILL.md` with `name` and `description` frontmatter. The description decides when Claude uses the skill, so list the trigger phrases.
+2. Put long material in `<skill-name>/references/` and files to copy in `<skill-name>/assets/`. Keep `SKILL.md` short.
+3. Link it into `~/.claude/skills/` (see above), add a row to the table, and commit.
+
+## Notes
+
+The `design` skill borrows Raycast's visual *language* (spacing, materials, type scale). It does not include Raycast's name, logo, copy, or artwork, and it tells Claude never to use them.
