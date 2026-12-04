@@ -78,6 +78,8 @@ On mobile (<640px): H1 36px, H2 26px, lead 16px. Keep the tracking ratios.
 - Don't use pure `#000`, flat `#1a1a1a` panels, or visible gray borders like `#333` at full opacity.
 - Don't bold headings (700+). 500 is the display weight; 600 only for prices and FAQ questions.
 - Don't use colorful gradients, purple/blue "AI" glows, or emoji as decoration.
+- **Don't put gradients on text or UI.** No gradient-filled headings, numbers, stats, step numbers, badges, borders, or buttons. Multi-color gradient text is the #1 tell of AI-generated design. Text is solid white at a token opacity, or solid accent for one or two small things. A gradient may live in at most **one** place per page, and only in ambient art (a hero backdrop or glow), never in type or controls.
+- Don't stack accents. If a project wants a second brand color, use it as a flat color in one role (e.g. the primary button), not blended with the first.
 - Don't give every card the red glow. One focal glow per view.
 - Don't use drop shadows on dark cards for elevation; use lighter fills plus hairlines. Big soft shadows are only for floating windows and popovers.
 - Don't center long paragraphs; center only short intros (2 lines max).
@@ -92,6 +94,7 @@ On mobile (<640px): H1 36px, H2 26px, lead 16px. Keep the tracking ratios.
 - [ ] Cards have a hairline border, a translucent fill, and (for raised ones) a top inset highlight.
 - [ ] Primary CTA is the light tactile button (`#E6E6E6`, dark text, 4-layer shadow). Only one per view.
 - [ ] Red appears in ≤3 places per screen.
+- [ ] No gradient text, gradient buttons, or gradient borders anywhere; at most one gradient on the page, in background art only.
 - [ ] At least one real product mockup (window, palette, rows) instead of generic imagery.
 - [ ] Section spacing ≥120px on desktop; content widths follow 450 / 700 / 1060 / 1204.
 - [ ] Hover states: background/border/color transitions at 150ms; press = `translateY(1px)` at 100ms.
