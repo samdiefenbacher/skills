@@ -11,6 +11,23 @@ Tools: `get_studio_state`, `start_stop_play`, `execute_luau` (datamodel `Client`
 - Don't edit the place to make a shot work, for example by moving parts or spawning props. Film the real game. If a
   shot needs game changes, ask.
 
+## Black recordings
+If the 3D view records black (only the core UI is visible), the Studio window is minimized and Studio skips the 3D
+render. Restore it without stealing focus, then record again:
+```powershell
+Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);'
+Get-Process RobloxStudioBeta | ? { $_.MainWindowHandle -ne 0 -and [W.U]::IsIconic($_.MainWindowHandle) } | % { [W.U]::ShowWindow($_.MainWindowHandle, 4) }
+```
+Always check a frame of the first clip before recording the rest.
+
+## Shots that worked
+- **Rising crane:** start at the ground outside the tower, circle and rise while looking up the central axis. This
+  shows the whole build in 3 s and makes a great hook.
+- **Character climbing:** move the character to the bottom of a path, `Humanoid:MoveTo(top)`, and follow from
+  behind and to the side, slightly low. The pet following along adds life.
+- **HUD flex:** use the default camera with the HUD on, then zoom in on the currency bar in the edit.
+- **Boss close-up:** a slow orbit, then crop and zoom on the boss in the edit.
+
 ## What `video_capture` gives you (measured Dec 2026)
 - An MP4 at Studio's viewport size (for example 1616x1088). It records about **15 fps** with variable frame timing,
   plus game audio. The path is in the stop result under `artifacts.video`, inside

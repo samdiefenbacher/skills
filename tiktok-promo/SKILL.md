@@ -42,9 +42,32 @@ Read `references/hooks-and-captions.md` when writing hooks/captions or picking a
 - Copy raw clips out of temp folders into the project's `promo/<slug>/raw/` straight away; capture
   temp folders get cleaned up.
 
-## 3. Cut with `scripts/make_tiktok.py`
+## 3. Edit with Remotion (the default; this is what Sam loved)
 
-Write a `cut.json` (format in the script's docstring) and run:
+Animated titles are what make the video. Plain burned-in captions look cheap. Edit in Remotion, starting from
+`assets/remotion/Composition.tsx`. That's the "stairs to Pluto" short Sam called "SOO GOOD", and it has the
+building blocks:
+- `PopTitle`: big outlined words that spring in one at a time, with key words in colour.
+- `Clip`: a landscape gameplay clip filling the 9:16 frame, with a crop offset, a slow zoom and a punch-in on each cut.
+- `StepCosts`: floating "-$" numbers. `CashCounter`: a number that climbs through the suffix names to the
+  real total, inside a dark panel.
+- `EndCard`: the game icon, the name, and "play free on Roblox".
+
+Setup: `npx -y create-video@latest --yes --blank --no-tailwind <name>` in `promo/`, then `npm install`,
+`npx remotion add @remotion/google-fonts`. Replace `src/Composition.tsx` with the template, and put the clips in
+`public/raw/` and the icon in `public/`. Use the game's own UI font for the titles (Fredoka for Space Tower).
+
+Loop: check frames with `npx remotion still <Comp> out/stills/f<N>.jpg --frame=<N> --scale=0.25` across every
+shot, and tile them into one sheet to look at. Fix the framing (subject cut off, title over a busy area, zoom off
+target), then render with `npx remotion render <Comp> out/<slug>.mp4 --codec=h264 --crf=18`.
+
+Shape that worked (19 s): 6 shots of ~3 s each. Hook title on shot 1. One short title per shot, at the top
+(y≈260). One "number go up" moment. A payoff line ("for now."). An end card.
+
+## 3b. Quick cut with `scripts/make_tiktok.py` (fallback)
+
+Use this for a fast draft or a plain cut without Node. Write a `cut.json` (format in the script's docstring)
+and run:
 
 ```bash
 python <skill-dir>/scripts/make_tiktok.py promo/<slug>/cut.json --sheet
