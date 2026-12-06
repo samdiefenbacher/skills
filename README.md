@@ -5,6 +5,7 @@ Claude Code skills by Sam Diefenbacher. Each folder is one self-contained skill:
 | Skill | What it does |
 |---|---|
 | [`design/`](design/) | A dark, precise UI design language modeled on Raycast's marketing site: near-black canvas, white-at-opacity type hierarchy, glassy hairline surfaces, tactile buttons, bento cards, product-UI mockups, and one restrained red accent. Ships with CSS tokens, component recipes, a Tailwind mapping, and a full example page. |
+| [`tiktok-promo/`](tiktok-promo/) | Plan, record and edit vertical promo videos (TikTok, Shorts, Reels) for a game or app: hook templates, Roblox Studio capture with a scripted camera, and an ffmpeg script that cuts clips into a captioned 1080x1920 MP4. Needs ffmpeg and Python. |
 
 ## Install
 
