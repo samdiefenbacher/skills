@@ -1,0 +1,756 @@
+<title>Design Skill Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=UnifrakturMaguntia&family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@600&family=Cinzel:wght@500&family=Jacquard+24&family=Gloock&family=Bodoni+Moda:ital,wght@1,500&family=Hanken+Grotesk&family=Instrument+Sans&family=Newsreader&family=Archivo&family=Geist&family=Spectral&family=IBM+Plex+Sans&family=Albert+Sans&family=Schibsted+Grotesk&display=swap">
+<style>
+/* Design lab: a neutral graphite workbench so the ten specimens carry all the color. Single deliberate dark theme. */
+:root {
+  color-scheme: dark;
+  --bg: #0B0B0C;
+  --panel: #121214;
+  --panel-2: #18181B;
+  --line: rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.14);
+  --fg: #EDEDEF;
+  --fg-2: rgba(237,237,239,.62);
+  --fg-3: rgba(237,237,239,.42);
+  --accent: #FF6363;
+  --love: #FF6363;
+  --like: #E6E6E6;
+  --ok: #5FD38D;
+  --bad: #E5484D;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r-sm: 3px; --r-md: 5px; --r-lg: 8px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--fg); }
+body { font: 400 14px/1.5 var(--font-ui); -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.wrap { max-width: 1480px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 40px); }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; flex-wrap: wrap; padding-block: 10px; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.brand span { color: var(--fg-3); }
+.views { display: inline-flex; padding: 3px; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); }
+.views button { border: 0; background: transparent; padding: 6px 12px; border-radius: var(--r-sm); color: var(--fg-2); font-weight: 500; font-size: 13px; transition: background .15s, color .15s; }
+.views button:hover { color: var(--fg); }
+.views button[aria-selected="true"] { background: rgba(255,255,255,.1); color: var(--fg); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.progress { display: flex; align-items: center; gap: 10px; color: var(--fg-2); font-size: 13px; }
+.progress .bar { width: 90px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.progress .bar i { display: block; height: 100%; width: 0; background: var(--fg); transition: width .3s var(--ease); }
+.save-state { color: var(--fg-3); font-size: 12px; min-width: 0; }
+.save-state[data-kind="error"] { color: var(--bad); }
+
+/* ---------- intro ---------- */
+.intro { padding-block: 56px 32px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.intro h1 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.02; font-weight: 500; letter-spacing: -.04em; text-wrap: balance; }
+.intro h1 em { font-style: normal; color: var(--fg-3); }
+.intro .eyebrow { color: var(--accent); }
+.intro p { margin: 0; color: var(--fg-2); font-size: 15px; max-width: 58ch; }
+.steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--fg-2); }
+.steps li b { color: var(--fg); font-weight: 500; }
+.steps .k { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); padding-top: 3px; }
+
+/* ---------- filters ---------- */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 20px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--fg-2); padding: 5px 10px; border-radius: var(--r-sm); font-size: 12.5px; font-weight: 500; transition: border-color .15s, color .15s, background .15s; }
+.chip:hover { color: var(--fg); border-color: var(--line-2); }
+.chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.filters .sep { width: 1px; height: 18px; background: var(--line); margin-inline: 4px; }
+
+/* ---------- gallery ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; padding-bottom: 80px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: border-color .15s; }
+.card:hover { border-color: var(--line-2); }
+.card[data-verdict="love"] { border-color: color-mix(in srgb, var(--love) 55%, transparent); }
+.card[hidden] { display: none !important; }
+.thumb { display: block; width: 100%; padding: 0; border: 0; background: #000; position: relative; }
+.frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #050505; }
+.frame-wrap iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; transform: scale(var(--s, .3)); pointer-events: none; background: #fff; }
+.thumb .open { position: absolute; right: 10px; bottom: 10px; z-index: 2; background: rgba(10,10,11,.82); border: 1px solid var(--line-2); padding: 5px 9px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.thumb:hover .open, .thumb:focus-visible .open { opacity: 1; transform: none; }
+.meta { padding: 16px 18px 18px; display: grid; gap: 12px; }
+.meta-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.num { font-family: var(--font-mono); font-size: 12px; color: var(--fg-3); }
+.meta h3 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -.015em; }
+.tagline { margin: 0; color: var(--fg-2); font-size: 13.5px; }
+.badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; border: 1px solid var(--line-2); color: var(--fg-2); }
+.badge.control { border-color: var(--accent); color: var(--accent); }
+.gothic { display: inline-flex; gap: 3px; align-items: center; margin-left: auto; color: var(--fg-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.gothic i { width: 7px; height: 12px; border: 1px solid var(--fg-3); border-radius: 1px; }
+.gothic i.on { background: var(--fg); border-color: var(--fg); }
+.specimen { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel-2); min-width: 0; }
+.specimen .aa { font-size: 34px; line-height: 1; min-width: 52px; text-align: center; }
+.specimen .names { display: grid; min-width: 0; }
+.specimen .names b { font-weight: 500; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.specimen .names span { color: var(--fg-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swatches { display: flex; margin-left: auto; flex-shrink: 0; }
+.swatches i { width: 16px; height: 28px; border: 1px solid rgba(255,255,255,.12); margin-left: -1px; }
+.swatches i:first-child { border-radius: 2px 0 0 2px; }
+.swatches i:last-child { border-radius: 0 2px 2px 0; }
+
+.verdicts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.verdicts button { border: 1px solid var(--line); background: transparent; color: var(--fg-2); padding: 7px 0; border-radius: var(--r-md); font-size: 12.5px; font-weight: 500; transition: background .15s, color .15s, border-color .15s; }
+.verdicts button:hover { color: var(--fg); border-color: var(--line-2); background: rgba(255,255,255,.03); }
+.verdicts button:active { transform: translateY(1px); }
+.verdicts button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.verdicts button[data-v="love"][aria-pressed="true"] { background: var(--love); border-color: var(--love); color: #1a0505; }
+.verdicts button[data-v="no"][aria-pressed="true"] { background: transparent; color: var(--bad); border-color: var(--bad); }
+.note-peek { margin: 0; font-size: 12.5px; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- viewer ---------- */
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; grid-template-rows: auto 1fr; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.viewer[hidden] { display: none !important; }
+.vbar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.vbar .title { display: flex; align-items: baseline; gap: 10px; min-width: 0; margin-right: auto; }
+.vbar .title h2 { margin: 0; font-size: 16px; font-weight: 500; white-space: nowrap; }
+.iconbtn { border: 1px solid var(--line); background: var(--panel); border-radius: var(--r-md); height: 32px; min-width: 32px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--fg-2); font-size: 13px; font-weight: 500; text-decoration: none; transition: color .15s, border-color .15s; }
+.iconbtn:hover { color: var(--fg); border-color: var(--line-2); }
+.iconbtn svg { width: 14px; height: 14px; }
+.vbody { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+.stage-col { display: grid; grid-template-rows: auto 1fr; min-height: 0; min-width: 0; border-right: 1px solid var(--line); }
+.jumps { display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.jumps .chip { white-space: nowrap; }
+.stage { position: relative; overflow: hidden; background: repeating-linear-gradient(45deg, #0d0d0f 0 10px, #0f0f11 10px 20px); min-height: 0; }
+.stage .device { position: absolute; left: 50%; top: 0; transform-origin: top center; border: 0; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line-2); }
+.stage.mobile .device { top: 20px; border-radius: 24px; }
+
+.panel { overflow-y: auto; padding: 20px; display: grid; gap: 22px; align-content: start; }
+.panel h4 { margin: 0 0 10px; font-size: 11px; color: var(--fg-3); }
+.spec { display: grid; grid-template-columns: 92px 1fr; gap: 7px 12px; margin: 0; font-size: 13px; }
+.spec dt { color: var(--fg-3); }
+.spec dd { margin: 0; color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
+.spec .pal { display: flex; gap: 4px; flex-wrap: wrap; }
+.spec .pal i { width: 18px; height: 18px; border-radius: 2px; border: 1px solid rgba(255,255,255,.15); }
+.direction { margin: 0; color: var(--fg-2); font-size: 13px; }
+.aspects { display: grid; gap: 6px; }
+.aspect { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; font-size: 13px; }
+.aspect span { color: var(--fg-2); }
+.aspect button { border: 1px solid var(--line); background: transparent; border-radius: var(--r-sm); padding: 3px 10px; font-size: 12px; color: var(--fg-3); transition: all .15s; }
+.aspect button:hover { color: var(--fg); border-color: var(--line-2); }
+.aspect button[data-a="1"][aria-pressed="true"] { color: var(--ok); border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.aspect button[data-a="-1"][aria-pressed="true"] { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+textarea { width: 100%; min-height: 120px; resize: vertical; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; line-height: 1.5; font-size: 13.5px; transition: border-color .15s; }
+textarea:focus { outline: none; border-color: var(--line-2); box-shadow: 0 0 0 3px rgba(255,255,255,.04); }
+textarea::placeholder { color: var(--fg-3); }
+.hint { font-size: 12px; color: var(--fg-3); margin: 6px 0 0; }
+kbd { font-family: var(--font-mono); font-size: 10.5px; padding: 1px 5px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 3px; color: var(--fg-2); }
+
+/* ---------- compare ---------- */
+.compare-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 28px 18px; }
+.compare-head h2 { margin: 0 auto 0 0; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.cgrid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); padding-bottom: 80px; }
+.cgrid.mobile { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ccell { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; min-width: 0; }
+.ccell[data-best="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ccell header { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.ccell header b { font-weight: 500; font-size: 13.5px; margin-right: auto; }
+.ccell .frame-wrap { aspect-ratio: 16 / 9; }
+.cgrid.mobile .ccell .frame-wrap { aspect-ratio: 390 / 720; }
+.ccell .frame-wrap iframe { pointer-events: auto; }
+.best { border: 1px solid var(--line); background: transparent; color: var(--fg-3); padding: 3px 9px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500; transition: all .15s; }
+.best:hover { color: var(--fg); border-color: var(--line-2); }
+.best[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a0505; }
+.ccell .zoom { border: 0; background: transparent; color: var(--fg-3); font-size: 12px; padding: 3px 4px; }
+.ccell .zoom:hover { color: var(--fg); }
+
+/* ---------- summary ---------- */
+.summary { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; padding-block: 28px 80px; align-items: start; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; min-width: 0; }
+.box h3 { margin: 0 0 4px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+.box > p { margin: 0 0 16px; color: var(--fg-2); font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--fg-3); font-size: 11px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 0 8px 10px; white-space: nowrap; }
+td { padding: 9px 8px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+td.n { color: var(--fg-3); font-family: var(--font-mono); font-size: 12px; }
+td button.linkish { border: 0; background: none; padding: 0; font-weight: 500; color: var(--fg); }
+td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 11.5px; font-weight: 500; border: 1px solid var(--line-2); color: var(--fg-2); }
+.pill.love { background: var(--love); border-color: var(--love); color: #1a0505; }
+.pill.like { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.pill.no { color: var(--bad); border-color: var(--bad); }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.dots i.p { background: var(--ok); }
+.dots i.m { background: var(--bad); }
+.signals { display: grid; gap: 12px; }
+.signal { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.signal:last-child { border-bottom: 0; padding-bottom: 0; }
+.signal b { font-weight: 500; }
+.signal span { color: var(--fg-2); font-size: 13px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pick { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; display: grid; gap: 2px; }
+.pick small { color: var(--fg-3); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.pick b { font-weight: 500; }
+.pick.empty b { color: var(--fg-3); font-weight: 400; }
+.stack { display: grid; gap: 20px; }
+
+.empty-state { padding: 40px 20px; text-align: center; color: var(--fg-3); }
+
+@media (max-width: 1000px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 36px 24px; }
+  .summary { grid-template-columns: 1fr; }
+  .vbody { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .stage-col { border-right: 0; border-bottom: 1px solid var(--line); }
+  .panel { max-height: 42vh; }
+}
+@media (max-width: 560px) {
+  .progress .bar { display: none; }
+  .vbar .hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>Design Skill Lab</b><span class="mono">Round 1</span></div>
+    <div class="views" role="tablist" aria-label="View">
+      <button role="tab" id="tab-gallery" data-view="gallery" aria-selected="true">Gallery</button>
+      <button role="tab" id="tab-compare" data-view="compare" aria-selected="false">Compare</button>
+      <button role="tab" id="tab-summary" data-view="summary" aria-selected="false">Summary</button>
+    </div>
+    <div class="progress"><span id="progress-label">0 of 10 rated</span><span class="bar"><i id="progress-bar"></i></span></div>
+    <span class="save-state" id="save-state" aria-live="polite">Connecting…</span>
+  </div>
+</header>
+
+<main>
+  <section id="view-gallery" class="view">
+    <div class="wrap intro">
+      <div>
+        <span class="mono eyebrow">Nocturne · one brief, ten directions</span>
+        <h1>Ten takes on one landing page. <em>Pick what feels like you.</em></h1>
+      </div>
+      <div style="display:grid;gap:16px">
+        <p>Every page has the same product, copy and sections: nav, hero, features, a full component sheet, a data table, pricing, FAQ. Only the design changes, so differences in type, color, shape and material are easy to see. 01 is the control: the design skill exactly as written today.</p>
+        <ol class="steps">
+          <li><span class="k">1</span><span><b>Open each page</b> and scroll it at desktop and mobile size.</span></li>
+          <li><span class="k">2</span><span><b>Give it a verdict</b> and mark which parts work: type, color, shape, material.</span></li>
+          <li><span class="k">3</span><span><b>Use Compare</b> to see the same section across all ten and star the best one.</span></li>
+          <li><span class="k">4</span><span><b>Tell Claude</b> "read my design lab", and it pulls your ratings from here to rewrite the skill.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="Filter">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="dark" aria-pressed="false">Dark</button>
+        <button class="chip" data-filter="light" aria-pressed="false">Light</button>
+        <button class="chip" data-filter="gothic" aria-pressed="false">Gothic 2+</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="chip" data-filter="unrated" aria-pressed="false">Unrated</button>
+        <button class="chip" data-filter="liked" aria-pressed="false">Loved + liked</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="view-compare" class="view" hidden>
+    <div class="wrap">
+      <div class="compare-head">
+        <h2>Compare one section across all ten</h2>
+        <div class="views" role="group" aria-label="Device" id="compare-device">
+          <button data-device="desktop" aria-selected="true">Desktop</button>
+          <button data-device="mobile" aria-selected="false">Mobile</button>
+        </div>
+      </div>
+      <div class="filters" id="compare-sections" role="group" aria-label="Section"></div>
+      <div class="cgrid" id="cgrid"></div>
+    </div>
+  </section>
+
+  <section id="view-summary" class="view" hidden>
+    <div class="wrap summary">
+      <div class="stack">
+        <div class="box">
+          <h3>Ranking</h3>
+          <p>Sorted by verdict. Dots are the parts you marked: green kept, red dropped.</p>
+          <div class="tablewrap"><table id="rank-table"></table></div>
+        </div>
+        <div class="box">
+          <h3>Best of each section</h3>
+          <p>Starred in Compare. These become component recipes in the skill.</p>
+          <div class="picks" id="picks"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>What your ratings say</h3>
+          <p>Worked out from the variables behind each page you rated.</p>
+          <div class="signals" id="signals"></div>
+        </div>
+        <div class="box">
+          <h3>Overall notes</h3>
+          <p>Anything that cuts across pages: "more like 03's headings with 05's density".</p>
+          <label for="global-notes" class="mono" style="color:var(--fg-3);display:block;margin-bottom:8px">Notes for the next round</label>
+          <textarea id="global-notes" placeholder="What should round 2 explore?"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <div class="vbar">
+    <div class="title"><span class="num" id="v-num">01</span><h2 id="v-title">Control</h2><span class="badge hide-sm" id="v-theme">dark</span></div>
+    <div class="views" role="group" aria-label="Device" id="v-device">
+      <button data-device="desktop" aria-selected="true">Desktop</button>
+      <button data-device="mobile" aria-selected="false">Mobile</button>
+    </div>
+    <a class="iconbtn hide-sm" id="v-newtab" href="v01.html" target="_blank" rel="noopener">Open alone
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9"/></svg></a>
+    <button class="iconbtn" id="v-prev" aria-label="Previous page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="iconbtn" id="v-next" aria-label="Next page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+    <button class="iconbtn" id="v-close" aria-label="Close viewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button>
+  </div>
+  <div class="vbody">
+    <div class="stage-col">
+      <div class="jumps" id="v-jumps" aria-label="Jump to section"></div>
+      <div class="stage" id="v-stage"><iframe class="device" id="v-frame" title="Design preview"></iframe></div>
+    </div>
+    <aside class="panel" id="v-panel">
+      <div>
+        <h4 class="mono">Verdict</h4>
+        <div class="verdicts" id="v-verdicts"></div>
+        <p class="hint">Keys: <kbd>1</kbd> love <kbd>2</kbd> like <kbd>3</kbd> meh <kbd>4</kbd> no · <kbd>←</kbd> <kbd>→</kbd> pages</p>
+      </div>
+      <div>
+        <h4 class="mono">Which parts work</h4>
+        <div class="aspects" id="v-aspects"></div>
+      </div>
+      <div>
+        <label for="v-notes"><h4 class="mono">Notes</h4></label>
+        <textarea id="v-notes" placeholder="What do you like or hate here? Be specific: the H1, the buttons, the table rows…"></textarea>
+      </div>
+      <div>
+        <h4 class="mono">Variables</h4>
+        <dl class="spec" id="v-spec"></dl>
+      </div>
+      <div>
+        <h4 class="mono">Direction</h4>
+        <p class="direction" id="v-direction"></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SPECS = [{"id":"v01","name":"Control","tagline":"The design skill exactly as written today","gothic":0,"theme":"dark","display":"Inter","body":"Inter","mono":"JetBrains Mono","palette":["#07080A","#111214","#FFFFFF","#FF6363","#56C2FF"],"radius":"2–8px (sharp)","material":"Translucent glass layers, hairlines + top highlight","density":"Airy (120–170px sections)","layout":"Centered intros, bento grid, app-window hero","motion":"Minimal: 150ms hovers, press nudge","accentUse":"One red accent, ≤3 per screen","brief":"CONTROL GROUP. Follow ../design/SKILL.md and its references (tokens.css, components.md, assets/example.html) to the letter. Do not add any idea that isn't in the skill. This is the baseline everything else is compared against."},{"id":"v02","name":"Vigil","tagline":"The control's materials with a blackletter headline voice","gothic":2,"theme":"dark","display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#08080A","#121216","#F4F1EC","#D94A38","#8C8A86"],"radius":"2–6px (sharp)","material":"Same glass layers + hairlines as the control","density":"Airy","layout":"Same skeleton as the control","motion":"Minimal, plus a slow ember glow behind the hero","accentUse":"Ember red, restrained","brief":"Isolate the typography variable. Keep the control's near-black glass system (hairline borders, inset top highlights, tactile light primary button, bento, sharp radii) but swap the voice: Grenze Gotisch for H1/H2 and the wordmark only (weights 500-700, slightly tighter tracking, large sizes), Hanken Grotesk for everything else, Fragment Mono for eyebrows/meta. Text is a warm off-white (#F4F1EC) at opacities. Accent shifts to ember (#D94A38). Show how a gothic display face feels on an otherwise modern, precise SaaS page."},{"id":"v03","name":"Reliquary","tagline":"Warm umber dark, high-contrast serif, gilded hairlines","gothic":1,"theme":"dark","display":"Cormorant Garamond","body":"Instrument Sans","mono":"DM Mono","palette":["#0F0C0A","#1A1511","#EDE4D6","#C8A45D","#6E5F4E"],"radius":"0–2px","material":"Flat surfaces, thin gold rules, no glass","density":"Airy, editorial","layout":"Asymmetric editorial grid: big left-aligned headings, offset columns, numbered margins","motion":"Slow, elegant fades and a line-draw on rules","accentUse":"Antique gold for rules, numerals and one CTA","brief":"A dark luxury-editorial take, like a museum or an old bookbinder gone digital. Cormorant Garamond at large display sizes (use light 300 and italic 400 for contrast within headlines), Instrument Sans for UI and body, DM Mono for labels. Warm umber canvas (not cold black). Gold (#C8A45D) appears as 1px rules, small caps labels, and the primary button. Left-aligned, asymmetric layouts with generous margins. Cards are defined by rules, not boxes."},{"id":"v04","name":"Vellum","tagline":"Illuminated manuscript meets modern product page","gothic":3,"theme":"light","display":"UnifrakturMaguntia","body":"Newsreader","mono":"IBM Plex Mono","palette":["#F2ECE1","#E8DFCF","#1A1612","#A8281C","#2F4A3A"],"radius":"0px","material":"Paper: subtle grain texture (SVG noise), ink rules, double borders","density":"Medium, book-like","layout":"Manuscript: two-column text, drop caps, marginalia notes, rubricated headings","motion":"Almost none; ink-like underline on hover","accentUse":"Rubric red for initials, headings' first letters, key buttons","brief":"The most gothic variant. A light parchment page (#F2ECE1) with real blackletter: UnifrakturMaguntia for the wordmark, H1 and large section titles ONLY (never body, never buttons). Newsreader serif for body (readable, 17-18px), IBM Plex Mono for data/table/code. Rubric red (#A8281C) on drop caps and the first letter of headings, like a manuscript. Marginalia: small side notes in the margins on desktop. Paper grain via inline SVG feTurbulence. Buttons are ink-black rectangles with paper text, or outlined double-rule boxes. Still a working modern product page: the app mockup is a clean UI drawn as if printed on the page."},{"id":"v05","name":"Monolith","tagline":"Brutalist industrial: condensed grotesque, hard edges, signal orange","gothic":0,"theme":"dark","display":"Big Shoulders Display","body":"Archivo","mono":"Space Mono","palette":["#0D0D0D","#1A1A1A","#F2F2F2","#FF5A1F","#3A3A3A"],"radius":"0px","material":"Flat, 2px solid borders, hard offset shadows (6px 6px 0)","density":"Dense, packed grid","layout":"Visible grid lines, giant condensed headings edge to edge, index numbers, spec-sheet blocks","motion":"Snappy: instant state changes, marquee ticker for logos","accentUse":"Signal orange as blocks and highlights, used boldly","brief":"Industrial/brutalist, like a control panel or a shipping manifest. Big Shoulders Display at weight 800-900, uppercase, huge (clamp up to ~140px) for headlines; Archivo for body; Space Mono for labels, numbers and table. Visible 1px grid lines dividing the page into cells. Buttons are flat rectangles with 2px borders and a hard 4-6px offset shadow that collapses on press. Orange (#FF5A1F) is used as solid fill blocks, not glows. Dense: tight section spacing (64-80px), info-rich. Logos run in a marquee."},{"id":"v06","name":"Nightglass","tagline":"Soft, rounded, frosted glass over a midnight aurora","gothic":0,"theme":"dark","display":"Bricolage Grotesque","body":"Geist","mono":"Geist Mono","palette":["#070A14","#0E1426","#EAF2FF","#8BE9FF","#B79CFF"],"radius":"14–28px (round)","material":"Heavy backdrop-blur frosted glass, inner glow borders","density":"Airy","layout":"Centered, floating cards over an ambient aurora background","motion":"Rich: slow aurora drift (canvas or CSS), cards tilt slightly on hover, spring easing","accentUse":"Ice cyan primary + soft lilac secondary, in glows","brief":"The opposite of the control on shape and material: very rounded (cards 24-28px, buttons pill/14px), heavy frosted glass (backdrop-filter blur 20-30px, rgba fills, 1px light inner borders), an animated aurora gradient in the background (cyan/lilac/deep blue, soft). Bricolage Grotesque for display (use its optical size, weight 600-700), Geist for body, Geist Mono for labels. Spring-like hover motion. This variant tests whether Sam prefers soft/round/glowy vs the control's sharp/flat."},{"id":"v07","name":"Requiem","tagline":"Cathedral symmetry: inscribed capitals, bone and crimson","gothic":2,"theme":"dark","display":"Cinzel","body":"Spectral","mono":"Courier Prime","palette":["#0B0809","#1A0D10","#E9E1D3","#9E1B2A","#5A4A44"],"radius":"2–3px","material":"Deep crimson-tinted surfaces, engraved double rules, thin ornamental SVG dividers","density":"Airy, ceremonial","layout":"Strict central symmetry, arch-shaped frames (pointed arch via clip-path/SVG) around key visuals","motion":"Slow and solemn: staggered fade-up on load, candle-flicker glow on the featured tier","accentUse":"Crimson as surfaces and one glow; bone text","brief":"Gothic cathedral atmosphere without blackletter: Cinzel (inscriptional Roman capitals, wide tracking) for headings and nav, Spectral serif for body, Courier Prime for data. Bone-colored text (#E9E1D3) on near-black with crimson-tinted sections. Use a pointed gothic arch (SVG or clip-path) to frame the hero app mockup and the featured pricing card. Thin symmetrical ornamental dividers (draw them in SVG: lines + a small diamond/cross-quatrefoil motif). Everything centered and symmetrical. It should feel ceremonial but still a sharp, usable product site."},{"id":"v08","name":"Hex","tagline":"Cyber-gothic: pixel blackletter, terminal UI, scanlines","gothic":3,"theme":"dark","display":"Jacquard 24","body":"IBM Plex Sans","mono":"IBM Plex Mono","palette":["#050506","#0F0F12","#E6E6EA","#FF2E88","#7A7A86"],"radius":"0px","material":"Terminal panels: 1px borders, ASCII box-drawing details, subtle scanlines + grain","density":"Medium-dense","layout":"Terminal / OS windows: panels with title bars, status bar footer, command-line hero","motion":"Glitch-lite: typed-out text in hero, blinking cursor, pixel hover inversions","accentUse":"Hot magenta for focus, cursor, active states","brief":"Pixel blackletter meets hacker terminal. Jacquard 24 (a pixel blackletter) for H1, section titles and the wordmark, big. IBM Plex Sans for body, IBM Plex Mono for nearly all UI chrome (nav, buttons, labels, table). Everything lives in terminal-style panels with title bars ([ nocturne://focus ]), box-drawing characters, status bars. Faint scanline overlay and noise (keep text crisp). Hover = inverted colors. Magenta (#FF2E88) as the cursor/focus/active color. The hero has a typed command line that 'runs' a plan."},{"id":"v09","name":"Fogbound","tagline":"Misty light sage, soft serif display, quiet and organic","gothic":1,"theme":"light","display":"Gloock","body":"Albert Sans","mono":"Azeret Mono","palette":["#E6EAE3","#D7DDD3","#1D2620","#4F6B57","#B88A5A"],"radius":"10–12px","material":"Matte tinted paper cards, soft long shadows, film grain","density":"Calm, medium","layout":"Split layouts: text left, visual right; alternating; soft section color bands","motion":"Gentle: drifting fog layers in hero (CSS blurred shapes), soft fades","accentUse":"Deep moss green primary, a muted copper secondary","brief":"A light, calm, misty variant to test whether Sam likes light themes at all. Fog-gray-green canvas (#E6EAE3), deep moss ink. Gloock (high-contrast, slightly dark serif) for headings, Albert Sans for body, Azeret Mono for labels. Medium radii (10-12px), matte surfaces with soft diffuse shadows, a fine film-grain overlay. Drifting blurred fog shapes in the hero. Moss green (#4F6B57) primary buttons, copper (#B88A5A) for small highlights."},{"id":"v10","name":"Atelier","tagline":"Fashion-editorial: oversized Bodoni italics, stark white, blood red","gothic":1,"theme":"light","display":"Bodoni Moda","body":"Schibsted Grotesk","mono":"Martian Mono","palette":["#FBFAF8","#EFEDE8","#0A0A0A","#9E1B1B","#8A8780"],"radius":"0px","material":"None: pure type and solid black/white blocks, thin black rules","density":"Extreme contrast: huge type, then tight small text","layout":"Magazine spreads: oversized headlines that break the grid, asymmetric columns, full-bleed black bands","motion":"Large-scale: headline letters slide in on load, horizontal scroll strip for testimonials","accentUse":"Blood red, used once or twice per screen, tiny","brief":"A high-fashion magazine. Bodoni Moda at enormous sizes (clamp up to ~180px) with italics and tight tracking, Schibsted Grotesk for body and UI (small, 13-15px, confident), Martian Mono for tiny labels. Stark off-white page, pure black type, full-bleed black bands that invert the palette. Headlines break the grid and overlap section edges. Blood red (#9E1B1B) only on 1-2 tiny details per screen (an index number, a dot). Zero radius, zero shadows. The app mockup should feel like a product shot on a magazine page."}];
+
+const SECTIONS = [
+  ["hero", "Hero"], ["nav", "Nav"], ["logos", "Logos"], ["features", "Features"], ["stats", "Stats"],
+  ["tabs", "Tabs"], ["components", "Components"], ["table", "Table"], ["testimonials", "Testimonials"],
+  ["pricing", "Pricing"], ["faq", "FAQ"], ["cta", "CTA"], ["footer", "Footer"]
+];
+const VERDICTS = [["love", "Love"], ["like", "Like"], ["meh", "Meh"], ["no", "No"]];
+const VSCORE = { love: 3, like: 2, meh: 1, no: 0 };
+const ASPECTS = [["type", "Typography"], ["color", "Color"], ["shape", "Shape & radius"], ["material", "Surfaces"], ["layout", "Layout"], ["components", "Components"], ["motion", "Motion"]];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+};
+const fontStack = (name) => `"${name}", Georgia, serif`;
+const byId = Object.fromEntries(SPECS.map((s) => [s.id, s]));
+const numOf = (s) => s.id.slice(1);
+
+/* ---------------- state + persistence ---------------- */
+const state = { ratings: {}, picks: {}, notes: "" };
+const LS_KEY = "design-lab-r1";
+let db = null;
+let mode = "connecting"; // connecting | db | local
+const saveEl = $("#save-state");
+function setSave(text, kind) { saveEl.textContent = text; saveEl.dataset.kind = kind || ""; }
+
+function loadLocal() {
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) Object.assign(state, JSON.parse(raw)); } catch (e) {}
+}
+function saveLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const pending = new Map(); // path -> latest body
+const busy = new Set();
+let dbReadyResolve; const dbReady = new Promise((r) => (dbReadyResolve = r));
+async function persist(path, body) {
+  saveLocal();
+  pending.set(path, body);
+  await dbReady;
+  if (!db) { setSave("Saved on this device", ""); return; }
+  if (busy.has(path)) return;
+  busy.add(path);
+  setSave("Saving…");
+  try {
+    while (pending.has(path)) {
+      const next = pending.get(path); pending.delete(path);
+      try { await db.doc(path).set(next); }
+      catch (e) {
+        if (e && e.code === "unavailable") { await new Promise((r) => setTimeout(r, 400 + Math.random() * 600)); await db.doc(path).set(next); }
+        else throw e;
+      }
+    }
+    setSave("Saved");
+  } catch (e) {
+    setSave(e && e.code === "invalid_argument" ? "Read-only: you can view but not rate" : "Couldn't save. Your changes are kept on this device.", "error");
+  } finally { busy.delete(path); }
+}
+
+function rating(id) { return state.ratings[id] || { verdict: null, aspects: {}, notes: "" }; }
+function updateRating(id, patch) {
+  const cur = rating(id);
+  const next = { ...cur, ...patch, aspects: { ...cur.aspects, ...(patch.aspects || {}) }, updatedAt: new Date().toISOString() };
+  state.ratings[id] = next;
+  persist("ratings/" + id, next);
+  renderAll();
+}
+function setPick(section, id) {
+  const picks = { ...state.picks };
+  if (picks[section] === id) delete picks[section]; else picks[section] = id;
+  state.picks = picks;
+  persist("lab/picks", { picks, updatedAt: new Date().toISOString() });
+  renderCompareStars(); renderSummary();
+}
+let notesTimer;
+function setGlobalNotes(text) {
+  state.notes = text;
+  clearTimeout(notesTimer);
+  notesTimer = setTimeout(() => persist("lab/notes", { text, updatedAt: new Date().toISOString() }), 600);
+}
+
+async function connect() {
+  loadLocal();
+  renderAll();
+  let cap = null;
+  try { cap = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { cap = null; }
+  db = cap;
+  mode = db ? "db" : "local";
+  dbReadyResolve();
+  if (!db) { setSave("Saving on this device", ""); return; }
+  setSave("Loading ratings…");
+  const slow = setTimeout(() => setSave("Can't reach saved ratings yet", "error"), 10000);
+  const settled = () => { clearTimeout(slow); if (!busy.size) setSave("Synced"); };
+  db.collection("ratings").onSnapshot((snap) => {
+    const next = {};
+    for (const d of snap.docs) next[d.id] = JSON.parse(JSON.stringify(d.data()));
+    // keep this page's own unsaved edits
+    for (const [p, body] of pending) if (p.startsWith("ratings/")) next[p.slice(8)] = body;
+    state.ratings = next;
+    if (!snap.metadata.fromCache) settled();
+    renderAll();
+  }, (e) => { clearTimeout(slow); setSave("Couldn't load saved ratings", "error"); });
+  db.doc("lab/picks").onSnapshot((snap) => {
+    if (pending.has("lab/picks")) return;
+    state.picks = snap.exists ? { ...(snap.data().picks || {}) } : {};
+    renderCompareStars(); renderSummary();
+  }, () => {});
+  db.doc("lab/notes").onSnapshot((snap) => {
+    if (pending.has("lab/notes")) return;
+    state.notes = snap.exists ? String(snap.data().text || "") : "";
+    const ta = $("#global-notes");
+    if (document.activeElement !== ta) ta.value = state.notes;
+  }, () => {});
+}
+
+/* ---------------- iframe scaling ---------------- */
+const scaleObserver = new ResizeObserver((entries) => {
+  for (const e of entries) {
+    const wrap = e.target, f = wrap.querySelector("iframe"); if (!f) continue;
+    const baseW = +f.dataset.w;
+    const s = wrap.clientWidth / baseW;
+    f.style.setProperty("--s", s);
+    f.style.width = baseW + "px";
+    f.style.height = Math.ceil(wrap.clientHeight / s) + "px";
+  }
+});
+function framed(src, baseW, title, lazy = true) {
+  const f = h("iframe", { src, title, loading: lazy ? "lazy" : null, tabindex: "-1", "data-w": baseW });
+  const wrap = h("div", { class: "frame-wrap" }, f);
+  scaleObserver.observe(wrap);
+  return wrap;
+}
+
+/* ---------------- gallery ---------------- */
+let filter = "all";
+function gothicMeter(n) {
+  return h("span", { class: "gothic", title: `Gothic level ${n} of 3` }, "Gothic ", ...[1, 2, 3].map((i) => h("i", { class: i <= n ? "on" : "" })));
+}
+function verdictButtons(id, onPick) {
+  const r = rating(id);
+  return VERDICTS.map(([v, label]) => h("button", { "data-v": v, "aria-pressed": String(r.verdict === v), onclick: (e) => { e.stopPropagation(); onPick(r.verdict === v ? null : v); } }, label));
+}
+function buildGallery() {
+  const grid = $("#grid");
+  grid.replaceChildren();
+  for (const s of SPECS) {
+    const card = h("article", { class: "card", "data-id": s.id },
+      h("button", { class: "thumb", "aria-label": `Open ${s.name}`, onclick: () => openViewer(s.id) },
+        framed(s.id + ".html", 1440, `${s.name} preview`),
+        h("span", { class: "open" }, "Open")),
+      h("div", { class: "meta" },
+        h("div", { class: "meta-head" },
+          h("span", { class: "num" }, numOf(s)), h("h3", {}, s.name),
+          s.id === "v01" ? h("span", { class: "badge control" }, "Control") : h("span", { class: "badge" }, s.theme),
+          gothicMeter(s.gothic)),
+        h("p", { class: "tagline" }, s.tagline),
+        h("div", { class: "specimen" },
+          h("span", { class: "aa", style: `font-family:${fontStack(s.display)}` }, "Aa"),
+          h("span", { class: "names" }, h("b", { style: `font-family:${fontStack(s.display)}` }, s.display), h("span", {}, `${s.body} · ${s.mono}`)),
+          h("span", { class: "swatches", "aria-label": "Palette" }, s.palette.map((c) => h("i", { style: `background:${c}`, title: c })))),
+        h("div", { class: "verdicts", role: "group", "aria-label": `Verdict for ${s.name}` }),
+        h("p", { class: "note-peek" })));
+    grid.append(card);
+  }
+}
+function renderGallery() {
+  let rated = 0;
+  for (const card of $$("#grid .card")) {
+    const id = card.dataset.id, s = byId[id], r = rating(id);
+    if (r.verdict) rated++;
+    card.dataset.verdict = r.verdict || "";
+    $(".verdicts", card).replaceChildren(...verdictButtons(id, (v) => updateRating(id, { verdict: v })));
+    const peek = $(".note-peek", card);
+    peek.textContent = r.notes ? "“" + r.notes + "”" : "";
+    peek.hidden = !r.notes;
+    let show = true;
+    if (filter === "dark") show = s.theme === "dark";
+    if (filter === "light") show = s.theme === "light";
+    if (filter === "gothic") show = s.gothic >= 2;
+    if (filter === "unrated") show = !r.verdict;
+    if (filter === "liked") show = r.verdict === "love" || r.verdict === "like";
+    card.hidden = !show;
+  }
+  $("#progress-label").textContent = `${rated} of ${SPECS.length} rated`;
+  $("#progress-bar").style.width = (rated / SPECS.length * 100) + "%";
+}
+$("#filters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-filter]"); if (!b) return;
+  filter = b.dataset.filter;
+  $$("#filters [data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  renderGallery();
+});
+
+/* ---------------- viewer ---------------- */
+let current = null, vDevice = "desktop", vSection = "";
+const viewer = $("#viewer"), stage = $("#v-stage"), vframe = $("#v-frame");
+let lastFocus = null;
+function openViewer(id, section = "") {
+  lastFocus = document.activeElement;
+  current = id; vSection = section;
+  viewer.hidden = false;
+  document.body.style.overflow = "hidden";
+  loadViewer();
+  $("#v-close").focus();
+}
+function closeViewer() {
+  viewer.hidden = true; document.body.style.overflow = "";
+  vframe.removeAttribute("src");
+  if (lastFocus) lastFocus.focus();
+}
+function step(d) {
+  const i = SPECS.findIndex((s) => s.id === current);
+  current = SPECS[(i + d + SPECS.length) % SPECS.length].id;
+  loadViewer();
+}
+function fitStage() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (vDevice === "desktop") {
+    const s = Math.min(1, W / 1440);
+    vframe.style.width = "1440px"; vframe.style.height = Math.ceil(H / s) + "px";
+    vframe.style.transform = `translateX(-50%) scale(${s})`;
+    vframe.style.borderRadius = "0";
+  } else {
+    const fh = 844, s = Math.min(1, (H - 40) / fh, (W - 32) / 390);
+    vframe.style.width = "390px"; vframe.style.height = fh + "px";
+    vframe.style.transform = `translateX(-50%) scale(${s})`;
+    vframe.style.borderRadius = "";
+  }
+  stage.classList.toggle("mobile", vDevice === "mobile");
+}
+new ResizeObserver(fitStage).observe(stage);
+function loadViewer() {
+  const s = byId[current], r = rating(current);
+  $("#v-num").textContent = numOf(s);
+  $("#v-title").textContent = s.name;
+  $("#v-theme").textContent = s.id === "v01" ? "control" : s.theme;
+  $("#v-newtab").href = s.id + ".html";
+  const src = s.id + ".html" + (vSection ? "#" + vSection : "");
+  if (vframe.getAttribute("src") !== src) vframe.setAttribute("src", src);
+  vframe.title = `${s.name} full page`;
+  fitStage();
+  $("#v-jumps").replaceChildren(...SECTIONS.map(([sid, label]) => h("button", { class: "chip", "aria-pressed": String(vSection === sid), onclick: () => { vSection = sid; loadViewer(); } }, label)));
+  const notes = $("#v-notes");
+  if (document.activeElement !== notes) notes.value = r.notes || "";
+  renderViewerRating();
+  const dl = $("#v-spec");
+  const row = (k, v) => [h("dt", {}, k), h("dd", {}, v)];
+  dl.replaceChildren(
+    ...row("Display", h("span", { style: `font-family:${fontStack(s.display)};font-size:17px` }, s.display)),
+    ...row("Body", h("span", { style: `font-family:"${s.body}",system-ui,sans-serif` }, s.body)),
+    ...row("Mono", s.mono),
+    ...row("Palette", h("span", { class: "pal" }, s.palette.map((c) => h("i", { style: `background:${c}`, title: c })))),
+    ...row("Radius", s.radius), ...row("Surfaces", s.material), ...row("Density", s.density),
+    ...row("Layout", s.layout), ...row("Motion", s.motion), ...row("Accent", s.accentUse),
+    ...row("Gothic", `${s.gothic} of 3`));
+  $("#v-direction").textContent = s.tagline + ". " + s.brief.replace(/^CONTROL GROUP\.\s*/, "");
+  $$("#v-device button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.device === vDevice)));
+}
+function renderViewerRating() {
+  if (!current) return;
+  const r = rating(current);
+  $("#v-verdicts").replaceChildren(...verdictButtons(current, (v) => updateRating(current, { verdict: v })));
+  $("#v-aspects").replaceChildren(...ASPECTS.map(([k, label]) => {
+    const val = r.aspects[k] || 0;
+    const btn = (a, text) => h("button", { "data-a": String(a), "aria-pressed": String(val === a), "aria-label": `${text} ${label}`, onclick: () => updateRating(current, { aspects: { [k]: val === a ? 0 : a } }) }, text);
+    return h("div", { class: "aspect" }, h("span", {}, label), btn(1, "Keep"), btn(-1, "Drop"));
+  }));
+}
+let vNotesTimer;
+$("#v-notes").addEventListener("input", (e) => {
+  const id = current, text = e.target.value;
+  clearTimeout(vNotesTimer);
+  vNotesTimer = setTimeout(() => updateRating(id, { notes: text }), 600);
+});
+$("#v-device").addEventListener("click", (e) => { const b = e.target.closest("[data-device]"); if (!b) return; vDevice = b.dataset.device; loadViewer(); });
+$("#v-prev").onclick = () => step(-1);
+$("#v-next").onclick = () => step(1);
+$("#v-close").onclick = closeViewer;
+document.addEventListener("keydown", (e) => {
+  if (viewer.hidden) return;
+  const typing = /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  if (e.key === "Escape") { if (typing) document.activeElement.blur(); else closeViewer(); return; }
+  if (typing) return;
+  if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+  else if (/^[1-4]$/.test(e.key)) { const v = VERDICTS[+e.key - 1][0]; updateRating(current, { verdict: rating(current).verdict === v ? null : v }); }
+});
+
+/* ---------------- compare ---------------- */
+let cSection = "hero", cDevice = "desktop", compareBuilt = false;
+function buildCompare() {
+  $("#compare-sections").replaceChildren(...SECTIONS.map(([sid, label]) => h("button", { class: "chip", "data-sec": sid, "aria-pressed": String(cSection === sid), onclick: () => { cSection = sid; refreshCompare(); } }, label)));
+  const grid = $("#cgrid");
+  grid.replaceChildren(...SPECS.map((s) => h("div", { class: "ccell", "data-id": s.id },
+    h("header", {}, h("span", { class: "num" }, numOf(s)), h("b", {}, s.name),
+      h("button", { class: "zoom", onclick: () => openViewer(s.id, cSection) }, "Open"),
+      h("button", { class: "best", "aria-pressed": "false", onclick: () => setPick(cSection, s.id) }, "Best")),
+    framed("about:blank", cDevice === "desktop" ? 1440 : 390, `${s.name}, ${cSection} section`))));
+  compareBuilt = true;
+  refreshCompare();
+}
+function refreshCompare() {
+  $$("#compare-sections [data-sec]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sec === cSection)));
+  $("#cgrid").classList.toggle("mobile", cDevice === "mobile");
+  for (const cell of $$("#cgrid .ccell")) {
+    const f = $("iframe", cell), w = cDevice === "desktop" ? 1440 : 390;
+    f.dataset.w = w;
+    f.title = `${byId[cell.dataset.id].name}, ${cSection} section`;
+    const src = cell.dataset.id + ".html#" + cSection;
+    if (f.getAttribute("src") !== src) f.setAttribute("src", src);
+  }
+  // force a re-measure after the aspect ratio change
+  for (const wrap of $$("#cgrid .frame-wrap")) { scaleObserver.unobserve(wrap); scaleObserver.observe(wrap); }
+  renderCompareStars();
+}
+function renderCompareStars() {
+  for (const cell of $$("#cgrid .ccell")) {
+    const best = state.picks[cSection] === cell.dataset.id;
+    cell.dataset.best = String(best);
+    $(".best", cell).setAttribute("aria-pressed", String(best));
+    $(".best", cell).textContent = best ? "Best ✓" : "Best";
+  }
+}
+$("#compare-device").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-device]"); if (!b) return;
+  cDevice = b.dataset.device;
+  $$("#compare-device button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  // device change needs a fresh load so the page lays out at the new width
+  for (const f of $$("#cgrid iframe")) f.setAttribute("src", "about:blank");
+  refreshCompare();
+});
+
+/* ---------------- summary ---------------- */
+function renderSummary() {
+  const rows = SPECS.map((s) => ({ s, r: rating(s.id) }))
+    .sort((a, b) => (b.r.verdict ? VSCORE[b.r.verdict] : -1) - (a.r.verdict ? VSCORE[a.r.verdict] : -1));
+  const table = $("#rank-table");
+  table.replaceChildren(
+    h("thead", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Page"), h("th", {}, "Verdict"), h("th", {}, "Parts"), h("th", {}, "Display face"), h("th", {}, "Gothic"))),
+    h("tbody", {}, rows.map(({ s, r }) => h("tr", {},
+      h("td", { class: "n" }, numOf(s)),
+      h("td", {}, h("button", { class: "linkish", onclick: () => openViewer(s.id) }, s.name)),
+      h("td", {}, r.verdict ? h("span", { class: "pill " + r.verdict }, VERDICTS.find((v) => v[0] === r.verdict)[1]) : h("span", { style: "color:var(--fg-3)" }, "—")),
+      h("td", {}, h("span", { class: "dots", title: ASPECTS.map(([k, l]) => `${l}: ${r.aspects[k] === 1 ? "keep" : r.aspects[k] === -1 ? "drop" : "—"}`).join("\n") }, ASPECTS.map(([k]) => h("i", { class: r.aspects[k] === 1 ? "p" : r.aspects[k] === -1 ? "m" : "" })))),
+      h("td", { style: `font-family:${fontStack(s.display)};font-size:15px` }, s.display),
+      h("td", { class: "n" }, `${s.gothic}/3`)))));
+
+  $("#picks").replaceChildren(...SECTIONS.map(([sid, label]) => {
+    const id = state.picks[sid];
+    return h("div", { class: "pick" + (id ? "" : " empty") }, h("small", {}, label), h("b", {}, id ? `${numOf(byId[id])} ${byId[id].name}` : "Not picked"));
+  }));
+
+  const rated = rows.filter((x) => x.r.verdict);
+  const pos = rated.filter((x) => VSCORE[x.r.verdict] >= 2), neg = rated.filter((x) => VSCORE[x.r.verdict] <= 1);
+  const sig = [];
+  if (!rated.length) {
+    sig.push(["Nothing rated yet", "Give a few pages a verdict and this fills in."]);
+  } else {
+    const avg = (xs) => xs.length ? (xs.reduce((a, x) => a + x.s.gothic, 0) / xs.length).toFixed(1) : "–";
+    sig.push(["Gothic level", `Pages you liked average ${avg(pos)} of 3; pages you didn't average ${avg(neg)}.`]);
+    const themeCount = (xs, t) => xs.filter((x) => x.s.theme === t).length;
+    sig.push(["Dark or light", `Liked: ${themeCount(pos, "dark")} dark, ${themeCount(pos, "light")} light. Not liked: ${themeCount(neg, "dark")} dark, ${themeCount(neg, "light")} light.`]);
+    const ctrl = rating("v01").verdict;
+    const better = pos.filter((x) => x.s.id !== "v01" && (!ctrl || VSCORE[x.r.verdict] > VSCORE[ctrl]));
+    sig.push(["Against the control", ctrl ? `Control is “${ctrl}”. ${better.length ? "Rated higher: " + better.map((x) => x.s.name).join(", ") + "." : "Nothing beat it yet."}` : "Rate 01 Control so the rest have a baseline."]);
+    for (const [k, label] of ASPECTS) {
+      const keep = SPECS.filter((s) => rating(s.id).aspects[k] === 1).map((s) => s.name);
+      const drop = SPECS.filter((s) => rating(s.id).aspects[k] === -1).map((s) => s.name);
+      if (keep.length || drop.length) sig.push([label, [keep.length ? "Keep from " + keep.join(", ") : "", drop.length ? "drop from " + drop.join(", ") : ""].filter(Boolean).join("; ") + "."]);
+    }
+  }
+  $("#signals").replaceChildren(...sig.map(([t, d]) => h("div", { class: "signal" }, h("b", {}, t), h("span", {}, d))));
+}
+$("#global-notes").addEventListener("input", (e) => setGlobalNotes(e.target.value));
+
+/* ---------------- view switching ---------------- */
+function showView(v) {
+  $$(".views[role=tablist] button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+  $$(".view").forEach((el) => (el.hidden = el.id !== "view-" + v));
+  if (v === "compare" && !compareBuilt) buildCompare();
+  if (v !== "compare" && compareBuilt) { $("#cgrid").replaceChildren(); compareBuilt = false; } // free ten live pages
+  if (v === "summary") renderSummary();
+  window.scrollTo({ top: 0 });
+}
+$(".views[role=tablist]").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) showView(b.dataset.view); });
+
+function renderAll() {
+  renderGallery();
+  renderViewerRating();
+  renderSummary();
+  const ta = $("#global-notes");
+  if (document.activeElement !== ta) ta.value = state.notes || "";
+}
+
+buildGallery();
+if (/^#(compare|summary)$/.test(location.hash)) showView(location.hash.slice(1));
+connect();
+</script>

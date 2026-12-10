@@ -1,0 +1,112 @@
+[
+  {
+    "id": "v01", "name": "Control", "tagline": "The design skill exactly as written today",
+    "gothic": 0, "theme": "dark",
+    "display": "Inter", "body": "Inter", "mono": "JetBrains Mono",
+    "palette": ["#07080A", "#111214", "#FFFFFF", "#FF6363", "#56C2FF"],
+    "radius": "2–8px (sharp)", "material": "Translucent glass layers, hairlines + top highlight",
+    "density": "Airy (120–170px sections)", "layout": "Centered intros, bento grid, app-window hero",
+    "motion": "Minimal: 150ms hovers, press nudge",
+    "accentUse": "One red accent, ≤3 per screen",
+    "brief": "CONTROL GROUP. Follow ../design/SKILL.md and its references (tokens.css, components.md, assets/example.html) to the letter. Do not add any idea that isn't in the skill. This is the baseline everything else is compared against."
+  },
+  {
+    "id": "v02", "name": "Vigil", "tagline": "The control's materials with a blackletter headline voice",
+    "gothic": 2, "theme": "dark",
+    "display": "Grenze Gotisch", "body": "Hanken Grotesk", "mono": "Fragment Mono",
+    "palette": ["#08080A", "#121216", "#F4F1EC", "#D94A38", "#8C8A86"],
+    "radius": "2–6px (sharp)", "material": "Same glass layers + hairlines as the control",
+    "density": "Airy", "layout": "Same skeleton as the control",
+    "motion": "Minimal, plus a slow ember glow behind the hero",
+    "accentUse": "Ember red, restrained",
+    "brief": "Isolate the typography variable. Keep the control's near-black glass system (hairline borders, inset top highlights, tactile light primary button, bento, sharp radii) but swap the voice: Grenze Gotisch for H1/H2 and the wordmark only (weights 500-700, slightly tighter tracking, large sizes), Hanken Grotesk for everything else, Fragment Mono for eyebrows/meta. Text is a warm off-white (#F4F1EC) at opacities. Accent shifts to ember (#D94A38). Show how a gothic display face feels on an otherwise modern, precise SaaS page."
+  },
+  {
+    "id": "v03", "name": "Reliquary", "tagline": "Warm umber dark, high-contrast serif, gilded hairlines",
+    "gothic": 1, "theme": "dark",
+    "display": "Cormorant Garamond", "body": "Instrument Sans", "mono": "DM Mono",
+    "palette": ["#0F0C0A", "#1A1511", "#EDE4D6", "#C8A45D", "#6E5F4E"],
+    "radius": "0–2px", "material": "Flat surfaces, thin gold rules, no glass",
+    "density": "Airy, editorial", "layout": "Asymmetric editorial grid: big left-aligned headings, offset columns, numbered margins",
+    "motion": "Slow, elegant fades and a line-draw on rules",
+    "accentUse": "Antique gold for rules, numerals and one CTA",
+    "brief": "A dark luxury-editorial take, like a museum or an old bookbinder gone digital. Cormorant Garamond at large display sizes (use light 300 and italic 400 for contrast within headlines), Instrument Sans for UI and body, DM Mono for labels. Warm umber canvas (not cold black). Gold (#C8A45D) appears as 1px rules, small caps labels, and the primary button. Left-aligned, asymmetric layouts with generous margins. Cards are defined by rules, not boxes."
+  },
+  {
+    "id": "v04", "name": "Vellum", "tagline": "Illuminated manuscript meets modern product page",
+    "gothic": 3, "theme": "light",
+    "display": "UnifrakturMaguntia", "body": "Newsreader", "mono": "IBM Plex Mono",
+    "palette": ["#F2ECE1", "#E8DFCF", "#1A1612", "#A8281C", "#2F4A3A"],
+    "radius": "0px", "material": "Paper: subtle grain texture (SVG noise), ink rules, double borders",
+    "density": "Medium, book-like", "layout": "Manuscript: two-column text, drop caps, marginalia notes, rubricated headings",
+    "motion": "Almost none; ink-like underline on hover",
+    "accentUse": "Rubric red for initials, headings' first letters, key buttons",
+    "brief": "The most gothic variant. A light parchment page (#F2ECE1) with real blackletter: UnifrakturMaguntia for the wordmark, H1 and large section titles ONLY (never body, never buttons). Newsreader serif for body (readable, 17-18px), IBM Plex Mono for data/table/code. Rubric red (#A8281C) on drop caps and the first letter of headings, like a manuscript. Marginalia: small side notes in the margins on desktop. Paper grain via inline SVG feTurbulence. Buttons are ink-black rectangles with paper text, or outlined double-rule boxes. Still a working modern product page: the app mockup is a clean UI drawn as if printed on the page."
+  },
+  {
+    "id": "v05", "name": "Monolith", "tagline": "Brutalist industrial: condensed grotesque, hard edges, signal orange",
+    "gothic": 0, "theme": "dark",
+    "display": "Big Shoulders Display", "body": "Archivo", "mono": "Space Mono",
+    "palette": ["#0D0D0D", "#1A1A1A", "#F2F2F2", "#FF5A1F", "#3A3A3A"],
+    "radius": "0px", "material": "Flat, 2px solid borders, hard offset shadows (6px 6px 0)",
+    "density": "Dense, packed grid", "layout": "Visible grid lines, giant condensed headings edge to edge, index numbers, spec-sheet blocks",
+    "motion": "Snappy: instant state changes, marquee ticker for logos",
+    "accentUse": "Signal orange as blocks and highlights, used boldly",
+    "brief": "Industrial/brutalist, like a control panel or a shipping manifest. Big Shoulders Display at weight 800-900, uppercase, huge (clamp up to ~140px) for headlines; Archivo for body; Space Mono for labels, numbers and table. Visible 1px grid lines dividing the page into cells. Buttons are flat rectangles with 2px borders and a hard 4-6px offset shadow that collapses on press. Orange (#FF5A1F) is used as solid fill blocks, not glows. Dense: tight section spacing (64-80px), info-rich. Logos run in a marquee."
+  },
+  {
+    "id": "v06", "name": "Nightglass", "tagline": "Soft, rounded, frosted glass over a midnight aurora",
+    "gothic": 0, "theme": "dark",
+    "display": "Bricolage Grotesque", "body": "Geist", "mono": "Geist Mono",
+    "palette": ["#070A14", "#0E1426", "#EAF2FF", "#8BE9FF", "#B79CFF"],
+    "radius": "14–28px (round)", "material": "Heavy backdrop-blur frosted glass, inner glow borders",
+    "density": "Airy", "layout": "Centered, floating cards over an ambient aurora background",
+    "motion": "Rich: slow aurora drift (canvas or CSS), cards tilt slightly on hover, spring easing",
+    "accentUse": "Ice cyan primary + soft lilac secondary, in glows",
+    "brief": "The opposite of the control on shape and material: very rounded (cards 24-28px, buttons pill/14px), heavy frosted glass (backdrop-filter blur 20-30px, rgba fills, 1px light inner borders), an animated aurora gradient in the background (cyan/lilac/deep blue, soft). Bricolage Grotesque for display (use its optical size, weight 600-700), Geist for body, Geist Mono for labels. Spring-like hover motion. This variant tests whether Sam prefers soft/round/glowy vs the control's sharp/flat."
+  },
+  {
+    "id": "v07", "name": "Requiem", "tagline": "Cathedral symmetry: inscribed capitals, bone and crimson",
+    "gothic": 2, "theme": "dark",
+    "display": "Cinzel", "body": "Spectral", "mono": "Courier Prime",
+    "palette": ["#0B0809", "#1A0D10", "#E9E1D3", "#9E1B2A", "#5A4A44"],
+    "radius": "2–3px", "material": "Deep crimson-tinted surfaces, engraved double rules, thin ornamental SVG dividers",
+    "density": "Airy, ceremonial", "layout": "Strict central symmetry, arch-shaped frames (pointed arch via clip-path/SVG) around key visuals",
+    "motion": "Slow and solemn: staggered fade-up on load, candle-flicker glow on the featured tier",
+    "accentUse": "Crimson as surfaces and one glow; bone text",
+    "brief": "Gothic cathedral atmosphere without blackletter: Cinzel (inscriptional Roman capitals, wide tracking) for headings and nav, Spectral serif for body, Courier Prime for data. Bone-colored text (#E9E1D3) on near-black with crimson-tinted sections. Use a pointed gothic arch (SVG or clip-path) to frame the hero app mockup and the featured pricing card. Thin symmetrical ornamental dividers (draw them in SVG: lines + a small diamond/cross-quatrefoil motif). Everything centered and symmetrical. It should feel ceremonial but still a sharp, usable product site."
+  },
+  {
+    "id": "v08", "name": "Hex", "tagline": "Cyber-gothic: pixel blackletter, terminal UI, scanlines",
+    "gothic": 3, "theme": "dark",
+    "display": "Jacquard 24", "body": "IBM Plex Sans", "mono": "IBM Plex Mono",
+    "palette": ["#050506", "#0F0F12", "#E6E6EA", "#FF2E88", "#7A7A86"],
+    "radius": "0px", "material": "Terminal panels: 1px borders, ASCII box-drawing details, subtle scanlines + grain",
+    "density": "Medium-dense", "layout": "Terminal / OS windows: panels with title bars, status bar footer, command-line hero",
+    "motion": "Glitch-lite: typed-out text in hero, blinking cursor, pixel hover inversions",
+    "accentUse": "Hot magenta for focus, cursor, active states",
+    "brief": "Pixel blackletter meets hacker terminal. Jacquard 24 (a pixel blackletter) for H1, section titles and the wordmark, big. IBM Plex Sans for body, IBM Plex Mono for nearly all UI chrome (nav, buttons, labels, table). Everything lives in terminal-style panels with title bars ([ nocturne://focus ]), box-drawing characters, status bars. Faint scanline overlay and noise (keep text crisp). Hover = inverted colors. Magenta (#FF2E88) as the cursor/focus/active color. The hero has a typed command line that 'runs' a plan."
+  },
+  {
+    "id": "v09", "name": "Fogbound", "tagline": "Misty light sage, soft serif display, quiet and organic",
+    "gothic": 1, "theme": "light",
+    "display": "Gloock", "body": "Albert Sans", "mono": "Azeret Mono",
+    "palette": ["#E6EAE3", "#D7DDD3", "#1D2620", "#4F6B57", "#B88A5A"],
+    "radius": "10–12px", "material": "Matte tinted paper cards, soft long shadows, film grain",
+    "density": "Calm, medium", "layout": "Split layouts: text left, visual right; alternating; soft section color bands",
+    "motion": "Gentle: drifting fog layers in hero (CSS blurred shapes), soft fades",
+    "accentUse": "Deep moss green primary, a muted copper secondary",
+    "brief": "A light, calm, misty variant to test whether Sam likes light themes at all. Fog-gray-green canvas (#E6EAE3), deep moss ink. Gloock (high-contrast, slightly dark serif) for headings, Albert Sans for body, Azeret Mono for labels. Medium radii (10-12px), matte surfaces with soft diffuse shadows, a fine film-grain overlay. Drifting blurred fog shapes in the hero. Moss green (#4F6B57) primary buttons, copper (#B88A5A) for small highlights."
+  },
+  {
+    "id": "v10", "name": "Atelier", "tagline": "Fashion-editorial: oversized Bodoni italics, stark white, blood red",
+    "gothic": 1, "theme": "light",
+    "display": "Bodoni Moda", "body": "Schibsted Grotesk", "mono": "Martian Mono",
+    "palette": ["#FBFAF8", "#EFEDE8", "#0A0A0A", "#9E1B1B", "#8A8780"],
+    "radius": "0px", "material": "None: pure type and solid black/white blocks, thin black rules",
+    "density": "Extreme contrast: huge type, then tight small text", "layout": "Magazine spreads: oversized headlines that break the grid, asymmetric columns, full-bleed black bands",
+    "motion": "Large-scale: headline letters slide in on load, horizontal scroll strip for testimonials",
+    "accentUse": "Blood red, used once or twice per screen, tiny",
+    "brief": "A high-fashion magazine. Bodoni Moda at enormous sizes (clamp up to ~180px) with italics and tight tracking, Schibsted Grotesk for body and UI (small, 13-15px, confident), Martian Mono for tiny labels. Stark off-white page, pure black type, full-bleed black bands that invert the palette. Headlines break the grid and overlap section edges. Blood red (#9E1B1B) only on 1-2 tiny details per screen (an index number, a dot). Zero radius, zero shadows. The app mockup should feel like a product shot on a magazine page."
+  }
+]

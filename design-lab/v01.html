@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nocturne · Control</title>
+<meta name="description" content="Nocturne: a focus and planning app for people who do their best work late at night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* v01 · Control: the design skill (Raycast-style dark language) exactly as written, tokens.css inlined verbatim */
+:root {
+  /* --- Canvas & surfaces --------------------------------------------- */
+  --bg: #07080a;
+  --surface-1: rgba(255, 255, 255, 0.02);
+  --surface-2: rgba(255, 255, 255, 0.03);
+  --surface-3: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-selected: rgba(255, 255, 255, 0.10);
+  --panel: linear-gradient(137deg, #111214 4.87%, #0c0d0f 75.88%);
+  --panel-raised: linear-gradient(137deg, #222326 4.87%, #151619 75.88%);
+  --panel-glass: linear-gradient(137deg, rgba(17,18,20,.75) 4.87%, rgba(12,13,15,.9) 75.88%);
+  --window: linear-gradient(rgba(38,38,38,.96), rgba(30,30,30,.96));
+
+  /* --- Borders -------------------------------------------------------- */
+  --line-faint: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.08);
+  --line-solid: #2f3031;
+
+  /* --- Text (white at opacity) --------------------------------------- */
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.9);
+  --text-label: rgba(255, 255, 255, 0.6);
+  --text-body: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --text-faint: rgba(255, 255, 255, 0.35);
+  --gray-1: #9c9c9d;
+  --gray-2: #6a6b6c;
+
+  /* --- Accent --------------------------------------------------------- */
+  --accent: #ff6363;
+  --accent-glow: rgba(255, 73, 57, 0.25);
+  --accent-deep: #c8102e;
+  --info: #56c2ff;
+  --on-light: #2f3031;
+
+  /* --- Type ----------------------------------------------------------- */
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- Radii ---------------------------------------------------------- */
+  --r-xs: 2px; --r-sm: 3px; --r-md: 4px; --r-lg: 5px; --r-xl: 6px; --r-row: 5px; --r-2xl: 8px; --r-pill: 4px;
+
+  /* --- Spacing scale -------------------------------------------------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-14: 56px; --s-16: 64px;
+  --section-gap: clamp(96px, 12vw, 168px);
+
+  /* --- Widths --------------------------------------------------------- */
+  --w-intro: 450px; --w-faq: 700px; --w-content: 1060px; --w-nav: 1204px;
+
+  /* --- Shadows / materials ------------------------------------------- */
+  --hl-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --hl-top-strong: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  --shadow-window: 0 12px 24px 6px rgba(0, 0, 0, 0.2);
+  --shadow-popover: 0 0 20px rgba(0, 0, 0, 0.25);
+  --shadow-btn-primary:
+    0 0 0 2px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(255, 255, 255, 0.19),
+    inset 0 -1px 0.4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0.4px #fff;
+  --shadow-btn-secondary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --shadow-chip:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 0 10px rgba(255, 255, 255, 0.024);
+  --shadow-tile:
+    0 1px 4px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 0, 0, 0.33),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-tile-focus:
+    0 4px 40px 15px rgba(8, 9, 11, 0.9),
+    0 0 100px 20px var(--accent-glow),
+    0 1px 4px rgba(0, 0, 0, 0.4),
+    inset 0 0 15px 2px var(--accent-glow),
+    inset 0 0 0 1px rgba(255, 99, 99, 0.45);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(255, 99, 99, 0.6);
+
+  /* --- Motion --------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+
+  color-scheme: dark;
+}
+
+/* ===== Base (tokens.css) ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 16px/1.5 var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+::selection { background: rgba(255, 99, 99, 0.35); color: #fff; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+svg { flex-shrink: 0; }
+
+/* ===== Typography (tokens.css) ===== */
+.h1 { font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.04em; margin: 0; }
+.h2 { font-size: 32px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em; margin: 0; }
+.h3 { font-size: 16px; line-height: 1.5; font-weight: 500; letter-spacing: -0.015em; margin: 0; }
+.lead { font-size: 18px; line-height: 1.5; letter-spacing: 0.01em; color: var(--text-body); margin: 0; }
+.body { font-size: 16px; line-height: 1.5; color: var(--text-body); margin: 0; }
+.small { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+.meta { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-muted); }
+.eyebrow { font: 500 12px/16px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.mono-fine { font: 500 13px/1 var(--font-mono); color: var(--text-muted); }
+@media (max-width: 640px) { .h1 { font-size: 36px; } .h2 { font-size: 26px; } .lead { font-size: 16px; } }
+
+/* ===== Layout (tokens.css) ===== */
+.container { width: 100%; max-width: var(--w-content); margin-inline: auto; padding-inline: 20px; }
+.section { padding-block: calc(var(--section-gap) / 2); }
+.intro { max-width: var(--w-intro); margin-inline: auto; text-align: center; display: grid; gap: 12px; justify-items: center; padding-inline: 0; }
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+@media (max-width: 760px) { .bento { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ===== Components (tokens.css) ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 8px 12px; border: 0; border-radius: var(--r-md);
+  font: 500 14px/16px var(--font-sans); letter-spacing: 0.2px; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--t-fast), box-shadow var(--t-fast) ease-in-out, color var(--t-fast), transform 100ms;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #e6e6e6; color: var(--on-light); box-shadow: var(--shadow-btn-primary); }
+.btn-primary:hover { background: #fff; }
+.btn-secondary { background: linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.1)); color: var(--text); box-shadow: var(--shadow-btn-secondary); }
+.btn-secondary:hover { background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.14)); }
+.btn-ghost { height: 30px; padding: 6px 8px; background: var(--surface-selected); color: rgba(255,255,255,.75); font-weight: 400; }
+.btn-ghost:hover { background: rgba(255,255,255,.14); color: #fff; }
+.btn-primary:focus-visible { box-shadow: var(--shadow-btn-primary), var(--focus-ring); }
+.btn-secondary:focus-visible { box-shadow: var(--shadow-btn-secondary), var(--focus-ring); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 1px 10px 1px 6px;
+  border: 0; border-radius: var(--r-lg); background: transparent; box-shadow: var(--shadow-chip);
+  font: 400 14px/20px var(--font-sans); color: var(--text-faint); cursor: pointer;
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+.chip:hover { color: var(--text-body); }
+.chip[aria-pressed="true"], .chip.is-active { background: var(--surface-hover); color: var(--text-2); }
+
+.card { background: var(--surface-1); border-radius: var(--r-2xl); padding: 24px; border: 1px solid var(--line-faint); min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line-solid); border-radius: var(--r-xl); }
+.panel-raised { background: var(--panel-raised); border: 1px solid var(--line-solid); border-radius: var(--r-xl); box-shadow: var(--hl-top); }
+.row { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--surface-2); border: 1px solid var(--line-faint); border-radius: var(--r-row); min-width: 0; }
+.row-title { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; }
+
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); font: 400 11px/1 var(--font-sans); color: var(--text-label); }
+.kbds { display: inline-flex; gap: 4px; align-items: center; }
+.badge-new { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: var(--r-pill); font: 500 10px/13px var(--font-sans); letter-spacing: 0.2px; color: var(--info); background: rgba(86, 194, 255, .12); box-shadow: inset 0 0 0 1px rgba(86, 194, 255, .25); vertical-align: middle; }
+.input { height: 42px; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-3); border: 1px solid var(--line); color: var(--text); font: 400 14px/1 var(--font-sans); width: 100%; transition: border-color var(--t-fast), background-color var(--t-fast); }
+.input::placeholder { color: var(--text-muted); }
+.input:hover { border-color: var(--line-strong); }
+
+.segmented { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.segmented button { height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; font: 500 14px/1 var(--font-sans); color: var(--gray-1); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color var(--t-fast), background-color var(--t-fast); }
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"], .segmented button[aria-selected="true"] { background: rgba(255,255,255,.09); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+
+.window { background: var(--window); border-radius: var(--r-md); box-shadow: var(--shadow-window), inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; font-size: 13px; }
+.fade-bottom { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+
+/* ===== Page ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ico { width: 16px; height: 16px; }
+.text-link { font-size: 14px; font-weight: 500; color: var(--text-label); transition: color var(--t-fast); }
+.text-link:hover { color: #fff; }
+
+/* Nav */
+.nav-wrap { position: sticky; top: 12px; z-index: 50; padding-inline: 12px; }
+.nav { position: relative; max-width: var(--w-nav); margin: 0 auto; display: flex; align-items: center; gap: 28px; padding: 14px 16px 14px 24px; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--panel-glass); box-shadow: var(--hl-top-strong); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; border-radius: var(--r-md); }
+.brand-mark { width: 20px; height: 20px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--surface-selected); box-shadow: var(--hl-top-strong), inset 0 0 0 1px var(--line-strong); color: var(--accent); }
+.nav-links { display: flex; gap: 28px; margin-inline: auto; font-size: 14px; color: var(--text-body); }
+.nav-links a { transition: color var(--t-fast); border-radius: var(--r-xs); }
+.nav-links a:hover { color: #fff; }
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.menu-btn { display: none; width: 36px; height: 36px; padding: 0; }
+.nav-sheet { position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 8px; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--panel-glass); box-shadow: var(--hl-top-strong), var(--shadow-popover); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: grid; gap: 2px; }
+.nav-sheet[hidden] { display: none; }
+.nav-sheet a:not(.btn) { height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: var(--r-xs); font-size: 14px; color: var(--text-2); }
+.nav-sheet a:not(.btn):hover { background: var(--surface-selected); }
+.nav-sheet .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 4px 4px; border-top: 1px solid var(--line); margin-top: 6px; }
+@media (max-width: 860px) {
+  .nav { justify-content: space-between; padding: 12px 12px 12px 16px; }
+  .nav-links, .nav-actions { display: none; }
+  .menu-btn { display: inline-flex; }
+}
+@media (min-width: 861px) { .nav-sheet { display: none !important; } }
+
+/* Hero */
+.hero { text-align: center; padding: 104px 20px 56px; display: grid; gap: 16px; justify-items: center; }
+.hero .h1 { max-width: 520px; }
+.hero .lead { max-width: 440px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+.hero .mono-fine { margin-top: 4px; }
+
+.stage { position: relative; max-width: var(--w-nav); margin: 0 auto; padding-inline: 20px; }
+.desktop { position: relative; border-radius: var(--r-2xl); overflow: hidden; padding: 56px 72px 0; border: 1px solid var(--line-faint);
+  background:
+    linear-gradient(118deg, transparent 0 22%, rgba(255,70,70,.7) 26%, rgba(120,10,20,.6) 31%, transparent 36%),
+    linear-gradient(118deg, transparent 0 70%, rgba(255,80,80,.55) 74%, rgba(90,10,20,.5) 79%, transparent 83%),
+    linear-gradient(118deg, transparent 0 46%, rgba(255,60,60,.18) 49%, transparent 52%),
+    radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,.06), transparent), #0b0c0e; }
+.taskbar { height: 30px; margin: 24px -72px 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 11px; color: rgba(255,255,255,.8); }
+.taskbar .tray { display: flex; gap: 14px; align-items: center; }
+
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); height: 560px; text-align: left; }
+.sidebar { padding: 8px; border-right: 1px solid var(--line); display: grid; align-content: start; gap: 2px; min-width: 0; }
+.side-tools { display: flex; gap: 10px; height: 28px; align-items: center; padding: 0 6px 6px; color: var(--text-muted); }
+.side-tools .kbd { margin-left: auto; }
+.grp { display: flex; align-items: center; gap: 6px; padding: 10px 8px 4px; font-weight: 500; color: var(--text-label); }
+.item { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: var(--r-xs); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item.sel { background: var(--surface-selected); }
+.item .count { margin-left: auto; }
+.item svg { color: var(--text-body); }
+.date { font-size: 11px; color: var(--text-muted); padding: 12px 8px 2px; }
+.count { font-size: 10px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px; background: var(--surface-selected); color: var(--text-label); display: inline-grid; place-items: center; font-weight: 500; }
+.main { display: grid; grid-template-rows: 36px minmax(0, 1fr) auto; min-width: 0; }
+.titlebar { display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--line); font-weight: 500; min-width: 0; }
+.titlebar .tb-icons { display: flex; gap: 10px; color: var(--text-body); }
+.titlebar .tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.titlebar .tb-status { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--text-body); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(255,99,99,.6); }
+.app-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; min-height: 0; }
+.plan { padding: 18px 20px; display: grid; align-content: start; gap: 10px; min-width: 0; overflow: hidden; }
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.plan-head b { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.blk { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+.blk-time { font: 500 11px/1 var(--font-mono); color: var(--text-muted); padding-top: 11px; }
+.blk-card { border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-faint); padding: 9px 12px; min-width: 0; }
+.blk-card.now { background: var(--surface-hover); border-color: var(--line-strong); box-shadow: var(--hl-top); }
+.blk-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.blk-row .row-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.blk-row .meta { margin-left: auto; white-space: nowrap; font-size: 11px; }
+.blk-card.quiet { background: transparent; border-style: dashed; border-color: var(--line); }
+.blk-card.quiet .row-title { color: var(--text-muted); font-weight: 400; }
+.tasks { display: grid; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.task { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px; border-radius: var(--r-xs); min-width: 0; }
+.task span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task.done span.t { color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.25); }
+.cbx { width: 14px; height: 14px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); display: grid; place-items: center; flex-shrink: 0; }
+.cbx.on { background: #e6e6e6; box-shadow: none; color: var(--on-light); }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 5px; border-radius: var(--r-sm); background: var(--surface-selected); font-size: 11px; color: var(--text-label); white-space: nowrap; }
+.task .tag:first-of-type { margin-left: auto; }
+.side-r { border-left: 1px solid var(--line); padding: 14px; display: grid; align-content: start; gap: 12px; min-width: 0; }
+.focus-card { border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-faint); padding: 14px; display: grid; gap: 8px; }
+.focus-card .lbl { display: flex; align-items: center; justify-content: space-between; color: var(--text-label); font-weight: 500; font-size: 12px; }
+.timer { font-size: 40px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar { height: 4px; border-radius: var(--r-xs); background: var(--surface-selected); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: rgba(255,255,255,.7); border-radius: inherit; }
+.focus-actions { display: flex; gap: 6px; margin-top: 4px; }
+.focus-actions .btn { height: 26px; padding: 4px 8px; font-size: 12px; }
+.inbox-head { display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: var(--text-label); font-size: 12px; padding: 4px 2px 0; }
+.mini-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--r-xs); background: var(--surface-1); border: 1px solid var(--line-faint); min-width: 0; }
+.mini-row .who { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-selected); display: grid; place-items: center; font-size: 9px; font-weight: 600; color: var(--text-label); flex-shrink: 0; }
+.mini-row div { min-width: 0; }
+.mini-row b { display: block; font-weight: 500; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-row span { display: block; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.composer { margin: 8px; height: 40px; border-radius: var(--r-xs); background: #333 linear-gradient(rgba(255,255,255,.03), rgba(0,0,0,.04)); display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--text-muted); min-width: 0; }
+.composer span.ph { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.composer .kbds { margin-left: auto; }
+@media (max-width: 1000px) { .app-body { grid-template-columns: 1fr; } .side-r { display: none; } }
+@media (max-width: 760px) {
+  .desktop { padding: 20px 12px 0; }
+  .taskbar { margin-inline: -12px; }
+  .app { grid-template-columns: 1fr; height: 470px; }
+  .sidebar { display: none; }
+  .titlebar .tb-icons { display: none; }
+  .plan { padding: 14px 12px; }
+  .blk { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; }
+  .blk-row .meta, .task .tag + .tag, .composer .kbds, .plan-head .meta { display: none; }
+}
+
+/* Logos */
+.logos { padding: 72px 20px 0; }
+.logos-cap { text-align: center; margin: 0 0 28px; }
+.logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 48px; max-width: var(--w-content); margin: 0 auto; color: var(--text-muted); }
+.wm { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color var(--t-fast); }
+.wm:hover { color: var(--text-label); }
+.wm-1 { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; }
+.wm-2 { font: 500 12px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.wm-3 { font-size: 18px; font-weight: 400; letter-spacing: -0.04em; }
+.wm-3 em { font-style: normal; color: var(--text-faint); padding-inline: 1px; }
+.wm-4 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; text-transform: lowercase; }
+.wm-5 { font-size: 13px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; }
+.wm-6 { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.wm-6 em { font-style: normal; color: var(--text-faint); font-weight: 400; }
+
+/* Features bento */
+.sec-head { margin-bottom: 56px; }
+.card .h3 + .small { margin-top: 4px; }
+.bento-text { margin-top: 20px; }
+.bento-text.top { margin: 0 0 20px; }
+.rows { display: grid; gap: 12px; }
+.rows .row { padding: 14px 16px; }
+.tile30 { width: 30px; height: 30px; border-radius: var(--r-lg); background: rgba(255,255,255,.024); border: 1px solid rgba(255,255,255,.03); display: grid; place-items: center; color: var(--text-label); font: 500 11px/1 var(--font-mono); flex-shrink: 0; }
+.tile30.tt { width: auto; padding: 0 7px; }
+.row .meta { display: block; }
+.row > div { min-width: 0; }
+.row .row-title, .row .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .trail { margin-left: auto; }
+.mock-focus { border-radius: var(--r-lg); background: rgba(255,255,255,.02); border: 1px solid var(--line-strong); padding: 28px 20px 22px; display: grid; justify-items: center; gap: 10px; text-align: center; position: relative; overflow: hidden; }
+.mock-focus .timer { font-size: 56px; }
+.mock-focus .bar { width: 100%; max-width: 260px; }
+.dim-rows { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 10px; opacity: .25; pointer-events: none; }
+.dim-rows i { display: block; height: 8px; border-radius: var(--r-xs); background: rgba(255,255,255,.08); }
+.dim-rows i:nth-child(2) { width: 40%; justify-self: end; }
+.mock-focus > *:not(.dim-rows) { position: relative; }
+.curve { margin-top: 20px; border-radius: var(--r-lg); background: rgba(255,255,255,.02); border: 1px solid var(--line-strong); padding: 16px 16px 10px; }
+.curve svg { display: block; width: 100%; height: auto; }
+.curve-axis { display: flex; justify-content: space-between; font: 500 10px/1 var(--font-mono); color: var(--text-muted); margin-top: 8px; }
+.curve-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-label); margin-bottom: 10px; }
+.curve-legend .meta { margin-left: auto; }
+.brief { border-radius: var(--r-lg); background: rgba(255,255,255,.02); border: 1px solid var(--line-strong); padding: 16px 20px; font-size: 14px; line-height: 1.5; }
+.brief-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.brief-head b { font-weight: 500; }
+.brief dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.brief dt { color: var(--text-muted); font-size: 13px; }
+.brief dd { margin: 0; color: var(--text-2); font-size: 13px; }
+.palette { border-radius: var(--r-xl); }
+.p-search { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.p-search .hint { margin-left: auto; font-size: 12px; color: var(--text-body); display: flex; gap: 6px; align-items: center; }
+.p-label { font-size: 11px; color: var(--text-label); padding: 10px 14px 4px; }
+.p-row { height: 36px; margin: 0 6px; padding: 0 8px; display: flex; align-items: center; gap: 10px; border-radius: var(--r-xs); min-width: 0; }
+.p-row.sel { background: var(--surface-selected); }
+.p-row .p-ico { width: 20px; height: 20px; border-radius: var(--r-sm); background: var(--surface-selected); display: grid; place-items: center; color: var(--text-2); flex-shrink: 0; }
+.p-row b { font-weight: 500; white-space: nowrap; }
+.p-row .kbds { margin-left: auto; }
+.p-foot { height: 40px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 12px; font-size: 12px; margin-top: 8px; }
+.p-foot .sp { color: var(--text-body); margin-left: 6px; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--w-content); margin: 0 auto; }
+.stat { padding: 32px 28px; display: grid; gap: 8px; align-content: start; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-num { font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.stat-num small { font-size: 20px; letter-spacing: -0.02em; color: var(--text-body); margin-left: 4px; font-weight: 500; }
+@media (max-width: 860px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 420px) { .stat { padding: 24px 18px; } .stat-num { font-size: 36px; } .stat-num small { font-size: 16px; } }
+
+/* Tabs */
+.tabs-bar { display: flex; justify-content: center; margin: 32px 0 48px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.split .stack { display: grid; gap: 12px; max-width: 450px; }
+.sub { display: grid; gap: 2px; margin-top: 12px; }
+.sub .h3 { font-size: 15px; }
+.tab-panel[hidden] { display: none; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 32px; } }
+.tw { min-width: 0; }
+.tw-title { height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.tw-title .meta { margin-left: auto; font-weight: 400; }
+.tw-body { padding: 16px; display: grid; gap: 8px; }
+.drag { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-faint); min-width: 0; }
+.drag .grip { color: var(--text-faint); }
+.drag .row-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drag .meta { margin-left: auto; white-space: nowrap; }
+.drag.lifted { background: var(--surface-hover); border-color: var(--line-strong); box-shadow: var(--shadow-popover), var(--hl-top); transform: translateX(10px) rotate(-.6deg); }
+.drop { border: 1px dashed rgba(255,255,255,.14); border-radius: var(--r-row); padding: 10px 12px; color: var(--text-muted); font-size: 12px; text-align: center; }
+.focus-full { padding: 40px 16px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.focus-full .timer { font-size: 64px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 120px; padding: 4px 4px 0; }
+.week i { display: block; border-radius: var(--r-xs); background: rgba(255,255,255,.14); }
+.week i.hi { background: rgba(255,255,255,.7); }
+.week-l { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font: 500 10px/1 var(--font-mono); color: var(--text-muted); text-align: center; padding: 0 4px; }
+
+/* Components sheet */
+.sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+.sheet .card { display: grid; gap: 20px; align-content: start; }
+.sheet .span-2 { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.card-head .meta { font-family: var(--font-mono); letter-spacing: 0; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.demo-label { font-size: 13px; font-weight: 500; color: var(--text-label); margin: 0 0 8px; }
+@media (max-width: 760px) { .sheet { grid-template-columns: 1fr; } }
+
+.btn-sm { height: 30px; padding: 6px 10px; font-size: 13px; }
+.btn-lg { height: 42px; padding: 12px 18px; font-size: 15px; }
+.btn-danger { background: rgba(255,99,99,.08); color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 0 0 1px rgba(255,99,99,.35); }
+.btn-danger:hover { background: rgba(255,99,99,.14); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(47,48,49,.25); border-top-color: var(--on-light); animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, .field .lbl { font-size: 13px; font-weight: 500; color: var(--text-label); }
+.help { font-size: 12px; line-height: 18px; color: var(--text-muted); margin: 0; }
+.input:focus-visible { border-color: var(--line-strong); }
+.input.is-error { border-color: rgba(255,99,99,.5); }
+.help.is-error { color: var(--accent); }
+textarea.input { height: 84px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.select-wrap { position: relative; }
+.select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; }
+.select-wrap select option { background: #1a1b1d; color: #fff; }
+.select-wrap svg { position: absolute; right: 12px; top: 50%; translate: 0 -50%; color: var(--text-label); pointer-events: none; }
+.search-wrap { position: relative; }
+.search-wrap .input { padding-left: 36px; padding-right: 64px; }
+.search-wrap > svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
+.search-wrap .kbds { position: absolute; right: 10px; top: 50%; translate: 0 -50%; pointer-events: none; }
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+
+.check { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-2); cursor: pointer; }
+.check input { appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); background: var(--surface-1); display: grid; place-items: center; cursor: pointer; transition: background-color var(--t-fast), box-shadow var(--t-fast); }
+.check input:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.check input[type="checkbox"]:checked { background: #e6e6e6; box-shadow: none; }
+.check input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 4px; border-left: 1.75px solid var(--on-light); border-bottom: 1.75px solid var(--on-light); transform: translateY(-1px) rotate(-45deg); }
+.check input[type="radio"] { border-radius: 50%; }
+.check input[type="radio"]:checked { box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.check input[type="radio"]:checked::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.check input:focus-visible { box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), var(--focus-ring); }
+.radios { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; }
+.radios legend { padding: 0; margin-bottom: 8px; }
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 560px) { .controls { grid-template-columns: 1fr; } }
+
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-2); }
+.switch { width: 34px; height: 20px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--surface-selected); box-shadow: inset 0 0 0 1px var(--line-strong); position: relative; cursor: pointer; transition: background-color var(--t-fast); flex-shrink: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: var(--r-xs); background: rgba(255,255,255,.6); transition: transform var(--t-fast) var(--ease), background-color var(--t-fast); }
+.switch[aria-checked="true"] { background: #e6e6e6; box-shadow: inset 0 1px 0.4px #fff; }
+.switch[aria-checked="true"]::after { transform: translateX(14px); background: var(--on-light); }
+.switch:focus-visible { box-shadow: var(--focus-ring); }
+
+.slider { position: relative; height: 20px; display: flex; align-items: center; }
+.slider-track { position: absolute; left: 0; right: 0; height: 4px; border-radius: var(--r-xs); background: var(--surface-selected); overflow: hidden; }
+.slider-fill { height: 100%; width: var(--v, 50%); background: rgba(255,255,255,.7); }
+.slider input { position: relative; width: 100%; margin: 0; height: 20px; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 20px; background: transparent; }
+.slider input::-moz-range-track { height: 20px; background: transparent; }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: 3px; border-radius: var(--r-sm); background: #e6e6e6; box-shadow: 0 0 0 2px rgba(0,0,0,.5), inset 0 1px 0.4px #fff; }
+.slider input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: var(--r-sm); background: #e6e6e6; box-shadow: 0 0 0 2px rgba(0,0,0,.5), inset 0 1px 0.4px #fff; }
+.slider input:focus-visible { box-shadow: none; }
+.slider input:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring); }
+.slider input:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ring); }
+.slider-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.slider-head output { font: 500 12px/1 var(--font-mono); color: var(--text-2); }
+
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip .chip-ico { width: 16px; height: 16px; border-radius: var(--r-sm); background: var(--surface-selected); display: grid; place-items: center; color: var(--text-label); }
+.badge { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: var(--r-pill); font: 500 10px/13px var(--font-sans); letter-spacing: 0.2px; }
+.badge-beta { color: var(--text-label); background: var(--surface-1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.badge-pro { color: var(--on-light); background: #e6e6e6; font-weight: 600; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px 0 7px; border-radius: var(--r-pill); font-size: 12px; font-weight: 500; white-space: nowrap; box-shadow: var(--shadow-chip); }
+.pill i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.pill-done { background: var(--surface-hover); color: var(--text-2); }
+.pill-done i { background: #fff; }
+.pill-prog { color: var(--text-label); }
+.pill-prog i { box-shadow: inset 0 0 0 1.25px rgba(255,255,255,.6); background: transparent; }
+.pill-block { color: var(--text-2); }
+.pill-block i { background: var(--accent); }
+
+.avatars { display: flex; }
+.av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--text-2); background: #1c1d20; box-shadow: 0 0 0 2px var(--bg), inset 0 0 0 1px var(--line-strong); }
+.av + .av { margin-left: -6px; }
+.av.more { color: var(--text-muted); background: #141517; }
+.progress-meta { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.progress-meta b { font-size: 13px; font-weight: 500; }
+.tip { position: relative; display: inline-flex; }
+.tip-bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; padding: 6px 8px; border-radius: var(--r-md); background: #26272a; box-shadow: var(--shadow-popover), inset 0 0 0 1px var(--line-strong), var(--hl-top); font-size: 12px; color: var(--text-2); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--t-fast), translate var(--t-fast); z-index: 5; display: flex; gap: 8px; align-items: center; }
+.tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; translate: -50% 0; }
+
+.alerts { display: grid; gap: 10px; }
+.alert { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-faint); font-size: 14px; }
+.alert svg { margin-top: 2px; color: var(--text-label); }
+.alert b { font-weight: 500; display: block; color: var(--text); }
+.alert span { color: var(--text-body); }
+.alert-success svg { color: #fff; }
+.alert-warn { border-color: var(--line-strong); }
+.alert-warn svg { color: var(--text-2); }
+.alert-error { background: rgba(255,99,99,.05); border-color: rgba(255,99,99,.22); }
+.alert-error svg { color: var(--accent); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; color: var(--text-muted); list-style: none; margin: 0; padding: 0; }
+.crumbs a { color: var(--text-body); transition: color var(--t-fast); border-radius: var(--r-xs); }
+.crumbs a:hover { color: #fff; }
+.crumbs li { display: inline-flex; align-items: center; gap: 6px; }
+.crumbs [aria-current] { color: var(--text); font-weight: 500; }
+.pager { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.pager button, .pager span { min-width: 30px; height: 30px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-body); font-size: 13px; font-weight: 500; display: inline-grid; place-items: center; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
+.pager span { cursor: default; color: var(--text-muted); }
+.pager button:hover { background: var(--surface-3); color: #fff; }
+.pager button[aria-current="page"] { background: var(--surface-selected); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+
+.code { border-radius: var(--r-xl); overflow: hidden; }
+.code-head { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.code-head .btn { margin-left: auto; height: 24px; padding: 4px 8px; font-size: 12px; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 500 12.5px/1.7 var(--font-mono); color: var(--text-muted); }
+.code .k { color: var(--text-2); } .code .s { color: var(--text-body); } .code .n { color: #fff; }
+
+/* Toast + modal */
+.toast-zone { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 100; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: var(--r-xl); background: var(--window); box-shadow: var(--shadow-popover), var(--shadow-window), inset 0 0 0 1px var(--line-strong), var(--hl-top); font-size: 14px; pointer-events: auto; opacity: 0; transform: translateY(8px); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
+.toast.is-in { opacity: 1; transform: none; }
+.toast > div { min-width: 0; }
+.toast b { font-weight: 500; display: block; }
+.toast span { color: var(--text-muted); font-size: 12px; }
+.toast .btn { margin-left: auto; }
+dialog.modal { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--r-xl); background: var(--window); color: var(--text); box-shadow: var(--shadow-window), var(--shadow-popover), inset 0 0 0 1px var(--line-strong), var(--hl-top); }
+dialog.modal::backdrop { background: rgba(7,8,10,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 0 20px; }
+.modal-body { padding: 8px 20px 20px; display: grid; gap: 14px; }
+.modal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modal-stats div { padding: 10px 12px; border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-faint); }
+.modal-stats b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.icon-btn { width: 30px; height: 30px; padding: 0; }
+
+/* Table */
+.table-wrap { margin-top: 48px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+thead th { text-align: left; font: 500 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding: 16px 20px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody td { padding: 14px 20px; border-bottom: 1px solid var(--line-faint); color: var(--text-body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background-color var(--t-fast); }
+tbody tr:hover { background: var(--surface-1); }
+td.date-c { color: var(--text-2); font-weight: 500; }
+td.plan-c { color: var(--text); }
+.comp { display: flex; align-items: center; gap: 10px; }
+.comp .bar { width: 96px; }
+.comp b { font: 500 12px/1 var(--font-mono); color: var(--text-label); min-width: 34px; }
+.table-foot { display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+
+/* Testimonials */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+.quote { display: grid; gap: 24px; align-content: space-between; border-radius: var(--r-xl); }
+.quote blockquote { margin: 0; font-size: 16px; line-height: 1.55; letter-spacing: -0.01em; color: var(--text-2); }
+.quote figcaption { display: flex; gap: 10px; align-items: center; }
+.quote figcaption b { display: block; font-size: 14px; font-weight: 500; }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+
+/* Pricing */
+.price-toggle { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.disc { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: var(--r-pill); background: #fff; color: var(--on-light); font: 600 11px/1 var(--font-sans); }
+.pricing { max-width: var(--w-content); margin: 48px auto 0; display: grid; grid-template-columns: 1fr 1.05fr 1fr; align-items: stretch; }
+.tier { padding: 40px 28px; display: grid; gap: 20px; align-content: start; }
+.tier.featured { margin-block: -10px; padding: 48px 32px; border-radius: var(--r-xl); }
+.tier-name { font-size: 20px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; }
+.tier-tag { font-size: 14px; font-weight: 500; color: var(--gray-1); margin: 2px 0 0; }
+.price { font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; font-variant-numeric: tabular-nums; }
+.price small { font: 500 13px/1 var(--font-mono); color: var(--text-muted); letter-spacing: 0; }
+.price s { font-size: 20px; font-weight: 500; color: var(--gray-2); letter-spacing: -0.01em; order: -1; width: 100%; margin-bottom: 6px; }
+.price s[hidden] { display: none; }
+.tier .btn { width: 100%; }
+.feat { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14px; }
+.feat li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.feat b { font-weight: 500; }
+.feat span { color: var(--text-body); display: block; }
+.chk { width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1.25px rgba(255,255,255,.5); display: grid; place-items: center; color: rgba(255,255,255,.6); }
+@media (max-width: 900px) {
+  .pricing { grid-template-columns: 1fr; gap: 16px; background: none; border: 0; }
+  .tier { border: 1px solid var(--line-solid); border-radius: var(--r-xl); background: var(--panel); }
+  .tier.featured { margin: 0; background: var(--panel-raised); }
+}
+
+/* FAQ */
+.faq { max-width: var(--w-faq); margin: 48px auto 0; padding-inline: 20px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; border-radius: var(--r-xs); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { transition: rotate 180ms; color: var(--text-label); }
+.faq details[open] summary svg { rotate: 180deg; }
+.faq p { margin: 0 0 20px; font-size: 15px; line-height: 22px; color: var(--text-body); }
+
+/* CTA */
+.cta-form { display: flex; gap: 8px; width: 100%; max-width: 420px; margin-top: 12px; }
+.cta-form[hidden], .help[hidden] { display: none; }
+.cta-form .input { flex: 1; min-width: 0; }
+.cta-form .btn { height: 42px; }
+.cta-ok { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 16px; border-radius: var(--r-row); background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: var(--hl-top); font-size: 14px; }
+.cta-ok[hidden] { display: none; }
+.cta-ok b { font-weight: 500; }
+.cta-ok span { color: var(--text-body); }
+@media (max-width: 420px) { .cta-form { flex-direction: column; } }
+
+/* Glow + footer */
+.glow { height: 140px; max-width: 420px; margin: 40px auto 0; background: repeating-linear-gradient(135deg, transparent 0 34px, rgba(255,60,60,.7) 36px, rgba(150,10,30,.4) 44px, transparent 50px); -webkit-mask-image: radial-gradient(60% 100% at 50% 100%, #000, transparent); mask-image: radial-gradient(60% 100% at 50% 100%, #000, transparent); filter: blur(1px); }
+footer { border-top: 1px solid var(--line); padding: 56px 0 40px; }
+.fcols { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 24px; font-size: 14px; }
+.fcols h4 { margin: 0 0 20px; font-size: 14px; font-weight: 500; }
+.fcols a:not(.brand) { display: block; color: var(--text-body); margin-bottom: 12px; transition: color var(--t-fast); width: fit-content; border-radius: var(--r-xs); }
+.fcols a:not(.brand):hover { color: #fff; }
+.fbrand p { margin: 14px 0 0; max-width: 240px; }
+.fbottom { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; font-size: 13px; color: var(--text-muted); }
+.made { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 760px) { .fcols { grid-template-columns: 1fr 1fr; } .fbrand { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7Z" fill="currentColor"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 14 14"><path d="M3.5 5.25 7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 14 14"><path d="M5.25 3.5 8.75 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 14 14"><path d="M8.75 3.5 5.25 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5.5 8.2 1.8 1.8 3.2-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5.1" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 16 16"><path d="M7.13 2.6a1 1 0 0 1 1.74 0l5.4 9.4a1 1 0 0 1-.87 1.5H2.6a1 1 0 0 1-.87-1.5l5.4-9.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></symbol>
+    <symbol id="i-err" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5.9 5.9 4.2 4.2M10.1 5.9l-4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-side" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5-7-4.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 16 16"><path d="M2.5 9.5 4 3.5h8l1.5 6v3h-11v-3Zm0 0h3.2l.8 1.5h3l.8-1.5h3.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-curve" viewBox="0 0 16 16"><path d="M2 12c2.5 0 3-7 6-7s3.5 5 6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8l1-5.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="6" cy="4" r="1"/><circle cx="10" cy="4" r="1"/><circle cx="6" cy="8" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8m0 0-3-3m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 16 16"><path d="M2 6.5a9 9 0 0 1 12 0M4.3 9a5.6 5.6 0 0 1 7.4 0M6.6 11.4a2.2 2.2 0 0 1 2.8 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- 1. NAV -->
+<div class="nav-wrap" id="nav">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#hero" aria-label="Nocturne home"><span class="brand-mark"><svg class="ico" width="12" height="12" style="width:12px;height:12px"><use href="#i-moon"/></svg></span>Nocturne</a>
+    <div class="nav-links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#footer">Changelog</a><a href="#components">Docs</a></div>
+    <div class="nav-actions">
+      <a class="btn btn-secondary" href="#cta">Log in</a>
+      <a class="btn btn-primary" href="#pricing">Start free</a>
+    </div>
+    <button class="btn btn-ghost menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#footer">Changelog</a><a href="#components">Docs</a>
+      <div class="sheet-actions"><a class="btn btn-secondary" href="#cta">Log in</a><a class="btn btn-primary" href="#pricing">Start free</a></div>
+    </div>
+  </nav>
+</div>
+
+<main>
+<!-- 2. HERO -->
+<section id="hero">
+  <header class="hero">
+    <span class="eyebrow">Focus for night owls</span>
+    <h1 class="h1">Your best hours start after dark.</h1>
+    <p class="lead">Nocturne plans tonight around your real energy, then guards it while you work.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#pricing"><svg class="ico"><use href="#i-download"/></svg>Download for Windows</a>
+      <a class="btn btn-secondary" href="#tabs">See how it works</a>
+    </div>
+    <p class="mono-fine">Free for 14 days · No card needed</p>
+  </header>
+
+  <div class="stage">
+    <div class="desktop">
+      <div class="window app" role="img" aria-label="Nocturne app showing tonight's plan and a running Deep Focus timer">
+        <aside class="sidebar" aria-hidden="true">
+          <div class="side-tools"><svg class="ico"><use href="#i-side"/></svg><svg class="ico"><use href="#i-search"/></svg><svg class="ico"><use href="#i-plus"/></svg><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">K</span></span></div>
+          <div class="grp"><svg class="ico" style="width:14px;height:14px"><use href="#i-folder"/></svg>Tonight</div>
+          <div class="item sel"><svg class="ico" style="width:14px;height:14px"><use href="#i-moon"/></svg>Night Plan</div>
+          <div class="item"><svg class="ico" style="width:14px;height:14px"><use href="#i-bolt"/></svg>Deep Focus</div>
+          <div class="item"><svg class="ico" style="width:14px;height:14px"><use href="#i-inbox"/></svg>Quiet Inbox<span class="count">12</span></div>
+          <div class="grp"><svg class="ico" style="width:14px;height:14px"><use href="#i-folder"/></svg>Insights</div>
+          <div class="item"><svg class="ico" style="width:14px;height:14px"><use href="#i-curve"/></svg>Energy Curve</div>
+          <div class="item"><svg class="ico" style="width:14px;height:14px"><use href="#i-sun"/></svg>Morning Brief</div>
+          <div class="date">Projects</div>
+          <div class="item">Novel · Chapter 4</div>
+          <div class="item">Sync worker</div>
+          <div class="item">Thesis, lit review</div>
+        </aside>
+        <section class="main">
+          <div class="titlebar">
+            <span class="tb-icons" aria-hidden="true"><svg class="ico" style="width:14px;height:14px"><use href="#i-chev-l"/></svg><svg class="ico" style="width:14px;height:14px"><use href="#i-chev-r"/></svg><svg class="ico" style="width:14px;height:14px"><use href="#i-plus"/></svg></span>
+            <span class="tb-title">Tonight · Tue 9 Dec</span>
+            <span class="tb-status"><i class="live-dot"></i>Deep Focus · <span data-timer>24:17</span></span>
+          </div>
+          <div class="app-body">
+            <div class="plan">
+              <div class="plan-head"><b>Night Plan</b><span class="meta">4 blocks · 3h 30m · Energy high until 00:10</span></div>
+              <div class="blk">
+                <span class="blk-time">21:30</span>
+                <div class="blk-card now">
+                  <div class="blk-row"><span class="row-title">Chapter 4 draft</span><span class="meta">21:30–23:00 · 90 min</span></div>
+                  <div class="tasks">
+                    <div class="task done"><span class="cbx on"><svg width="10" height="10"><use href="#i-check"/></svg></span><span class="t">Outline the scene beats</span><span class="tag">Writing</span></div>
+                    <div class="task"><span class="cbx"></span><span class="t">Draft 1,200 words</span><span class="tag">Writing</span><span class="tag">High energy</span></div>
+                    <div class="task"><span class="cbx"></span><span class="t">Pick a working title</span><span class="tag">10 min</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="blk">
+                <span class="blk-time">23:00</span>
+                <div class="blk-card quiet"><div class="blk-row"><span class="row-title">Break · tea and a stretch</span><span class="meta">20 min</span></div></div>
+              </div>
+              <div class="blk">
+                <span class="blk-time">23:20</span>
+                <div class="blk-card"><div class="blk-row"><span class="row-title">Refactor sync worker</span><span class="meta">23:20–00:30 · 70 min</span></div></div>
+              </div>
+              <div class="blk">
+                <span class="blk-time">00:30</span>
+                <div class="blk-card"><div class="blk-row"><span class="row-title">Quiet Inbox · answer once</span><span class="meta">00:30–01:00 · 30 min</span></div></div>
+              </div>
+            </div>
+            <div class="side-r">
+              <div class="focus-card">
+                <div class="lbl"><span>Deep Focus</span><span class="meta">of 90 min</span></div>
+                <div class="timer" data-timer>24:17</div>
+                <div class="bar"><i data-timer-bar style="width:27%"></i></div>
+                <span class="meta">Notifications muted · 2 apps dimmed</span>
+                <div class="focus-actions"><span class="btn btn-ghost"><svg class="ico" style="width:12px;height:12px"><use href="#i-pause"/></svg>Pause</span><span class="btn btn-ghost">End</span></div>
+              </div>
+              <div class="inbox-head"><span>Quiet Inbox</span><span class="count">12</span></div>
+              <div class="rows fade-bottom" style="gap:6px">
+                <div class="mini-row"><span class="who">MR</span><div><b>Mara Reyes</b><span>Proofs for the cover, when you can</span></div></div>
+                <div class="mini-row"><span class="who">DL</span><div><b>Deploy log</b><span>Build 4821 passed on main</span></div></div>
+                <div class="mini-row"><span class="who">JS</span><div><b>Jonah Sato</b><span>Thursday sync moved to 10:30</span></div></div>
+                <div class="mini-row"><span class="who">KA</span><div><b>Kit Alder</b><span>Invoice #0192 received</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="composer"><svg class="ico"><use href="#i-plus"/></svg><span class="ph">Add a task, @ a project, or / for commands…</span><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">K</span></span></div>
+        </section>
+      </div>
+      <div class="taskbar" aria-hidden="true"><span>⊞</span><span class="tray"><svg width="12" height="12"><use href="#i-wifi"/></svg><span>21:54</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LOGOS -->
+<section id="logos" class="logos" aria-label="Teams using Nocturne">
+  <p class="meta logos-cap">Trusted after hours at</p>
+  <div class="logo-row">
+    <span class="wm wm-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 8h12" stroke="currentColor" stroke-width="1.6"/></svg>Halcyon Labs</span>
+    <span class="wm wm-2">Northwind&nbsp;Studio</span>
+    <span class="wm wm-3">Marrow<em>&amp;</em>Vane</span>
+    <span class="wm wm-4"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 15C4 9 7 4 12.5 1.5 12 7 8.5 11 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>quillfeather</span>
+    <span class="wm wm-5">Ashgrove</span>
+    <span class="wm wm-6">Lumen<em>/</em>Press</span>
+  </div>
+</section>
+
+<!-- 4. FEATURES -->
+<section id="features" class="section" style="padding-top:140px">
+  <div class="container">
+    <div class="intro sec-head">
+      <span class="eyebrow">Features</span>
+      <h2 class="h2">Built for the hours after ten</h2>
+      <p class="lead">Six tools that plan the night, protect it, and hand the morning a clean start.</p>
+    </div>
+    <div class="bento">
+      <article class="card">
+        <div class="bento-text top"><h3 class="h3">Night Plan</h3><p class="small">Drag tomorrow's tasks into tonight's blocks. Nocturne sizes them to your energy curve.</p></div>
+        <div class="rows fade-bottom">
+          <div class="row"><span class="tile30 tt">21:30</span><div><div class="row-title">Chapter 4 draft</div><span class="meta">90 min · High energy</span></div></div>
+          <div class="row"><span class="tile30 tt">23:20</span><div><div class="row-title">Refactor sync worker</div><span class="meta">70 min · Steady</span></div></div>
+          <div class="row"><span class="tile30 tt">00:30</span><div><div class="row-title">Quiet Inbox, answer once</div><span class="meta">30 min · Winding down</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="mock-focus">
+          <div class="dim-rows" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="meta">Deep Focus · Chapter 4 draft</span>
+          <div class="timer" data-timer>24:17</div>
+          <div class="bar"><i data-timer-bar style="width:27%"></i></div>
+          <span class="meta">Notifications muted until 23:00</span>
+        </div>
+        <div class="bento-text"><h3 class="h3">Deep Focus</h3><p class="small">A full-screen session timer that mutes notifications and dims everything else.</p></div>
+      </article>
+      <article class="card">
+        <div class="bento-text top"><h3 class="h3">Quiet Inbox</h3><p class="small">Messages wait in one calm queue until your session ends.</p></div>
+        <div class="rows fade-bottom">
+          <div class="row"><span class="tile30">MR</span><div><div class="row-title">Mara Reyes</div><span class="meta">Proofs for the cover · Arrives 23:00</span></div><span class="count trail">3</span></div>
+          <div class="row"><span class="tile30">DL</span><div><div class="row-title">Deploy log</div><span class="meta">Build 4821 passed · Arrives 23:00</span></div><span class="count trail">7</span></div>
+          <div class="row"><span class="tile30">JS</span><div><div class="row-title">Jonah Sato</div><span class="meta">Thursday sync moved · Arrives 23:00</span></div><span class="count trail">2</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="bento-text top"><h3 class="h3">Energy Curve</h3><p class="small">Learns when you actually focus well and schedules hard work there.</p></div>
+        <div class="curve">
+          <div class="curve-legend"><svg class="ico" style="width:14px;height:14px"><use href="#i-curve"/></svg>Focus quality, last 30 nights<span class="meta">Peak 22:40–00:10</span></div>
+          <svg viewBox="0 0 400 120" aria-label="Energy curve peaking around 23:30" role="img">
+            <g stroke="rgba(255,255,255,.06)" stroke-width="1"><path d="M0 30h400M0 60h400M0 90h400"/></g>
+            <path d="M0 98 C40 96 70 92 100 80 S150 40 185 26 S225 14 245 20 S290 50 320 72 S370 98 400 104" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M0 108 C60 106 110 100 160 90 S250 70 300 84 S370 104 400 110" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <circle cx="232" cy="16" r="9" fill="rgba(255,99,99,.18)"/>
+            <circle cx="232" cy="16" r="3.5" fill="#ff6363"/>
+          </svg>
+          <div class="curve-axis"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="brief fade-bottom">
+          <div class="brief-head"><b>Morning Brief</b><span class="meta">07:00 · Wed 10 Dec</span></div>
+          <dl>
+            <dt>Finished</dt><dd>4 of 5 tasks · 1,340 words drafted</dd>
+            <dt>Focus</dt><dd>3h 12m across 4 sessions</dd>
+            <dt>Left open</dt><dd>Pick a working title</dd>
+            <dt>Next</dt><dd>Chapter 5 outline at 21:30</dd>
+            <dt>Inbox</dt><dd>12 delivered, 2 need a reply</dd>
+          </dl>
+        </div>
+        <div class="bento-text"><h3 class="h3">Morning Brief</h3><p class="small">A one-page recap at 7am of what you finished and what's next.</p></div>
+      </article>
+      <article class="card">
+        <div class="window palette">
+          <div class="p-search"><svg class="ico" style="color:var(--text-muted)"><use href="#i-search"/></svg><span>Start focus</span><span class="hint">Run <span class="kbd">↵</span></span></div>
+          <div class="p-label">Commands</div>
+          <div class="p-row sel"><span class="p-ico"><svg width="12" height="12"><use href="#i-play"/></svg></span><b>Start Deep Focus</b><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">F</span></span></div>
+          <div class="p-row"><span class="p-ico"><svg width="12" height="12"><use href="#i-plus"/></svg></span><b>Add to Night Plan</b><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">N</span></span></div>
+          <div class="p-row"><span class="p-ico"><svg width="12" height="12"><use href="#i-inbox"/></svg></span><b>Open Quiet Inbox</b><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">I</span></span></div>
+          <div class="p-foot"><b style="font-weight:500">Run Command</b><span class="kbd">↵</span><span class="sp">Actions</span><span class="kbd">Ctrl</span><span class="kbd">K</span></div>
+        </div>
+        <div class="bento-text"><h3 class="h3">Shortcuts</h3><p class="small">Every action has a key. <span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">K</span></span> opens the command bar.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. STATS -->
+<section id="stats" class="section">
+  <div class="container">
+    <div class="panel stats">
+      <div class="stat"><span class="stat-num">2.4M</span><span class="small">focus sessions logged</span></div>
+      <div class="stat"><span class="stat-num">38<small>min</small></span><span class="small">average session</span></div>
+      <div class="stat"><span class="stat-num">91%</span><span class="small">finish their night plan</span></div>
+      <div class="stat"><span class="stat-num">4.9</span><span class="small">average rating, 12k reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TABS -->
+<section id="tabs" class="section">
+  <div class="container">
+    <div class="intro">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">One loop, every night</h2>
+      <p class="lead">Plan before you start, focus while you work, review over coffee.</p>
+    </div>
+    <div class="tabs-bar">
+      <div class="segmented" role="tablist" aria-label="How Nocturne works">
+        <button role="tab" id="tab-plan" aria-selected="true" aria-controls="panel-plan">Plan</button>
+        <button role="tab" id="tab-focus" aria-selected="false" aria-controls="panel-focus" tabindex="-1">Focus</button>
+        <button role="tab" id="tab-review" aria-selected="false" aria-controls="panel-review" tabindex="-1">Review</button>
+      </div>
+    </div>
+
+    <div class="tab-panel split" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="0">
+      <div class="stack">
+        <h3 class="h2" style="font-size:24px">Drag tomorrow into tonight</h3>
+        <p class="body">Pull tasks from your backlog into evening blocks. Nocturne stretches or trims each block to fit your energy curve.</p>
+        <div class="sub"><h4 class="h3">Sized to your energy</h4><p class="small">Hard work lands on your peak; email lands on your slump.</p></div>
+        <div class="sub"><h4 class="h3">Import in one paste</h4><p class="small">Plain text, CSV, or most task apps through the import screen.</p></div>
+      </div>
+      <div class="window tw">
+        <div class="tw-title">Night Plan<span class="meta">Tue 9 Dec</span></div>
+        <div class="tw-body">
+          <div class="drag"><svg class="ico grip"><use href="#i-grip"/></svg><span class="row-title">Chapter 4 draft</span><span class="meta">21:30 · 90 min</span></div>
+          <div class="drag lifted"><svg class="ico grip"><use href="#i-grip"/></svg><span class="row-title">Pick a working title</span><span class="meta">10 min</span></div>
+          <div class="drop">Drop to place at 23:00 · fits before break</div>
+          <div class="drag"><svg class="ico grip"><use href="#i-grip"/></svg><span class="row-title">Refactor sync worker</span><span class="meta">23:20 · 70 min</span></div>
+          <div class="drag"><svg class="ico grip"><use href="#i-grip"/></svg><span class="row-title">Quiet Inbox, answer once</span><span class="meta">00:30 · 30 min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel split" id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" tabindex="0" hidden>
+      <div class="stack">
+        <h3 class="h2" style="font-size:24px">Everything else goes quiet</h3>
+        <p class="body">Deep Focus fills the screen with one task and a timer. Notifications wait in Quiet Inbox until you stop.</p>
+        <div class="sub"><h4 class="h3">Dims the rest</h4><p class="small">Other windows fade back so the work in front of you is the only thing lit.</p></div>
+        <div class="sub"><h4 class="h3">Ends on your terms</h4><p class="small">Pause, extend, or stop. Your inbox arrives in one batch when you do.</p></div>
+      </div>
+      <div class="window tw">
+        <div class="tw-title">Deep Focus<span class="meta">Chapter 4 draft</span></div>
+        <div class="focus-full">
+          <span class="meta">Session 2 of 4</span>
+          <div class="timer" data-timer>24:17</div>
+          <div class="bar" style="width:220px"><i data-timer-bar style="width:27%"></i></div>
+          <span class="meta">12 messages waiting in Quiet Inbox</span>
+          <div class="demo-row" style="justify-content:center;margin-top:6px"><span class="btn btn-ghost"><svg class="ico" style="width:12px;height:12px"><use href="#i-pause"/></svg>Pause</span><span class="btn btn-ghost">+10 min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel split" id="panel-review" role="tabpanel" aria-labelledby="tab-review" tabindex="0" hidden>
+      <div class="stack">
+        <h3 class="h2" style="font-size:24px">Wake up to where you left off</h3>
+        <p class="body">At 7am, Morning Brief lays out what you finished, what slipped, and the first block of tonight.</p>
+        <div class="sub"><h4 class="h3">A week at a glance</h4><p class="small">See focus time per night and spot the evenings that work best.</p></div>
+        <div class="sub"><h4 class="h3">Carry-over, handled</h4><p class="small">Unfinished tasks roll into tomorrow's plan, already sized.</p></div>
+      </div>
+      <div class="window tw">
+        <div class="tw-title">Review<span class="meta">Last 7 nights · 15h 14m</span></div>
+        <div class="tw-body" style="gap:10px">
+          <div class="week" aria-hidden="true"><i style="height:52%"></i><i style="height:94%"></i><i style="height:16%"></i><i style="height:73%"></i><i style="height:38%"></i><i class="hi" style="height:100%"></i><i style="height:86%"></i></div>
+          <div class="week-l" aria-hidden="true"><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span></div>
+          <div class="row" style="padding:12px 14px;margin-top:6px"><span class="tile30"><svg class="ico" style="width:14px;height:14px"><use href="#i-sun"/></svg></span><div><div class="row-title">Best night: Monday</div><span class="meta">3h 05m focus · 5 sessions · 100% done</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMPONENTS -->
+<section id="components" class="section">
+  <div class="container">
+    <div class="intro">
+      <span class="eyebrow">Components</span>
+      <h2 class="h2">The parts, in one place</h2>
+      <p class="lead">Every control in Nocturne, in the same material.</p>
+    </div>
+
+    <div class="sheet">
+      <!-- Buttons -->
+      <div class="card span-2">
+        <div class="card-head"><h3 class="h3">Buttons</h3><span class="meta">.btn</span></div>
+        <div>
+          <p class="demo-label">Variants</p>
+          <div class="demo-row">
+            <button class="btn btn-primary" type="button">Start session</button>
+            <button class="btn btn-secondary" type="button">Add block</button>
+            <button class="btn btn-ghost" type="button">Skip tonight</button>
+            <button class="btn btn-danger" type="button"><svg class="ico" style="width:14px;height:14px"><use href="#i-trash"/></svg>Delete plan</button>
+            <button class="btn btn-secondary" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+        <div>
+          <p class="demo-label">Sizes, icon, loading</p>
+          <div class="demo-row">
+            <button class="btn btn-secondary btn-sm" type="button">Small</button>
+            <button class="btn btn-secondary" type="button">Medium</button>
+            <button class="btn btn-secondary btn-lg" type="button">Large</button>
+            <button class="btn btn-secondary" type="button"><svg class="ico"><use href="#i-play"/></svg>Start focus</button>
+            <button class="btn btn-primary" type="button" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Syncing</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="card span-2">
+        <div class="card-head"><h3 class="h3">Inputs</h3><span class="meta">.input</span></div>
+        <div class="fields">
+          <div class="field">
+            <label for="f-name">Plan name</label>
+            <input class="input" id="f-name" type="text" value="Chapter 4 night" aria-describedby="f-name-h">
+            <p class="help" id="f-name-h">Shown at the top of tomorrow's Morning Brief.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input class="input is-error" id="f-email" type="email" value="ines@halcyon" aria-invalid="true" aria-describedby="f-email-h">
+            <p class="help is-error" id="f-email-h">Enter a full address, like ines@halcyon.studio.</p>
+          </div>
+          <div class="field">
+            <label for="f-energy">Block energy</label>
+            <div class="select-wrap">
+              <select class="input" id="f-energy"><option>High · peak hours</option><option>Steady</option><option>Winding down</option></select>
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-chev"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-search">Search</label>
+            <div class="search-wrap">
+              <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <input class="input" id="f-search" type="search" placeholder="Search tasks and commands">
+              <span class="kbds" aria-hidden="true"><span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+            </div>
+          </div>
+          <div class="field span-2" style="grid-column:1/-1">
+            <label for="f-notes">Notes for the morning</label>
+            <textarea class="input" id="f-notes" placeholder="Where you stopped, what to pick up first…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selection -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Selection</h3><span class="meta">checkbox · radio · switch</span></div>
+        <div class="controls">
+          <div style="display:grid;gap:10px">
+            <p class="demo-label" style="margin:0">Checkbox</p>
+            <label class="check"><input type="checkbox" checked> Mute notifications</label>
+            <label class="check"><input type="checkbox"> Dim other windows</label>
+          </div>
+          <fieldset class="radios">
+            <legend class="demo-label">Brief arrives</legend>
+            <label class="check"><input type="radio" name="brief" checked> 07:00</label>
+            <label class="check"><input type="radio" name="brief"> 08:30</label>
+            <label class="check"><input type="radio" name="brief"> When I wake</label>
+          </fieldset>
+        </div>
+        <div class="switch-row"><span id="sw-l">Quiet Inbox during sessions</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-l"></button></div>
+        <div class="switch-row"><span id="sw-l2">Weekend plans</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-l2"></button></div>
+      </div>
+
+      <!-- Range + segmented -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Range &amp; segmented</h3><span class="meta">.slider · .segmented</span></div>
+        <div>
+          <div class="slider-head"><label class="demo-label" for="f-len" style="margin:0">Session length</label><output id="f-len-out" for="f-len">90 min</output></div>
+          <div class="slider" style="--v:69.2%"><div class="slider-track"><div class="slider-fill"></div></div><input id="f-len" type="range" min="15" max="120" step="5" value="90"></div>
+        </div>
+        <div>
+          <p class="demo-label">Default view</p>
+          <div class="segmented" role="group" aria-label="Default view" data-seg>
+            <button type="button" aria-pressed="true">Tonight</button>
+            <button type="button" aria-pressed="false">Week</button>
+            <button type="button" aria-pressed="false">Brief</button>
+          </div>
+          <p class="help" style="margin-top:8px" aria-live="polite">Opens on <b style="font-weight:500;color:var(--text-2)" data-seg-out>Tonight</b>.</p>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Chips, badges, status</h3><span class="meta">.chip · .badge · .pill</span></div>
+        <div class="chips-row" role="group" aria-label="Filter by energy" data-chips>
+          <button class="chip is-active" type="button" aria-pressed="true"><span class="chip-ico"><svg width="10" height="10"><use href="#i-bolt"/></svg></span>High energy</button>
+          <button class="chip" type="button" aria-pressed="false"><span class="chip-ico"><svg width="10" height="10"><use href="#i-curve"/></svg></span>Steady</button>
+          <button class="chip" type="button" aria-pressed="false"><span class="chip-ico"><svg width="10" height="10"><use href="#i-moon"/></svg></span>Winding down</button>
+        </div>
+        <div class="demo-row"><span class="badge-new">New</span><span class="badge badge-beta">Beta</span><span class="badge badge-pro">Pro</span></div>
+        <div class="demo-row"><span class="pill pill-done"><i></i>Done</span><span class="pill pill-prog"><i></i>In progress</span><span class="pill pill-block"><i></i>Blocked</span></div>
+      </div>
+
+      <!-- People & progress -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">People, progress, keys</h3><span class="meta">.av · .bar · .kbd</span></div>
+        <div class="demo-row" style="justify-content:space-between">
+          <div class="avatars" aria-label="5 people focusing"><span class="av">IO</span><span class="av">TM</span><span class="av">PL</span><span class="av">MR</span><span class="av more">+3</span></div>
+          <span class="tip"><button class="btn btn-ghost" type="button" aria-describedby="tip-1">Hover for shortcut</button><span class="tip-bubble" role="tooltip" id="tip-1">Command bar <span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">K</span></span></span></span>
+        </div>
+        <div>
+          <div class="progress-meta"><b>Night plan</b><span class="meta">3 of 4 blocks · 75%</span></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="Night plan progress"><i style="width:75%"></i></div>
+        </div>
+        <div class="demo-row"><span class="kbds"><span class="kbd">Ctrl</span><span class="kbd">K</span></span><span class="small">Command bar</span><span class="kbds" style="margin-left:12px"><span class="kbd">Ctrl</span><span class="kbd">F</span></span><span class="small">Focus</span></div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="card span-2">
+        <div class="card-head"><h3 class="h3">Alerts</h3><span class="meta">.alert</span></div>
+        <div class="alerts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+          <div class="alert" role="status"><svg class="ico"><use href="#i-info"/></svg><div><b>Brief scheduled</b><span>Your Morning Brief will arrive at 07:00.</span></div></div>
+          <div class="alert alert-success" role="status"><svg class="ico"><use href="#i-check-c"/></svg><div><b>Plan complete</b><span>All 4 blocks done. 3h 12m of focus tonight.</span></div></div>
+          <div class="alert alert-warn" role="status"><svg class="ico"><use href="#i-warn"/></svg><div><b>Running past your peak</b><span>This block ends after 00:10, when your focus usually drops.</span></div></div>
+          <div class="alert alert-error" role="alert"><svg class="ico"><use href="#i-err"/></svg><div><b>Sync paused</b><span>We couldn't reach the server. Changes are saved on this device.</span></div></div>
+        </div>
+      </div>
+
+      <!-- Overlays -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Toast &amp; modal</h3><span class="meta">Esc closes</span></div>
+        <p class="small">A toast confirms quietly. A modal asks before something final.</p>
+        <div class="demo-row">
+          <button class="btn btn-secondary" type="button" data-toast>Save plan</button>
+          <button class="btn btn-secondary" type="button" data-modal-open>End session…</button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Breadcrumb &amp; pagination</h3><span class="meta">nav</span></div>
+        <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="#components">Plans</a><svg width="12" height="12" aria-hidden="true"><use href="#i-chev-r"/></svg></li><li><a href="#components">December</a><svg width="12" height="12" aria-hidden="true"><use href="#i-chev-r"/></svg></li><li><span aria-current="page">Tue 9 Dec</span></li></ol></nav>
+        <nav aria-label="Pagination" class="pager" data-pager>
+          <button type="button" aria-label="Previous page" data-step="-1"><svg width="14" height="14"><use href="#i-chev-l"/></svg></button>
+          <button type="button" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><span>…</span><button type="button">9</button>
+          <button type="button" aria-label="Next page" data-step="1"><svg width="14" height="14"><use href="#i-chev-r"/></svg></button>
+        </nav>
+      </div>
+
+      <!-- Code -->
+      <div class="card span-2">
+        <div class="card-head"><h3 class="h3">Code block</h3><span class="meta">Export · JSON</span></div>
+        <div class="window code">
+          <div class="code-head"><span>night-plan-2026-12-09.json</span><button class="btn btn-ghost" type="button" data-copy><svg class="ico" style="width:12px;height:12px"><use href="#i-copy"/></svg>Copy</button></div>
+<pre id="code-json"><code>{
+  <span class="k">"night"</span>: <span class="s">"2026-12-09"</span>,
+  <span class="k">"energy_peak"</span>: [<span class="s">"22:40"</span>, <span class="s">"00:10"</span>],
+  <span class="k">"blocks"</span>: [
+    { <span class="k">"start"</span>: <span class="s">"21:30"</span>, <span class="k">"end"</span>: <span class="s">"23:00"</span>, <span class="k">"task"</span>: <span class="s">"Chapter 4 draft"</span>, <span class="k">"energy"</span>: <span class="s">"high"</span> },
+    { <span class="k">"start"</span>: <span class="s">"23:20"</span>, <span class="k">"end"</span>: <span class="s">"00:30"</span>, <span class="k">"task"</span>: <span class="s">"Refactor sync worker"</span>, <span class="k">"energy"</span>: <span class="s">"steady"</span> }
+  ],
+  <span class="k">"focus_minutes"</span>: <span class="n">192</span>,
+  <span class="k">"completed"</span>: <span class="n">0.8</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TABLE -->
+<section id="table" class="section">
+  <div class="container">
+    <div class="intro">
+      <span class="eyebrow">History</span>
+      <h2 class="h2">Last 7 nights</h2>
+      <p class="lead">Every session, logged and comparable at a glance.</p>
+    </div>
+    <div class="panel table-wrap" tabindex="0" role="region" aria-label="Last 7 nights table">
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Plan</th><th scope="col">Focus time</th><th scope="col">Sessions</th><th scope="col">Completion</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="date-c">Tue 9 Dec</td><td class="plan-c">Chapter 4 draft</td><td>2h 41m</td><td>4</td><td><div class="comp"><div class="bar"><i style="width:92%"></i></div><b>92%</b></div></td><td><span class="pill pill-done"><i></i>Done</span></td></tr>
+          <tr><td class="date-c">Mon 8 Dec</td><td class="plan-c">Sync worker refactor</td><td>3h 05m</td><td>5</td><td><div class="comp"><div class="bar"><i style="width:100%"></i></div><b>100%</b></div></td><td><span class="pill pill-done"><i></i>Done</span></td></tr>
+          <tr><td class="date-c">Sun 7 Dec</td><td class="plan-c">Weekly review</td><td>1h 12m</td><td>2</td><td><div class="comp"><div class="bar"><i style="width:75%"></i></div><b>75%</b></div></td><td><span class="pill pill-done"><i></i>Done</span></td></tr>
+          <tr><td class="date-c">Sat 6 Dec</td><td class="plan-c">Portfolio edits</td><td>2h 18m</td><td>3</td><td><div class="comp"><div class="bar"><i style="width:60%"></i></div><b>60%</b></div></td><td><span class="pill pill-prog"><i></i>In progress</span></td></tr>
+          <tr><td class="date-c">Fri 5 Dec</td><td class="plan-c">Grant application</td><td>0h 48m</td><td>1</td><td><div class="comp"><div class="bar"><i style="width:25%"></i></div><b>25%</b></div></td><td><span class="pill pill-block"><i></i>Blocked</span></td></tr>
+          <tr><td class="date-c">Thu 4 Dec</td><td class="plan-c">Lit review, ch. 2</td><td>2h 56m</td><td>4</td><td><div class="comp"><div class="bar"><i style="width:100%"></i></div><b>100%</b></div></td><td><span class="pill pill-done"><i></i>Done</span></td></tr>
+          <tr><td class="date-c">Wed 3 Dec</td><td class="plan-c">Invoices and email</td><td>1h 34m</td><td>3</td><td><div class="comp"><div class="bar"><i style="width:88%"></i></div><b>88%</b></div></td><td><span class="pill pill-done"><i></i>Done</span></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot" style="min-width:760px"><span>7 nights · 15h 14m focus · 22 sessions</span><span>Average session 41 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="intro">
+      <span class="eyebrow">Night owls</span>
+      <h2 class="h2">Planned around, not fought</h2>
+      <p class="lead">What people say after a month of working late on purpose.</p>
+    </div>
+    <div class="quotes">
+      <figure class="card quote" style="margin:0"><blockquote>"I stopped fighting my sleep schedule and started planning around it. My output doubled."</blockquote><figcaption><span class="av">IO</span><span><b>Ines Okafor</b><span class="meta">Illustrator</span></span></figcaption></figure>
+      <figure class="card quote" style="margin:0"><blockquote>"The Quiet Inbox alone is worth it. I answer email once, at midnight, and I'm done."</blockquote><figcaption><span class="av">TM</span><span><b>Teo Marsh</b><span class="meta">Backend engineer</span></span></figcaption></figure>
+      <figure class="card quote" style="margin:0"><blockquote>"Morning Brief is the first thing I read. It tells me exactly where I left off."</blockquote><figcaption><span class="av">PL</span><span><b>Priya Lund</b><span class="meta">PhD candidate</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PRICING -->
+<section id="pricing" class="section" style="padding-inline:20px">
+  <div class="intro">
+    <span class="eyebrow">Pricing</span>
+    <h2 class="h2">Start free. Stay for the nights.</h2>
+    <div class="price-toggle">
+      <div class="segmented" role="group" aria-label="Billing period" data-billing>
+        <button type="button" aria-pressed="true" data-period="monthly">Monthly</button>
+        <button type="button" aria-pressed="false" data-period="yearly">Yearly <span class="disc">2 months free</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="pricing panel">
+    <div class="tier">
+      <div><p class="tier-name">Dusk</p><p class="tier-tag">For trying a few late nights.</p></div>
+      <div class="price">$0<small>/ forever</small></div>
+      <a class="btn btn-secondary" href="#cta">Get started</a>
+      <ul class="feat">
+        <li><i class="chk"></i><b>3 night plans a week</b></li>
+        <li><i class="chk"></i><b>Deep Focus timer</b></li>
+        <li><i class="chk"></i><b>Basic shortcuts</b></li>
+      </ul>
+    </div>
+    <div class="tier featured panel-raised">
+      <div><p class="tier-name">Midnight</p><p class="tier-tag">Everything for one night owl.</p></div>
+      <div class="price"><s data-old hidden>$96</s><span data-price data-m="$8" data-y="$80">$8</span><small data-unit data-m="/ month" data-y="/ year">/ month</small></div>
+      <a class="btn btn-primary" href="#cta">Choose Midnight</a>
+      <ul class="feat">
+        <li><i class="chk"></i><div><b>Unlimited night plans</b><span>Plan every night, any length.</span></div></li>
+        <li><i class="chk"></i><div><b>Quiet Inbox</b><span>One calm queue during sessions.</span></div></li>
+        <li><i class="chk"></i><div><b>Energy Curve <span class="badge-new">New</span></b><span>Hard work scheduled at your peak.</span></div></li>
+        <li><i class="chk"></i><div><b>Morning Brief</b><span>A one-page recap at 7am.</span></div></li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div><p class="tier-name">Coven</p><p class="tier-tag">For teams that work late together.</p></div>
+      <div class="price"><s data-old hidden>$168</s><span data-price data-m="$14" data-y="$140">$14</span><small data-unit data-m="/ user / month" data-y="/ user / year">/ user / month</small></div>
+      <a class="btn btn-secondary" href="#cta">Choose Coven</a>
+      <ul class="feat">
+        <li><i class="chk"></i><b>Everything in Midnight</b></li>
+        <li><i class="chk"></i><b>Shared night plans</b></li>
+        <li><i class="chk"></i><b>Team focus stats</b></li>
+        <li><i class="chk"></i><b>Admin controls</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq" class="section">
+  <div class="intro" style="gap:0"><h2 class="h2" style="font-size:20px">FAQs</h2><p style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.01em;color:var(--gray-2)">Questions from the late shift.</p></div>
+  <div class="faq">
+    <details open><summary>Does Nocturne work if I'm not a night owl? <svg width="14" height="14" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. Energy Curve learns your real focus hours, whenever they are.</p></details>
+    <details><summary>What happens to notifications during a session? <svg width="14" height="14" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>They queue in Quiet Inbox and arrive together when you stop.</p></details>
+    <details><summary>Can I import tasks? <svg width="14" height="14" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>From plain text, CSV, and most task apps through the import screen.</p></details>
+    <details><summary>Is my data private? <svg width="14" height="14" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Plans and sessions sync end-to-end encrypted. We never sell or train on your data.</p></details>
+  </div>
+</section>
+
+<!-- 12. CTA -->
+<section id="cta" class="section" style="padding-bottom:0">
+  <div class="container">
+    <div class="intro">
+      <span class="eyebrow">Tonight</span>
+      <h2 class="h2">Plan the night. Own the morning.</h2>
+      <p class="lead">Join the list and get Midnight free for your first 14 nights.</p>
+      <form class="cta-form" novalidate data-cta>
+        <label class="sr-only" for="cta-email">Email address</label>
+        <input class="input" id="cta-email" type="email" placeholder="you@latehours.studio" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Join the list</button>
+      </form>
+      <p class="help" data-cta-err hidden style="color:var(--accent)">Enter a valid email so we can reach you.</p>
+      <div class="cta-ok" data-cta-ok hidden role="status"><svg class="ico"><use href="#i-check-c"/></svg><div><b>You're on the list.</b> <span>We'll write before midnight.</span></div></div>
+      <p class="mono-fine" style="margin-top:4px">Free for 14 days · No card needed</p>
+    </div>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+</section>
+</main>
+
+<!-- 13. FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="fcols">
+      <div class="fbrand">
+        <a class="brand" href="#hero"><span class="brand-mark"><svg width="12" height="12"><use href="#i-moon"/></svg></span>Nocturne</a>
+        <p class="small">Focus and planning for people who do their best work late at night.</p>
+      </div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#footer">Changelog</a><a href="#hero">Download</a></div>
+      <div><h4>Resources</h4><a href="#components">Docs</a><a href="#components">Shortcuts</a><a href="#faq">Import guide</a></div>
+      <div><h4>Company</h4><a href="#footer">About</a><a href="#footer">Careers</a><a href="#footer">Press kit</a></div>
+      <div><h4>Legal</h4><a href="#faq">Privacy</a><a href="#footer">Terms</a><a href="#footer">Security</a></div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Nocturne Labs. Plans and sessions are end-to-end encrypted.</span>
+      <span class="made mono-fine"><svg width="12" height="12" aria-hidden="true" style="color:var(--text-label)"><use href="#i-moon"/></svg>Made at 2:14am</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-zone" aria-live="polite" data-toast-zone></div>
+
+<dialog class="modal" id="end-modal" aria-labelledby="end-title">
+  <div class="modal-head"><h3 class="h3" id="end-title">End this session?</h3><button class="btn btn-ghost icon-btn" type="button" data-modal-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="modal-body">
+    <p class="small">Your focus time is saved. Quiet Inbox will deliver everything that arrived while you worked.</p>
+    <div class="modal-stats"><div><span class="meta">Focused</span><b data-timer>24:17</b></div><div><span class="meta">Waiting</span><b>12 messages</b></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-secondary" type="button" data-modal-close>Keep going</button><button class="btn btn-primary" type="button" data-modal-close data-end>End session</button></div>
+</dialog>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Mobile menu */
+  var menuBtn = $('.menu-btn'), sheet = $('#nav-sheet');
+  function setMenu(open) {
+    sheet.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(sheet.hidden); });
+  $$('a', sheet).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); menuBtn.focus(); } });
+
+  /* Live Deep Focus timer (counts up from 24:17 of 90:00) */
+  var secs = 24 * 60 + 17, total = 90 * 60;
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function paintTimer() {
+    $$('[data-timer]').forEach(function (el) { el.textContent = fmt(secs); });
+    $$('[data-timer-bar]').forEach(function (el) { el.style.width = (secs / total * 100).toFixed(1) + '%'; });
+  }
+  var ticking = setInterval(function () { secs = Math.min(secs + 1, total); paintTimer(); }, 1000);
+
+  /* Tabs */
+  var tabs = $$('[role="tab"]');
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* Generic pressed groups */
+  function pressGroup(group, onChange) {
+    var btns = $$('button', group);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('is-active'); });
+        b.setAttribute('aria-pressed', 'true');
+        if (b.classList.contains('chip')) b.classList.add('is-active');
+        if (onChange) onChange(b);
+      });
+    });
+  }
+  var segOut = $('[data-seg-out]');
+  pressGroup($('[data-seg]'), function (b) { segOut.textContent = b.textContent; });
+  pressGroup($('[data-chips]'));
+
+  /* Pricing toggle */
+  pressGroup($('[data-billing]'), function (b) {
+    var yearly = b.getAttribute('data-period') === 'yearly';
+    $$('[data-price], [data-unit]').forEach(function (el) { el.textContent = el.getAttribute(yearly ? 'data-y' : 'data-m'); });
+    $$('[data-old]').forEach(function (el) { el.hidden = !yearly; });
+  });
+
+  /* Switches */
+  $$('.switch').forEach(function (s) {
+    s.addEventListener('click', function () { s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); });
+  });
+
+  /* Range slider */
+  var range = $('#f-len'), out = $('#f-len-out');
+  function paintRange() {
+    var p = (range.value - range.min) / (range.max - range.min) * 100;
+    range.parentElement.style.setProperty('--v', p + '%');
+    out.textContent = range.value + ' min';
+  }
+  range.addEventListener('input', paintRange); paintRange();
+
+  /* Pagination */
+  var pager = $('[data-pager]');
+  var pages = $$('button:not([data-step])', pager);
+  function goPage(btn) { pages.forEach(function (p) { p.removeAttribute('aria-current'); }); btn.setAttribute('aria-current', 'page'); }
+  pages.forEach(function (p) { p.addEventListener('click', function () { goPage(p); }); });
+  $$('[data-step]', pager).forEach(function (s) {
+    s.addEventListener('click', function () {
+      var cur = pages.findIndex(function (p) { return p.hasAttribute('aria-current'); });
+      var next = Math.max(0, Math.min(pages.length - 1, cur + Number(s.getAttribute('data-step'))));
+      goPage(pages[next]);
+    });
+  });
+
+  /* Toast */
+  var zone = $('[data-toast-zone]'), toastTimer;
+  function toast(title, sub) {
+    zone.innerHTML = '';
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg><div><b></b><span></span></div><button class="btn btn-ghost" type="button">Undo</button>';
+    t.querySelector('b').textContent = title;
+    t.querySelector('span').textContent = sub;
+    t.querySelector('button').addEventListener('click', function () { hide(); });
+    zone.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('is-in'); }); });
+    function hide() { t.classList.remove('is-in'); setTimeout(function () { if (t.parentNode) t.remove(); }, 300); }
+    clearTimeout(toastTimer); toastTimer = setTimeout(hide, 3200);
+  }
+  $('[data-toast]').addEventListener('click', function () { toast('Night plan saved', '4 blocks · 3h 30m · Tue 9 Dec'); });
+  $('[data-copy]').addEventListener('click', function () {
+    var text = $('#code-json').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function () {}); }
+    toast('Copied to clipboard', 'night-plan-2026-12-09.json');
+  });
+
+  /* Modal (native dialog: Esc closes; backdrop click closes) */
+  var modal = $('#end-modal'), opener = $('[data-modal-open]');
+  opener.addEventListener('click', function () {
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+  });
+  $$('[data-modal-close]', modal).forEach(function (b) { b.addEventListener('click', function () { modal.close(); }); });
+  $('[data-end]', modal).addEventListener('click', function () { toast('Session ended', fmt(secs) + ' focused · Quiet Inbox delivered'); });
+  modal.addEventListener('click', function (e) {
+    if (e.target !== modal) return;
+    var r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
+  modal.addEventListener('close', function () { opener.focus(); });
+
+  /* CTA form */
+  var form = $('[data-cta]'), ok = $('[data-cta-ok]'), err = $('[data-cta-err]'), email = $('#cta-email');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      err.hidden = false; email.classList.add('is-error'); email.setAttribute('aria-invalid', 'true'); email.focus(); return;
+    }
+    err.hidden = true; email.classList.remove('is-error'); email.removeAttribute('aria-invalid');
+    form.hidden = true; ok.hidden = false;
+  });
+  email.addEventListener('input', function () { if (!err.hidden) { err.hidden = true; email.classList.remove('is-error'); } });
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(ticking); }
+})();
+</script>
+</body>
+</html>
