@@ -1,7 +1,7 @@
 <title>Design Skill Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=UnifrakturMaguntia&family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@600&family=Cinzel:wght@500&family=Jacquard+24&family=Gloock&family=Bodoni+Moda:ital,wght@1,500&family=Hanken+Grotesk&family=Instrument+Sans&family=Newsreader&family=Archivo&family=Geist&family=Spectral&family=IBM+Plex+Sans&family=Albert+Sans&family=Schibsted+Grotesk&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=UnifrakturMaguntia&family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@600&family=Cinzel:wght@500&family=Jacquard+24&family=Gloock&family=Bodoni+Moda:ital,wght@1,500&family=Hanken+Grotesk&family=Instrument+Sans&family=Newsreader&family=Archivo&family=Geist&family=Spectral&family=IBM+Plex+Sans&family=Albert+Sans&family=Schibsted+Grotesk&family=Pirata+One&family=Familjen+Grotesk&display=swap">
 <style>
 /* Design lab: a neutral graphite workbench so the ten specimens carry all the color. Single deliberate dark theme. */
 :root {
@@ -59,6 +59,12 @@ button { cursor: pointer; }
 .steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--fg-2); }
 .steps li b { color: var(--fg); font-weight: 500; }
 .steps .k { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); padding-top: 3px; }
+
+.findings { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--fg-2); font-size: 13.5px; }
+.findings b { color: var(--fg); font-weight: 500; }
+.diff { margin: 0; font-size: 12.5px; color: var(--fg-2); padding-left: 10px; border-left: 2px solid var(--accent); }
+.diff b { color: var(--fg-3); font-weight: 500; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+.badge.base { border-color: var(--fg); color: var(--fg); }
 
 /* ---------- filters ---------- */
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 20px; }
@@ -213,7 +219,8 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Design Skill Lab</b><span class="mono">Round 1</span></div>
+    <div class="brand"><b>Design Skill Lab</b><span class="mono" id="round-label">Round 2</span></div>
+    <div class="views" role="group" aria-label="Round" id="round-switch"></div>
     <div class="views" role="tablist" aria-label="View">
       <button role="tab" id="tab-gallery" data-view="gallery" aria-selected="true">Gallery</button>
       <button role="tab" id="tab-compare" data-view="compare" aria-selected="false">Compare</button>
@@ -228,10 +235,10 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
   <section id="view-gallery" class="view">
     <div class="wrap intro">
       <div>
-        <span class="mono eyebrow">Nocturne · one brief, ten directions</span>
-        <h1>Ten takes on one landing page. <em>Pick what feels like you.</em></h1>
+        <span class="mono eyebrow" id="intro-eyebrow">Nocturne · one brief, ten directions</span>
+        <h1 id="intro-h1">Ten takes on one landing page. <em>Pick what feels like you.</em></h1>
       </div>
-      <div style="display:grid;gap:16px">
+      <div style="display:grid;gap:16px" id="intro-r1">
         <p>Every page has the same product, copy and sections: nav, hero, features, a full component sheet, a data table, pricing, FAQ. Only the design changes, so differences in type, color, shape and material are easy to see. 01 is the control: the design skill exactly as written today.</p>
         <ol class="steps">
           <li><span class="k">1</span><span><b>Open each page</b> and scroll it at desktop and mobile size.</span></li>
@@ -239,6 +246,16 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
           <li><span class="k">3</span><span><b>Use Compare</b> to see the same section across all ten and star the best one.</span></li>
           <li><span class="k">4</span><span><b>Tell Claude</b> "read my design lab", and it pulls your ratings from here to rewrite the skill.</span></li>
         </ol>
+      </div>
+      <div style="display:grid;gap:14px" id="intro-r2" hidden>
+        <p>Round 2 is built from your round 1 ratings. <b style="color:var(--fg);font-weight:500">01 Synthesis is the new base</b>; every other page changes one or two things from it, listed under "Changed" on each card. Rate them the same way.</p>
+        <ul class="findings">
+          <li><b>Out:</b> glow, gradients, frosted glass, slow fades and drifting motion.</li>
+          <li><b>Type:</b> heavy, characterful faces (Grenze, Jacquard, Big Shoulders, Gloock), not thin elegant serifs.</li>
+          <li><b>Color:</b> near-black with one hot accent. Light is tested again in 05 Bone.</li>
+          <li><b>Layout:</b> left-aligned and grid-ruled, not the centered Raycast skeleton. Round 1's 02 top bar kept.</li>
+          <li><b>Modes:</b> 03 Foundry is Monolith refined as a separate industrial mode.</li>
+        </ul>
       </div>
     </div>
     <div class="wrap">
@@ -345,7 +362,10 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
 </div>
 
 <script>
-const SPECS = [{"id":"v01","name":"Control","tagline":"The design skill exactly as written today","gothic":0,"theme":"dark","display":"Inter","body":"Inter","mono":"JetBrains Mono","palette":["#07080A","#111214","#FFFFFF","#FF6363","#56C2FF"],"radius":"2–8px (sharp)","material":"Translucent glass layers, hairlines + top highlight","density":"Airy (120–170px sections)","layout":"Centered intros, bento grid, app-window hero","motion":"Minimal: 150ms hovers, press nudge","accentUse":"One red accent, ≤3 per screen","brief":"CONTROL GROUP. Follow ../design/SKILL.md and its references (tokens.css, components.md, assets/example.html) to the letter. Do not add any idea that isn't in the skill. This is the baseline everything else is compared against."},{"id":"v02","name":"Vigil","tagline":"The control's materials with a blackletter headline voice","gothic":2,"theme":"dark","display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#08080A","#121216","#F4F1EC","#D94A38","#8C8A86"],"radius":"2–6px (sharp)","material":"Same glass layers + hairlines as the control","density":"Airy","layout":"Same skeleton as the control","motion":"Minimal, plus a slow ember glow behind the hero","accentUse":"Ember red, restrained","brief":"Isolate the typography variable. Keep the control's near-black glass system (hairline borders, inset top highlights, tactile light primary button, bento, sharp radii) but swap the voice: Grenze Gotisch for H1/H2 and the wordmark only (weights 500-700, slightly tighter tracking, large sizes), Hanken Grotesk for everything else, Fragment Mono for eyebrows/meta. Text is a warm off-white (#F4F1EC) at opacities. Accent shifts to ember (#D94A38). Show how a gothic display face feels on an otherwise modern, precise SaaS page."},{"id":"v03","name":"Reliquary","tagline":"Warm umber dark, high-contrast serif, gilded hairlines","gothic":1,"theme":"dark","display":"Cormorant Garamond","body":"Instrument Sans","mono":"DM Mono","palette":["#0F0C0A","#1A1511","#EDE4D6","#C8A45D","#6E5F4E"],"radius":"0–2px","material":"Flat surfaces, thin gold rules, no glass","density":"Airy, editorial","layout":"Asymmetric editorial grid: big left-aligned headings, offset columns, numbered margins","motion":"Slow, elegant fades and a line-draw on rules","accentUse":"Antique gold for rules, numerals and one CTA","brief":"A dark luxury-editorial take, like a museum or an old bookbinder gone digital. Cormorant Garamond at large display sizes (use light 300 and italic 400 for contrast within headlines), Instrument Sans for UI and body, DM Mono for labels. Warm umber canvas (not cold black). Gold (#C8A45D) appears as 1px rules, small caps labels, and the primary button. Left-aligned, asymmetric layouts with generous margins. Cards are defined by rules, not boxes."},{"id":"v04","name":"Vellum","tagline":"Illuminated manuscript meets modern product page","gothic":3,"theme":"light","display":"UnifrakturMaguntia","body":"Newsreader","mono":"IBM Plex Mono","palette":["#F2ECE1","#E8DFCF","#1A1612","#A8281C","#2F4A3A"],"radius":"0px","material":"Paper: subtle grain texture (SVG noise), ink rules, double borders","density":"Medium, book-like","layout":"Manuscript: two-column text, drop caps, marginalia notes, rubricated headings","motion":"Almost none; ink-like underline on hover","accentUse":"Rubric red for initials, headings' first letters, key buttons","brief":"The most gothic variant. A light parchment page (#F2ECE1) with real blackletter: UnifrakturMaguntia for the wordmark, H1 and large section titles ONLY (never body, never buttons). Newsreader serif for body (readable, 17-18px), IBM Plex Mono for data/table/code. Rubric red (#A8281C) on drop caps and the first letter of headings, like a manuscript. Marginalia: small side notes in the margins on desktop. Paper grain via inline SVG feTurbulence. Buttons are ink-black rectangles with paper text, or outlined double-rule boxes. Still a working modern product page: the app mockup is a clean UI drawn as if printed on the page."},{"id":"v05","name":"Monolith","tagline":"Brutalist industrial: condensed grotesque, hard edges, signal orange","gothic":0,"theme":"dark","display":"Big Shoulders Display","body":"Archivo","mono":"Space Mono","palette":["#0D0D0D","#1A1A1A","#F2F2F2","#FF5A1F","#3A3A3A"],"radius":"0px","material":"Flat, 2px solid borders, hard offset shadows (6px 6px 0)","density":"Dense, packed grid","layout":"Visible grid lines, giant condensed headings edge to edge, index numbers, spec-sheet blocks","motion":"Snappy: instant state changes, marquee ticker for logos","accentUse":"Signal orange as blocks and highlights, used boldly","brief":"Industrial/brutalist, like a control panel or a shipping manifest. Big Shoulders Display at weight 800-900, uppercase, huge (clamp up to ~140px) for headlines; Archivo for body; Space Mono for labels, numbers and table. Visible 1px grid lines dividing the page into cells. Buttons are flat rectangles with 2px borders and a hard 4-6px offset shadow that collapses on press. Orange (#FF5A1F) is used as solid fill blocks, not glows. Dense: tight section spacing (64-80px), info-rich. Logos run in a marquee."},{"id":"v06","name":"Nightglass","tagline":"Soft, rounded, frosted glass over a midnight aurora","gothic":0,"theme":"dark","display":"Bricolage Grotesque","body":"Geist","mono":"Geist Mono","palette":["#070A14","#0E1426","#EAF2FF","#8BE9FF","#B79CFF"],"radius":"14–28px (round)","material":"Heavy backdrop-blur frosted glass, inner glow borders","density":"Airy","layout":"Centered, floating cards over an ambient aurora background","motion":"Rich: slow aurora drift (canvas or CSS), cards tilt slightly on hover, spring easing","accentUse":"Ice cyan primary + soft lilac secondary, in glows","brief":"The opposite of the control on shape and material: very rounded (cards 24-28px, buttons pill/14px), heavy frosted glass (backdrop-filter blur 20-30px, rgba fills, 1px light inner borders), an animated aurora gradient in the background (cyan/lilac/deep blue, soft). Bricolage Grotesque for display (use its optical size, weight 600-700), Geist for body, Geist Mono for labels. Spring-like hover motion. This variant tests whether Sam prefers soft/round/glowy vs the control's sharp/flat."},{"id":"v07","name":"Requiem","tagline":"Cathedral symmetry: inscribed capitals, bone and crimson","gothic":2,"theme":"dark","display":"Cinzel","body":"Spectral","mono":"Courier Prime","palette":["#0B0809","#1A0D10","#E9E1D3","#9E1B2A","#5A4A44"],"radius":"2–3px","material":"Deep crimson-tinted surfaces, engraved double rules, thin ornamental SVG dividers","density":"Airy, ceremonial","layout":"Strict central symmetry, arch-shaped frames (pointed arch via clip-path/SVG) around key visuals","motion":"Slow and solemn: staggered fade-up on load, candle-flicker glow on the featured tier","accentUse":"Crimson as surfaces and one glow; bone text","brief":"Gothic cathedral atmosphere without blackletter: Cinzel (inscriptional Roman capitals, wide tracking) for headings and nav, Spectral serif for body, Courier Prime for data. Bone-colored text (#E9E1D3) on near-black with crimson-tinted sections. Use a pointed gothic arch (SVG or clip-path) to frame the hero app mockup and the featured pricing card. Thin symmetrical ornamental dividers (draw them in SVG: lines + a small diamond/cross-quatrefoil motif). Everything centered and symmetrical. It should feel ceremonial but still a sharp, usable product site."},{"id":"v08","name":"Hex","tagline":"Cyber-gothic: pixel blackletter, terminal UI, scanlines","gothic":3,"theme":"dark","display":"Jacquard 24","body":"IBM Plex Sans","mono":"IBM Plex Mono","palette":["#050506","#0F0F12","#E6E6EA","#FF2E88","#7A7A86"],"radius":"0px","material":"Terminal panels: 1px borders, ASCII box-drawing details, subtle scanlines + grain","density":"Medium-dense","layout":"Terminal / OS windows: panels with title bars, status bar footer, command-line hero","motion":"Glitch-lite: typed-out text in hero, blinking cursor, pixel hover inversions","accentUse":"Hot magenta for focus, cursor, active states","brief":"Pixel blackletter meets hacker terminal. Jacquard 24 (a pixel blackletter) for H1, section titles and the wordmark, big. IBM Plex Sans for body, IBM Plex Mono for nearly all UI chrome (nav, buttons, labels, table). Everything lives in terminal-style panels with title bars ([ nocturne://focus ]), box-drawing characters, status bars. Faint scanline overlay and noise (keep text crisp). Hover = inverted colors. Magenta (#FF2E88) as the cursor/focus/active color. The hero has a typed command line that 'runs' a plan."},{"id":"v09","name":"Fogbound","tagline":"Misty light sage, soft serif display, quiet and organic","gothic":1,"theme":"light","display":"Gloock","body":"Albert Sans","mono":"Azeret Mono","palette":["#E6EAE3","#D7DDD3","#1D2620","#4F6B57","#B88A5A"],"radius":"10–12px","material":"Matte tinted paper cards, soft long shadows, film grain","density":"Calm, medium","layout":"Split layouts: text left, visual right; alternating; soft section color bands","motion":"Gentle: drifting fog layers in hero (CSS blurred shapes), soft fades","accentUse":"Deep moss green primary, a muted copper secondary","brief":"A light, calm, misty variant to test whether Sam likes light themes at all. Fog-gray-green canvas (#E6EAE3), deep moss ink. Gloock (high-contrast, slightly dark serif) for headings, Albert Sans for body, Azeret Mono for labels. Medium radii (10-12px), matte surfaces with soft diffuse shadows, a fine film-grain overlay. Drifting blurred fog shapes in the hero. Moss green (#4F6B57) primary buttons, copper (#B88A5A) for small highlights."},{"id":"v10","name":"Atelier","tagline":"Fashion-editorial: oversized Bodoni italics, stark white, blood red","gothic":1,"theme":"light","display":"Bodoni Moda","body":"Schibsted Grotesk","mono":"Martian Mono","palette":["#FBFAF8","#EFEDE8","#0A0A0A","#9E1B1B","#8A8780"],"radius":"0px","material":"None: pure type and solid black/white blocks, thin black rules","density":"Extreme contrast: huge type, then tight small text","layout":"Magazine spreads: oversized headlines that break the grid, asymmetric columns, full-bleed black bands","motion":"Large-scale: headline letters slide in on load, horizontal scroll strip for testimonials","accentUse":"Blood red, used once or twice per screen, tiny","brief":"A high-fashion magazine. Bodoni Moda at enormous sizes (clamp up to ~180px) with italics and tight tracking, Schibsted Grotesk for body and UI (small, 13-15px, confident), Martian Mono for tiny labels. Stark off-white page, pure black type, full-bleed black bands that invert the palette. Headlines break the grid and overlap section edges. Blood red (#9E1B1B) only on 1-2 tiny details per screen (an index number, a dot). Zero radius, zero shadows. The app mockup should feel like a product shot on a magazine page."}];
+const ALL_SPECS = [{"round":1,"id":"v01","name":"Control","tagline":"The design skill exactly as written today","gothic":0,"theme":"dark","display":"Inter","body":"Inter","mono":"JetBrains Mono","palette":["#07080A","#111214","#FFFFFF","#FF6363","#56C2FF"],"radius":"2–8px (sharp)","material":"Translucent glass layers, hairlines + top highlight","density":"Airy (120–170px sections)","layout":"Centered intros, bento grid, app-window hero","motion":"Minimal: 150ms hovers, press nudge","accentUse":"One red accent, ≤3 per screen","brief":"CONTROL GROUP. Follow ../design/SKILL.md and its references (tokens.css, components.md, assets/example.html) to the letter. Do not add any idea that isn't in the skill. This is the baseline everything else is compared against."},{"round":1,"id":"v02","name":"Vigil","tagline":"The control's materials with a blackletter headline voice","gothic":2,"theme":"dark","display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#08080A","#121216","#F4F1EC","#D94A38","#8C8A86"],"radius":"2–6px (sharp)","material":"Same glass layers + hairlines as the control","density":"Airy","layout":"Same skeleton as the control","motion":"Minimal, plus a slow ember glow behind the hero","accentUse":"Ember red, restrained","brief":"Isolate the typography variable. Keep the control's near-black glass system (hairline borders, inset top highlights, tactile light primary button, bento, sharp radii) but swap the voice: Grenze Gotisch for H1/H2 and the wordmark only (weights 500-700, slightly tighter tracking, large sizes), Hanken Grotesk for everything else, Fragment Mono for eyebrows/meta. Text is a warm off-white (#F4F1EC) at opacities. Accent shifts to ember (#D94A38). Show how a gothic display face feels on an otherwise modern, precise SaaS page."},{"round":1,"id":"v03","name":"Reliquary","tagline":"Warm umber dark, high-contrast serif, gilded hairlines","gothic":1,"theme":"dark","display":"Cormorant Garamond","body":"Instrument Sans","mono":"DM Mono","palette":["#0F0C0A","#1A1511","#EDE4D6","#C8A45D","#6E5F4E"],"radius":"0–2px","material":"Flat surfaces, thin gold rules, no glass","density":"Airy, editorial","layout":"Asymmetric editorial grid: big left-aligned headings, offset columns, numbered margins","motion":"Slow, elegant fades and a line-draw on rules","accentUse":"Antique gold for rules, numerals and one CTA","brief":"A dark luxury-editorial take, like a museum or an old bookbinder gone digital. Cormorant Garamond at large display sizes (use light 300 and italic 400 for contrast within headlines), Instrument Sans for UI and body, DM Mono for labels. Warm umber canvas (not cold black). Gold (#C8A45D) appears as 1px rules, small caps labels, and the primary button. Left-aligned, asymmetric layouts with generous margins. Cards are defined by rules, not boxes."},{"round":1,"id":"v04","name":"Vellum","tagline":"Illuminated manuscript meets modern product page","gothic":3,"theme":"light","display":"UnifrakturMaguntia","body":"Newsreader","mono":"IBM Plex Mono","palette":["#F2ECE1","#E8DFCF","#1A1612","#A8281C","#2F4A3A"],"radius":"0px","material":"Paper: subtle grain texture (SVG noise), ink rules, double borders","density":"Medium, book-like","layout":"Manuscript: two-column text, drop caps, marginalia notes, rubricated headings","motion":"Almost none; ink-like underline on hover","accentUse":"Rubric red for initials, headings' first letters, key buttons","brief":"The most gothic variant. A light parchment page (#F2ECE1) with real blackletter: UnifrakturMaguntia for the wordmark, H1 and large section titles ONLY (never body, never buttons). Newsreader serif for body (readable, 17-18px), IBM Plex Mono for data/table/code. Rubric red (#A8281C) on drop caps and the first letter of headings, like a manuscript. Marginalia: small side notes in the margins on desktop. Paper grain via inline SVG feTurbulence. Buttons are ink-black rectangles with paper text, or outlined double-rule boxes. Still a working modern product page: the app mockup is a clean UI drawn as if printed on the page."},{"round":1,"id":"v05","name":"Monolith","tagline":"Brutalist industrial: condensed grotesque, hard edges, signal orange","gothic":0,"theme":"dark","display":"Big Shoulders Display","body":"Archivo","mono":"Space Mono","palette":["#0D0D0D","#1A1A1A","#F2F2F2","#FF5A1F","#3A3A3A"],"radius":"0px","material":"Flat, 2px solid borders, hard offset shadows (6px 6px 0)","density":"Dense, packed grid","layout":"Visible grid lines, giant condensed headings edge to edge, index numbers, spec-sheet blocks","motion":"Snappy: instant state changes, marquee ticker for logos","accentUse":"Signal orange as blocks and highlights, used boldly","brief":"Industrial/brutalist, like a control panel or a shipping manifest. Big Shoulders Display at weight 800-900, uppercase, huge (clamp up to ~140px) for headlines; Archivo for body; Space Mono for labels, numbers and table. Visible 1px grid lines dividing the page into cells. Buttons are flat rectangles with 2px borders and a hard 4-6px offset shadow that collapses on press. Orange (#FF5A1F) is used as solid fill blocks, not glows. Dense: tight section spacing (64-80px), info-rich. Logos run in a marquee."},{"round":1,"id":"v06","name":"Nightglass","tagline":"Soft, rounded, frosted glass over a midnight aurora","gothic":0,"theme":"dark","display":"Bricolage Grotesque","body":"Geist","mono":"Geist Mono","palette":["#070A14","#0E1426","#EAF2FF","#8BE9FF","#B79CFF"],"radius":"14–28px (round)","material":"Heavy backdrop-blur frosted glass, inner glow borders","density":"Airy","layout":"Centered, floating cards over an ambient aurora background","motion":"Rich: slow aurora drift (canvas or CSS), cards tilt slightly on hover, spring easing","accentUse":"Ice cyan primary + soft lilac secondary, in glows","brief":"The opposite of the control on shape and material: very rounded (cards 24-28px, buttons pill/14px), heavy frosted glass (backdrop-filter blur 20-30px, rgba fills, 1px light inner borders), an animated aurora gradient in the background (cyan/lilac/deep blue, soft). Bricolage Grotesque for display (use its optical size, weight 600-700), Geist for body, Geist Mono for labels. Spring-like hover motion. This variant tests whether Sam prefers soft/round/glowy vs the control's sharp/flat."},{"round":1,"id":"v07","name":"Requiem","tagline":"Cathedral symmetry: inscribed capitals, bone and crimson","gothic":2,"theme":"dark","display":"Cinzel","body":"Spectral","mono":"Courier Prime","palette":["#0B0809","#1A0D10","#E9E1D3","#9E1B2A","#5A4A44"],"radius":"2–3px","material":"Deep crimson-tinted surfaces, engraved double rules, thin ornamental SVG dividers","density":"Airy, ceremonial","layout":"Strict central symmetry, arch-shaped frames (pointed arch via clip-path/SVG) around key visuals","motion":"Slow and solemn: staggered fade-up on load, candle-flicker glow on the featured tier","accentUse":"Crimson as surfaces and one glow; bone text","brief":"Gothic cathedral atmosphere without blackletter: Cinzel (inscriptional Roman capitals, wide tracking) for headings and nav, Spectral serif for body, Courier Prime for data. Bone-colored text (#E9E1D3) on near-black with crimson-tinted sections. Use a pointed gothic arch (SVG or clip-path) to frame the hero app mockup and the featured pricing card. Thin symmetrical ornamental dividers (draw them in SVG: lines + a small diamond/cross-quatrefoil motif). Everything centered and symmetrical. It should feel ceremonial but still a sharp, usable product site."},{"round":1,"id":"v08","name":"Hex","tagline":"Cyber-gothic: pixel blackletter, terminal UI, scanlines","gothic":3,"theme":"dark","display":"Jacquard 24","body":"IBM Plex Sans","mono":"IBM Plex Mono","palette":["#050506","#0F0F12","#E6E6EA","#FF2E88","#7A7A86"],"radius":"0px","material":"Terminal panels: 1px borders, ASCII box-drawing details, subtle scanlines + grain","density":"Medium-dense","layout":"Terminal / OS windows: panels with title bars, status bar footer, command-line hero","motion":"Glitch-lite: typed-out text in hero, blinking cursor, pixel hover inversions","accentUse":"Hot magenta for focus, cursor, active states","brief":"Pixel blackletter meets hacker terminal. Jacquard 24 (a pixel blackletter) for H1, section titles and the wordmark, big. IBM Plex Sans for body, IBM Plex Mono for nearly all UI chrome (nav, buttons, labels, table). Everything lives in terminal-style panels with title bars ([ nocturne://focus ]), box-drawing characters, status bars. Faint scanline overlay and noise (keep text crisp). Hover = inverted colors. Magenta (#FF2E88) as the cursor/focus/active color. The hero has a typed command line that 'runs' a plan."},{"round":1,"id":"v09","name":"Fogbound","tagline":"Misty light sage, soft serif display, quiet and organic","gothic":1,"theme":"light","display":"Gloock","body":"Albert Sans","mono":"Azeret Mono","palette":["#E6EAE3","#D7DDD3","#1D2620","#4F6B57","#B88A5A"],"radius":"10–12px","material":"Matte tinted paper cards, soft long shadows, film grain","density":"Calm, medium","layout":"Split layouts: text left, visual right; alternating; soft section color bands","motion":"Gentle: drifting fog layers in hero (CSS blurred shapes), soft fades","accentUse":"Deep moss green primary, a muted copper secondary","brief":"A light, calm, misty variant to test whether Sam likes light themes at all. Fog-gray-green canvas (#E6EAE3), deep moss ink. Gloock (high-contrast, slightly dark serif) for headings, Albert Sans for body, Azeret Mono for labels. Medium radii (10-12px), matte surfaces with soft diffuse shadows, a fine film-grain overlay. Drifting blurred fog shapes in the hero. Moss green (#4F6B57) primary buttons, copper (#B88A5A) for small highlights."},{"round":1,"id":"v10","name":"Atelier","tagline":"Fashion-editorial: oversized Bodoni italics, stark white, blood red","gothic":1,"theme":"light","display":"Bodoni Moda","body":"Schibsted Grotesk","mono":"Martian Mono","palette":["#FBFAF8","#EFEDE8","#0A0A0A","#9E1B1B","#8A8780"],"radius":"0px","material":"None: pure type and solid black/white blocks, thin black rules","density":"Extreme contrast: huge type, then tight small text","layout":"Magazine spreads: oversized headlines that break the grid, asymmetric columns, full-bleed black bands","motion":"Large-scale: headline letters slide in on load, horizontal scroll strip for testimonials","accentUse":"Blood red, used once or twice per screen, tiny","brief":"A high-fashion magazine. Bodoni Moda at enormous sizes (clamp up to ~180px) with italics and tight tracking, Schibsted Grotesk for body and UI (small, 13-15px, confident), Martian Mono for tiny labels. Stark off-white page, pure black type, full-bleed black bands that invert the palette. Headlines break the grid and overlap section edges. Blood red (#9E1B1B) only on 1-2 tiny details per screen (an index number, a dot). Zero radius, zero shadows. The app mockup should feel like a product shot on a magazine page."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-01","name":"Synthesis","tagline":"New base: Grenze headlines, ruled grid, flat panels, ember","diff":"Base for round 2. Every other round 2 page changes one or two things from this.","gothic":2,"display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#0A0A0B","#131315","#F4F1EC","#E5432F","#2A2A2E"],"brief":"THE ROUND 2 BASE: the best guess at Sam's new house style. Near-black #0A0A0B, surfaces #131315, warm off-white text #F4F1EC at opacities, ember #E5432F as the one accent. Grenze Gotisch (600-700) for the wordmark, H1 and H2 only, big and confident; Hanken Grotesk for all body and UI; Fragment Mono for labels/meta/table numbers. Structure: a ruled grid like v05 (1px lines dividing the page into cells, section index labels in mono) but calmer and less dense than v05, with v08-style mono header strips on panels and mockups. Light solid primary button (#F4F1EC bg, dark text); ember for active states, the live timer, one highlighted word in the H1, and status. Zero glow, zero gradients."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-02","name":"Hexed","tagline":"Base with pixel blackletter and magenta","diff":"Display face to Jacquard 24, accent to magenta, body and mono to IBM Plex","gothic":3,"display":"Jacquard 24","body":"IBM Plex Sans","mono":"IBM Plex Mono","palette":["#08080A","#121215","#E8E8EC","#FF2E88","#2A2A30"],"brief":"Same structure as the base (ruled grid, flat panels, mono header strips, v02 nav) but the voice of v08 Hex: Jacquard 24 pixel blackletter for wordmark/H1/H2, IBM Plex Sans body, IBM Plex Mono for UI chrome. Magenta #FF2E88 accent as solid fill/text only. Hover = colour inversion. Absolutely no glow around the hero window or anything else (Sam liked v08 but hated its glow and gradient). No scanline overlays."},{"round":2,"theme":"dark","radius":"0px","material":"Flat, 2px borders, hard 4-6px offset shadows (0 blur)","density":"Dense","layout":"Visible grid lines, spec-sheet blocks, marquee logos","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-03","name":"Foundry","tagline":"Industrial mode: Monolith refined, no glow","diff":"Separate mode candidate: condensed grotesque, orange, hard shadows, dense","gothic":0,"display":"Big Shoulders Display","body":"Archivo","mono":"Space Mono","palette":["#0C0C0C","#171717","#F2F2F2","#FF5A1F","#333333"],"brief":"Sam liked v05 Monolith on every aspect and wants it as its own design mode for certain apps (tools, dashboards, dev products). Refine it: keep Big Shoulders Display 800-900 uppercase headlines, Archivo body, Space Mono labels, orange #FF5A1F as solid blocks, 2px borders, hard offset shadows that collapse on press, visible grid lines, dense spec-sheet feel. Improve: tighter typographic rhythm, stricter alignment to the grid, more polish in the component sheet and table. Open v05.html and make the definitive, sharper version."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-04","name":"Ironclad","tagline":"Base with Pirata One and cobalt","diff":"Display face to Pirata One, accent to cobalt","gothic":2,"display":"Pirata One","body":"Familjen Grotesk","mono":"JetBrains Mono","palette":["#09090B","#121216","#EEEEF0","#3D5AFE","#2A2A30"],"brief":"Identical structure and rules to the base, testing two variables: a different, more rugged blackletter (Pirata One, display sizes only: wordmark, H1, H2) and a cool accent (cobalt #3D5AFE as solid fill/text) instead of warm ember. Body Familjen Grotesk, mono JetBrains Mono. Cool neutral greys."},{"round":2,"theme":"light","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-05","name":"Bone","tagline":"The base in a light theme","diff":"Theme to light: bone paper, black ink, ember","gothic":2,"display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#ECE8E1","#E2DDD4","#121212","#D2381F","#C9C3B8"],"brief":"Exactly the base design (Grenze, Hanken, Fragment Mono, ruled grid, flat panels, mono header strips, v02 nav) translated to a light theme: bone paper #ECE8E1, panels #E2DDD4, black ink #121212, ember #D2381F, rules #C9C3B8. Primary button is solid black with bone text. Tests whether Sam dislikes light themes or only round 1's light palettes. No paper texture, no grain: crisp and flat."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Compact: 56-72px sections, 13-14px UI text","layout":"App-first: the hero is a near full-width working app UI; sections are dense panels on a 12-col grid","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-06","name":"Console","tagline":"The base, dense and app-first","diff":"Density to compact, the app UI is the hero, Grenze only on H1 and wordmark","gothic":1,"display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#0A0A0B","#131315","#F4F1EC","#E5432F","#2A2A2E"],"brief":"Same tokens as the base, testing density: compact like a pro tool. The hero is a large, detailed app window (sidebar, plan timeline, focus timer, inbox count) that dominates the first screen, with a smaller H1 beside or above it. Sections are tight (56-72px apart), more information per screen, smaller UI type (13-14px). Section headings are H2 in Hanken Grotesk bold, not Grenze. Grenze Gotisch only on the wordmark and the H1."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Magazine spreads: oversized Grenze headlines that break the grid, asymmetric columns, full-bleed inverted bone bands","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-07","name":"Broadsheet","tagline":"The base with a magazine layout","diff":"Layout to magazine spreads: huge headlines breaking the grid, inverted bands","gothic":2,"display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#0A0A0B","#131315","#F4F1EC","#E5432F","#2A2A2E"],"brief":"Same tokens as the base, testing v10 Atelier's layout (which Sam kept) with the base's type and colour. Enormous Grenze Gotisch headlines (clamp up to ~160px) that break columns and overlap section edges, asymmetric 12-col layouts, full-bleed inverted bands (bone #F4F1EC background, black text) for stats and the CTA, small confident Hanken body text, mono index numbers. Motion stays snappy: no slide-ins."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"None: emphasis via inverted blocks, weight and underline","id":"r2-08","name":"Monochrome","tagline":"The base with no accent colour","diff":"Accent removed: emphasis by inversion and weight","gothic":2,"display":"Grenze Gotisch","body":"Hanken Grotesk","mono":"Fragment Mono","palette":["#0A0A0B","#131315","#F4F1EC","#8A8780","#2A2A2E"],"brief":"Same as the base but with zero accent colour: near-black, greys and off-white only. Emphasis comes from inversion (off-white blocks with black text), weight, underlines and size. Active states invert. Status pills differ by fill vs outline vs strikethrough rather than colour (the error state alone may use one muted red). Tests whether the hot accent matters to Sam."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-09","name":"Accent Gothic","tagline":"Gothic only as a garnish: wordmark, numerals, one word","diff":"Gothic level 1: headings in condensed Archivo; blackletter only on wordmark, stats and one H1 word","gothic":1,"display":"Archivo Condensed + Grenze Gotisch","body":"Archivo","mono":"Fragment Mono","palette":["#0A0A0B","#131315","#F4F1EC","#E5432F","#2A2A2E"],"brief":"Same structure, colour and rules as the base, calibrating how much gothic Sam wants. Headings are Archivo using its wdth axis around 75-85 for a condensed cut, weight 700-800, tight tracking, sentence case (load Archivo with the wdth axis from Google Fonts). Grenze Gotisch appears ONLY on the wordmark, one word of the H1 (e.g. 'dark'), the big stat numerals and the pricing tier names. Body Archivo 400, labels Fragment Mono."},{"round":2,"theme":"dark","radius":"0–2px","material":"Flat panels, 1px borders, mono panel-header strips","density":"Medium","layout":"Ruled grid: 1px lines divide sections into cells; left-aligned headings","motion":"Snappy: instant hovers, live timer, typed command","accentUse":"One accent as solid fill/text, never glow","id":"r2-10","name":"Gloock Night","tagline":"The base with a heavy serif instead of blackletter","diff":"Display face to Gloock (kept from Fogbound), on dark","gothic":1,"display":"Gloock","body":"Albert Sans","mono":"Azeret Mono","palette":["#0A0A0B","#131315","#F4F1EC","#E5432F","#2A2A2E"],"brief":"Same structure, colour and rules as the base, testing a non-gothic display face Sam kept in round 1: Gloock (heavy high-contrast serif) for wordmark, H1, H2 at large sizes with tight tracking. Body Albert Sans, labels Azeret Mono. Everything else as the base: ruled grid, flat panels, ember accent, snappy motion."}];
+const ROUNDS = [...new Set(ALL_SPECS.map((s) => s.round || 1))].sort();
+let ROUND = ROUNDS[ROUNDS.length - 1];
+let SPECS = ALL_SPECS.filter((s) => (s.round || 1) === ROUND);
 
 const SECTIONS = [
   ["hero", "Hero"], ["nav", "Nav"], ["logos", "Logos"], ["features", "Features"], ["stats", "Stats"],
@@ -370,20 +390,22 @@ const h = (tag, attrs = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return el;
 };
-const fontStack = (name) => `"${name}", Georgia, serif`;
-const byId = Object.fromEntries(SPECS.map((s) => [s.id, s]));
-const numOf = (s) => s.id.slice(1);
+const fontStack = (name) => `"${name.split(" + ")[0].replace(" Condensed", "")}", Georgia, serif`;
+const byId = Object.fromEntries(ALL_SPECS.map((s) => [s.id, s]));
+const numOf = (s) => s.id.slice(-2);
+const roundKey = (base) => ROUND === 1 ? base : `${base}-r${ROUND}`;
 
 /* ---------------- state + persistence ---------------- */
-const state = { ratings: {}, picks: {}, notes: "" };
-const LS_KEY = "design-lab-r1";
+const state = { ratings: {}, picksBy: {}, notesBy: {} };
+const picks = () => state.picksBy[ROUND] || {};
+const LS_KEY = "design-lab";
 let db = null;
 let mode = "connecting"; // connecting | db | local
 const saveEl = $("#save-state");
 function setSave(text, kind) { saveEl.textContent = text; saveEl.dataset.kind = kind || ""; }
 
 function loadLocal() {
-  try { const raw = localStorage.getItem(LS_KEY); if (raw) Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); state.ratings = o.ratings || {}; state.picksBy = o.picksBy || {}; state.notesBy = o.notesBy || {}; } } catch (e) {}
 }
 function saveLocal() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
@@ -424,17 +446,18 @@ function updateRating(id, patch) {
   renderAll();
 }
 function setPick(section, id) {
-  const picks = { ...state.picks };
-  if (picks[section] === id) delete picks[section]; else picks[section] = id;
-  state.picks = picks;
-  persist("lab/picks", { picks, updatedAt: new Date().toISOString() });
+  const next = { ...picks() };
+  if (next[section] === id) delete next[section]; else next[section] = id;
+  state.picksBy = { ...state.picksBy, [ROUND]: next };
+  persist("lab/" + roundKey("picks"), { picks: next, updatedAt: new Date().toISOString() });
   renderCompareStars(); renderSummary();
 }
 let notesTimer;
 function setGlobalNotes(text) {
-  state.notes = text;
+  const r = ROUND;
+  state.notesBy = { ...state.notesBy, [r]: text };
   clearTimeout(notesTimer);
-  notesTimer = setTimeout(() => persist("lab/notes", { text, updatedAt: new Date().toISOString() }), 600);
+  notesTimer = setTimeout(() => persist("lab/" + (r === 1 ? "notes" : "notes-r" + r), { text, updatedAt: new Date().toISOString() }), 600);
 }
 
 async function connect() {
@@ -458,17 +481,20 @@ async function connect() {
     if (!snap.metadata.fromCache) settled();
     renderAll();
   }, (e) => { clearTimeout(slow); setSave("Couldn't load saved ratings", "error"); });
-  db.doc("lab/picks").onSnapshot((snap) => {
-    if (pending.has("lab/picks")) return;
-    state.picks = snap.exists ? { ...(snap.data().picks || {}) } : {};
-    renderCompareStars(); renderSummary();
-  }, () => {});
-  db.doc("lab/notes").onSnapshot((snap) => {
-    if (pending.has("lab/notes")) return;
-    state.notes = snap.exists ? String(snap.data().text || "") : "";
-    const ta = $("#global-notes");
-    if (document.activeElement !== ta) ta.value = state.notes;
-  }, () => {});
+  for (const r of ROUNDS) {
+    const pp = "lab/" + (r === 1 ? "picks" : "picks-r" + r), np = "lab/" + (r === 1 ? "notes" : "notes-r" + r);
+    db.doc(pp).onSnapshot((snap) => {
+      if (pending.has(pp)) return;
+      state.picksBy = { ...state.picksBy, [r]: snap.exists ? { ...(snap.data().picks || {}) } : {} };
+      renderCompareStars(); renderSummary();
+    }, () => {});
+    db.doc(np).onSnapshot((snap) => {
+      if (pending.has(np)) return;
+      state.notesBy = { ...state.notesBy, [r]: snap.exists ? String(snap.data().text || "") : "" };
+      const ta = $("#global-notes");
+      if (document.activeElement !== ta) ta.value = state.notesBy[ROUND] || "";
+    }, () => {});
+  }
 }
 
 /* ---------------- iframe scaling ---------------- */
@@ -509,9 +535,10 @@ function buildGallery() {
       h("div", { class: "meta" },
         h("div", { class: "meta-head" },
           h("span", { class: "num" }, numOf(s)), h("h3", {}, s.name),
-          s.id === "v01" ? h("span", { class: "badge control" }, "Control") : h("span", { class: "badge" }, s.theme),
+          s.id === "v01" ? h("span", { class: "badge control" }, "Control") : s.id === "r2-01" ? h("span", { class: "badge base" }, "Base") : h("span", { class: "badge" }, s.theme),
           gothicMeter(s.gothic)),
         h("p", { class: "tagline" }, s.tagline),
+        s.diff && s.id !== "r2-01" ? h("p", { class: "diff" }, h("b", {}, "Changed"), s.diff) : null,
         h("div", { class: "specimen" },
           h("span", { class: "aa", style: `font-family:${fontStack(s.display)}` }, "Aa"),
           h("span", { class: "names" }, h("b", { style: `font-family:${fontStack(s.display)}` }, s.display), h("span", {}, `${s.body} · ${s.mono}`)),
@@ -591,7 +618,7 @@ function loadViewer() {
   const s = byId[current], r = rating(current);
   $("#v-num").textContent = numOf(s);
   $("#v-title").textContent = s.name;
-  $("#v-theme").textContent = s.id === "v01" ? "control" : s.theme;
+  $("#v-theme").textContent = s.id === "v01" ? "control" : s.id === "r2-01" ? "base" : s.theme;
   $("#v-newtab").href = s.id + ".html";
   const src = s.id + ".html" + (vSection ? "#" + vSection : "");
   if (vframe.getAttribute("src") !== src) vframe.setAttribute("src", src);
@@ -604,6 +631,7 @@ function loadViewer() {
   const dl = $("#v-spec");
   const row = (k, v) => [h("dt", {}, k), h("dd", {}, v)];
   dl.replaceChildren(
+    ...(s.diff ? row("Changed", s.diff) : []),
     ...row("Display", h("span", { style: `font-family:${fontStack(s.display)};font-size:17px` }, s.display)),
     ...row("Body", h("span", { style: `font-family:"${s.body}",system-ui,sans-serif` }, s.body)),
     ...row("Mono", s.mono),
@@ -611,7 +639,7 @@ function loadViewer() {
     ...row("Radius", s.radius), ...row("Surfaces", s.material), ...row("Density", s.density),
     ...row("Layout", s.layout), ...row("Motion", s.motion), ...row("Accent", s.accentUse),
     ...row("Gothic", `${s.gothic} of 3`));
-  $("#v-direction").textContent = s.tagline + ". " + s.brief.replace(/^CONTROL GROUP\.\s*/, "");
+  $("#v-direction").textContent = s.tagline + ". " + s.brief.replace(/^(CONTROL GROUP|THE ROUND 2 BASE)[.:]\s*/, "");
   $$("#v-device button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.device === vDevice)));
 }
 function renderViewerRating() {
@@ -673,7 +701,7 @@ function refreshCompare() {
 }
 function renderCompareStars() {
   for (const cell of $$("#cgrid .ccell")) {
-    const best = state.picks[cSection] === cell.dataset.id;
+    const best = picks()[cSection] === cell.dataset.id;
     cell.dataset.best = String(best);
     $(".best", cell).setAttribute("aria-pressed", String(best));
     $(".best", cell).textContent = best ? "Best ✓" : "Best";
@@ -704,7 +732,7 @@ function renderSummary() {
       h("td", { class: "n" }, `${s.gothic}/3`)))));
 
   $("#picks").replaceChildren(...SECTIONS.map(([sid, label]) => {
-    const id = state.picks[sid];
+    const id = picks()[sid];
     return h("div", { class: "pick" + (id ? "" : " empty") }, h("small", {}, label), h("b", {}, id ? `${numOf(byId[id])} ${byId[id].name}` : "Not picked"));
   }));
 
@@ -718,9 +746,10 @@ function renderSummary() {
     sig.push(["Gothic level", `Pages you liked average ${avg(pos)} of 3; pages you didn't average ${avg(neg)}.`]);
     const themeCount = (xs, t) => xs.filter((x) => x.s.theme === t).length;
     sig.push(["Dark or light", `Liked: ${themeCount(pos, "dark")} dark, ${themeCount(pos, "light")} light. Not liked: ${themeCount(neg, "dark")} dark, ${themeCount(neg, "light")} light.`]);
-    const ctrl = rating("v01").verdict;
-    const better = pos.filter((x) => x.s.id !== "v01" && (!ctrl || VSCORE[x.r.verdict] > VSCORE[ctrl]));
-    sig.push(["Against the control", ctrl ? `Control is “${ctrl}”. ${better.length ? "Rated higher: " + better.map((x) => x.s.name).join(", ") + "." : "Nothing beat it yet."}` : "Rate 01 Control so the rest have a baseline."]);
+    const baseId = SPECS[0].id, baseName = SPECS[0].name;
+    const ctrl = rating(baseId).verdict;
+    const better = pos.filter((x) => x.s.id !== baseId && (!ctrl || VSCORE[x.r.verdict] > VSCORE[ctrl]));
+    sig.push([`Against ${baseName}`, ctrl ? `${baseName} is “${ctrl}”. ${better.length ? "Rated higher: " + better.map((x) => x.s.name).join(", ") + "." : "Nothing beat it yet."}` : `Rate 01 ${baseName} so the rest have a baseline.`]);
     for (const [k, label] of ASPECTS) {
       const keep = SPECS.filter((s) => rating(s.id).aspects[k] === 1).map((s) => s.name);
       const drop = SPECS.filter((s) => rating(s.id).aspects[k] === -1).map((s) => s.name);
@@ -747,10 +776,23 @@ function renderAll() {
   renderViewerRating();
   renderSummary();
   const ta = $("#global-notes");
-  if (document.activeElement !== ta) ta.value = state.notes || "";
+  if (document.activeElement !== ta) ta.value = state.notesBy[ROUND] || "";
 }
 
-buildGallery();
+function setRound(r) {
+  ROUND = r;
+  SPECS = ALL_SPECS.filter((s) => (s.round || 1) === ROUND);
+  $("#round-label").textContent = "Round " + r;
+  $$("#round-switch button").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.round === r)));
+  $("#intro-r1").hidden = r !== 1; $("#intro-r2").hidden = r === 1;
+  $("#intro-eyebrow").textContent = r === 1 ? "Nocturne · one brief, ten directions" : "Round 2 · built from your ratings";
+  $("#intro-h1").innerHTML = r === 1 ? "Ten takes on one landing page. <em>Pick what feels like you.</em>" : "Closer. <em>One base, nine single changes.</em>";
+  buildGallery();
+  if (compareBuilt) buildCompare();
+  renderAll();
+}
+$("#round-switch").replaceChildren(...ROUNDS.map((r) => h("button", { "data-round": r, "aria-selected": String(r === ROUND), onclick: () => setRound(r) }, "R" + r)));
+setRound(ROUND);
 if (/^#(compare|summary)$/.test(location.hash)) showView(location.hash.slice(1));
 connect();
 </script>

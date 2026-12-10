@@ -1,7 +1,7 @@
 <title>Design Skill Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=UnifrakturMaguntia&family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@600&family=Cinzel:wght@500&family=Jacquard+24&family=Gloock&family=Bodoni+Moda:ital,wght@1,500&family=Hanken+Grotesk&family=Instrument+Sans&family=Newsreader&family=Archivo&family=Geist&family=Spectral&family=IBM+Plex+Sans&family=Albert+Sans&family=Schibsted+Grotesk&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=UnifrakturMaguntia&family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@600&family=Cinzel:wght@500&family=Jacquard+24&family=Gloock&family=Bodoni+Moda:ital,wght@1,500&family=Hanken+Grotesk&family=Instrument+Sans&family=Newsreader&family=Archivo&family=Geist&family=Spectral&family=IBM+Plex+Sans&family=Albert+Sans&family=Schibsted+Grotesk&family=Pirata+One&family=Familjen+Grotesk&display=swap">
 <style>
 /* Design lab: a neutral graphite workbench so the ten specimens carry all the color. Single deliberate dark theme. */
 :root {
@@ -59,6 +59,12 @@ button { cursor: pointer; }
 .steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--fg-2); }
 .steps li b { color: var(--fg); font-weight: 500; }
 .steps .k { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); padding-top: 3px; }
+
+.findings { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--fg-2); font-size: 13.5px; }
+.findings b { color: var(--fg); font-weight: 500; }
+.diff { margin: 0; font-size: 12.5px; color: var(--fg-2); padding-left: 10px; border-left: 2px solid var(--accent); }
+.diff b { color: var(--fg-3); font-weight: 500; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+.badge.base { border-color: var(--fg); color: var(--fg); }
 
 /* ---------- filters ---------- */
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 20px; }
@@ -213,7 +219,8 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Design Skill Lab</b><span class="mono">Round 1</span></div>
+    <div class="brand"><b>Design Skill Lab</b><span class="mono" id="round-label">Round 2</span></div>
+    <div class="views" role="group" aria-label="Round" id="round-switch"></div>
     <div class="views" role="tablist" aria-label="View">
       <button role="tab" id="tab-gallery" data-view="gallery" aria-selected="true">Gallery</button>
       <button role="tab" id="tab-compare" data-view="compare" aria-selected="false">Compare</button>
@@ -228,10 +235,10 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
   <section id="view-gallery" class="view">
     <div class="wrap intro">
       <div>
-        <span class="mono eyebrow">Nocturne · one brief, ten directions</span>
-        <h1>Ten takes on one landing page. <em>Pick what feels like you.</em></h1>
+        <span class="mono eyebrow" id="intro-eyebrow">Nocturne · one brief, ten directions</span>
+        <h1 id="intro-h1">Ten takes on one landing page. <em>Pick what feels like you.</em></h1>
       </div>
-      <div style="display:grid;gap:16px">
+      <div style="display:grid;gap:16px" id="intro-r1">
         <p>Every page has the same product, copy and sections: nav, hero, features, a full component sheet, a data table, pricing, FAQ. Only the design changes, so differences in type, color, shape and material are easy to see. 01 is the control: the design skill exactly as written today.</p>
         <ol class="steps">
           <li><span class="k">1</span><span><b>Open each page</b> and scroll it at desktop and mobile size.</span></li>
@@ -239,6 +246,16 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
           <li><span class="k">3</span><span><b>Use Compare</b> to see the same section across all ten and star the best one.</span></li>
           <li><span class="k">4</span><span><b>Tell Claude</b> "read my design lab", and it pulls your ratings from here to rewrite the skill.</span></li>
         </ol>
+      </div>
+      <div style="display:grid;gap:14px" id="intro-r2" hidden>
+        <p>Round 2 is built from your round 1 ratings. <b style="color:var(--fg);font-weight:500">01 Synthesis is the new base</b>; every other page changes one or two things from it, listed under "Changed" on each card. Rate them the same way.</p>
+        <ul class="findings">
+          <li><b>Out:</b> glow, gradients, frosted glass, slow fades and drifting motion.</li>
+          <li><b>Type:</b> heavy, characterful faces (Grenze, Jacquard, Big Shoulders, Gloock), not thin elegant serifs.</li>
+          <li><b>Color:</b> near-black with one hot accent. Light is tested again in 05 Bone.</li>
+          <li><b>Layout:</b> left-aligned and grid-ruled, not the centered Raycast skeleton. Round 1's 02 top bar kept.</li>
+          <li><b>Modes:</b> 03 Foundry is Monolith refined as a separate industrial mode.</li>
+        </ul>
       </div>
     </div>
     <div class="wrap">
@@ -345,7 +362,10 @@ td button.linkish:hover { text-decoration: underline; text-underline-offset: 3px
 </div>
 
 <script>
-const SPECS = __SPECS__;
+const ALL_SPECS = __SPECS__;
+const ROUNDS = [...new Set(ALL_SPECS.map((s) => s.round || 1))].sort();
+let ROUND = ROUNDS[ROUNDS.length - 1];
+let SPECS = ALL_SPECS.filter((s) => (s.round || 1) === ROUND);
 
 const SECTIONS = [
   ["hero", "Hero"], ["nav", "Nav"], ["logos", "Logos"], ["features", "Features"], ["stats", "Stats"],
@@ -370,20 +390,22 @@ const h = (tag, attrs = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return el;
 };
-const fontStack = (name) => `"${name}", Georgia, serif`;
-const byId = Object.fromEntries(SPECS.map((s) => [s.id, s]));
-const numOf = (s) => s.id.slice(1);
+const fontStack = (name) => `"${name.split(" + ")[0].replace(" Condensed", "")}", Georgia, serif`;
+const byId = Object.fromEntries(ALL_SPECS.map((s) => [s.id, s]));
+const numOf = (s) => s.id.slice(-2);
+const roundKey = (base) => ROUND === 1 ? base : `${base}-r${ROUND}`;
 
 /* ---------------- state + persistence ---------------- */
-const state = { ratings: {}, picks: {}, notes: "" };
-const LS_KEY = "design-lab-r1";
+const state = { ratings: {}, picksBy: {}, notesBy: {} };
+const picks = () => state.picksBy[ROUND] || {};
+const LS_KEY = "design-lab";
 let db = null;
 let mode = "connecting"; // connecting | db | local
 const saveEl = $("#save-state");
 function setSave(text, kind) { saveEl.textContent = text; saveEl.dataset.kind = kind || ""; }
 
 function loadLocal() {
-  try { const raw = localStorage.getItem(LS_KEY); if (raw) Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); state.ratings = o.ratings || {}; state.picksBy = o.picksBy || {}; state.notesBy = o.notesBy || {}; } } catch (e) {}
 }
 function saveLocal() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
@@ -424,17 +446,18 @@ function updateRating(id, patch) {
   renderAll();
 }
 function setPick(section, id) {
-  const picks = { ...state.picks };
-  if (picks[section] === id) delete picks[section]; else picks[section] = id;
-  state.picks = picks;
-  persist("lab/picks", { picks, updatedAt: new Date().toISOString() });
+  const next = { ...picks() };
+  if (next[section] === id) delete next[section]; else next[section] = id;
+  state.picksBy = { ...state.picksBy, [ROUND]: next };
+  persist("lab/" + roundKey("picks"), { picks: next, updatedAt: new Date().toISOString() });
   renderCompareStars(); renderSummary();
 }
 let notesTimer;
 function setGlobalNotes(text) {
-  state.notes = text;
+  const r = ROUND;
+  state.notesBy = { ...state.notesBy, [r]: text };
   clearTimeout(notesTimer);
-  notesTimer = setTimeout(() => persist("lab/notes", { text, updatedAt: new Date().toISOString() }), 600);
+  notesTimer = setTimeout(() => persist("lab/" + (r === 1 ? "notes" : "notes-r" + r), { text, updatedAt: new Date().toISOString() }), 600);
 }
 
 async function connect() {
@@ -458,17 +481,20 @@ async function connect() {
     if (!snap.metadata.fromCache) settled();
     renderAll();
   }, (e) => { clearTimeout(slow); setSave("Couldn't load saved ratings", "error"); });
-  db.doc("lab/picks").onSnapshot((snap) => {
-    if (pending.has("lab/picks")) return;
-    state.picks = snap.exists ? { ...(snap.data().picks || {}) } : {};
-    renderCompareStars(); renderSummary();
-  }, () => {});
-  db.doc("lab/notes").onSnapshot((snap) => {
-    if (pending.has("lab/notes")) return;
-    state.notes = snap.exists ? String(snap.data().text || "") : "";
-    const ta = $("#global-notes");
-    if (document.activeElement !== ta) ta.value = state.notes;
-  }, () => {});
+  for (const r of ROUNDS) {
+    const pp = "lab/" + (r === 1 ? "picks" : "picks-r" + r), np = "lab/" + (r === 1 ? "notes" : "notes-r" + r);
+    db.doc(pp).onSnapshot((snap) => {
+      if (pending.has(pp)) return;
+      state.picksBy = { ...state.picksBy, [r]: snap.exists ? { ...(snap.data().picks || {}) } : {} };
+      renderCompareStars(); renderSummary();
+    }, () => {});
+    db.doc(np).onSnapshot((snap) => {
+      if (pending.has(np)) return;
+      state.notesBy = { ...state.notesBy, [r]: snap.exists ? String(snap.data().text || "") : "" };
+      const ta = $("#global-notes");
+      if (document.activeElement !== ta) ta.value = state.notesBy[ROUND] || "";
+    }, () => {});
+  }
 }
 
 /* ---------------- iframe scaling ---------------- */
@@ -509,9 +535,10 @@ function buildGallery() {
       h("div", { class: "meta" },
         h("div", { class: "meta-head" },
           h("span", { class: "num" }, numOf(s)), h("h3", {}, s.name),
-          s.id === "v01" ? h("span", { class: "badge control" }, "Control") : h("span", { class: "badge" }, s.theme),
+          s.id === "v01" ? h("span", { class: "badge control" }, "Control") : s.id === "r2-01" ? h("span", { class: "badge base" }, "Base") : h("span", { class: "badge" }, s.theme),
           gothicMeter(s.gothic)),
         h("p", { class: "tagline" }, s.tagline),
+        s.diff && s.id !== "r2-01" ? h("p", { class: "diff" }, h("b", {}, "Changed"), s.diff) : null,
         h("div", { class: "specimen" },
           h("span", { class: "aa", style: `font-family:${fontStack(s.display)}` }, "Aa"),
           h("span", { class: "names" }, h("b", { style: `font-family:${fontStack(s.display)}` }, s.display), h("span", {}, `${s.body} · ${s.mono}`)),
@@ -591,7 +618,7 @@ function loadViewer() {
   const s = byId[current], r = rating(current);
   $("#v-num").textContent = numOf(s);
   $("#v-title").textContent = s.name;
-  $("#v-theme").textContent = s.id === "v01" ? "control" : s.theme;
+  $("#v-theme").textContent = s.id === "v01" ? "control" : s.id === "r2-01" ? "base" : s.theme;
   $("#v-newtab").href = s.id + ".html";
   const src = s.id + ".html" + (vSection ? "#" + vSection : "");
   if (vframe.getAttribute("src") !== src) vframe.setAttribute("src", src);
@@ -604,6 +631,7 @@ function loadViewer() {
   const dl = $("#v-spec");
   const row = (k, v) => [h("dt", {}, k), h("dd", {}, v)];
   dl.replaceChildren(
+    ...(s.diff ? row("Changed", s.diff) : []),
     ...row("Display", h("span", { style: `font-family:${fontStack(s.display)};font-size:17px` }, s.display)),
     ...row("Body", h("span", { style: `font-family:"${s.body}",system-ui,sans-serif` }, s.body)),
     ...row("Mono", s.mono),
@@ -611,7 +639,7 @@ function loadViewer() {
     ...row("Radius", s.radius), ...row("Surfaces", s.material), ...row("Density", s.density),
     ...row("Layout", s.layout), ...row("Motion", s.motion), ...row("Accent", s.accentUse),
     ...row("Gothic", `${s.gothic} of 3`));
-  $("#v-direction").textContent = s.tagline + ". " + s.brief.replace(/^CONTROL GROUP\.\s*/, "");
+  $("#v-direction").textContent = s.tagline + ". " + s.brief.replace(/^(CONTROL GROUP|THE ROUND 2 BASE)[.:]\s*/, "");
   $$("#v-device button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.device === vDevice)));
 }
 function renderViewerRating() {
@@ -673,7 +701,7 @@ function refreshCompare() {
 }
 function renderCompareStars() {
   for (const cell of $$("#cgrid .ccell")) {
-    const best = state.picks[cSection] === cell.dataset.id;
+    const best = picks()[cSection] === cell.dataset.id;
     cell.dataset.best = String(best);
     $(".best", cell).setAttribute("aria-pressed", String(best));
     $(".best", cell).textContent = best ? "Best ✓" : "Best";
@@ -704,7 +732,7 @@ function renderSummary() {
       h("td", { class: "n" }, `${s.gothic}/3`)))));
 
   $("#picks").replaceChildren(...SECTIONS.map(([sid, label]) => {
-    const id = state.picks[sid];
+    const id = picks()[sid];
     return h("div", { class: "pick" + (id ? "" : " empty") }, h("small", {}, label), h("b", {}, id ? `${numOf(byId[id])} ${byId[id].name}` : "Not picked"));
   }));
 
@@ -718,9 +746,10 @@ function renderSummary() {
     sig.push(["Gothic level", `Pages you liked average ${avg(pos)} of 3; pages you didn't average ${avg(neg)}.`]);
     const themeCount = (xs, t) => xs.filter((x) => x.s.theme === t).length;
     sig.push(["Dark or light", `Liked: ${themeCount(pos, "dark")} dark, ${themeCount(pos, "light")} light. Not liked: ${themeCount(neg, "dark")} dark, ${themeCount(neg, "light")} light.`]);
-    const ctrl = rating("v01").verdict;
-    const better = pos.filter((x) => x.s.id !== "v01" && (!ctrl || VSCORE[x.r.verdict] > VSCORE[ctrl]));
-    sig.push(["Against the control", ctrl ? `Control is “${ctrl}”. ${better.length ? "Rated higher: " + better.map((x) => x.s.name).join(", ") + "." : "Nothing beat it yet."}` : "Rate 01 Control so the rest have a baseline."]);
+    const baseId = SPECS[0].id, baseName = SPECS[0].name;
+    const ctrl = rating(baseId).verdict;
+    const better = pos.filter((x) => x.s.id !== baseId && (!ctrl || VSCORE[x.r.verdict] > VSCORE[ctrl]));
+    sig.push([`Against ${baseName}`, ctrl ? `${baseName} is “${ctrl}”. ${better.length ? "Rated higher: " + better.map((x) => x.s.name).join(", ") + "." : "Nothing beat it yet."}` : `Rate 01 ${baseName} so the rest have a baseline.`]);
     for (const [k, label] of ASPECTS) {
       const keep = SPECS.filter((s) => rating(s.id).aspects[k] === 1).map((s) => s.name);
       const drop = SPECS.filter((s) => rating(s.id).aspects[k] === -1).map((s) => s.name);
@@ -747,10 +776,23 @@ function renderAll() {
   renderViewerRating();
   renderSummary();
   const ta = $("#global-notes");
-  if (document.activeElement !== ta) ta.value = state.notes || "";
+  if (document.activeElement !== ta) ta.value = state.notesBy[ROUND] || "";
 }
 
-buildGallery();
+function setRound(r) {
+  ROUND = r;
+  SPECS = ALL_SPECS.filter((s) => (s.round || 1) === ROUND);
+  $("#round-label").textContent = "Round " + r;
+  $$("#round-switch button").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.round === r)));
+  $("#intro-r1").hidden = r !== 1; $("#intro-r2").hidden = r === 1;
+  $("#intro-eyebrow").textContent = r === 1 ? "Nocturne · one brief, ten directions" : "Round 2 · built from your ratings";
+  $("#intro-h1").innerHTML = r === 1 ? "Ten takes on one landing page. <em>Pick what feels like you.</em>" : "Closer. <em>One base, nine single changes.</em>";
+  buildGallery();
+  if (compareBuilt) buildCompare();
+  renderAll();
+}
+$("#round-switch").replaceChildren(...ROUNDS.map((r) => h("button", { "data-round": r, "aria-selected": String(r === ROUND), onclick: () => setRound(r) }, "R" + r)));
+setRound(ROUND);
 if (/^#(compare|summary)$/.test(location.hash)) showView(location.hash.slice(1));
 connect();
 </script>

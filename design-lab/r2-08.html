@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nocturne · Monochrome (r2-08)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Grenze+Gotisch:wght@600;700&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* r2-08 Monochrome: the r2-01 Synthesis base with no accent colour. Emphasis by inversion, weight, underline, size. */
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0B;
+  --s1: #131315;
+  --s2: #1A1A1D;
+  --s3: #222226;
+  --line: #2A2A2E;
+  --line-2: #3A3A3F;
+  --text: #F4F1EC;
+  --t2: rgba(244,241,236,.74);
+  --t3: #8A8780;
+  --t4: rgba(244,241,236,.34);
+  --err: #B65A4E;            /* the one muted red: error + destructive only */
+  --font-display: "Grenze Gotisch", "Grenze", Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 2px;
+  --t-fast: 90ms;
+  --t-state: 140ms;
+  --w: 1320px;
+  --pad: 40px;
+  --modal-shadow: 0 24px 48px rgba(0,0,0,.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--t2);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+::selection { background: var(--text); color: var(--bg); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Grid scaffolding ---------- */
+.wrap { width: min(var(--w), 100% - 32px); margin-inline: auto; border-inline: 1px solid var(--line); }
+.sec { border-top: 1px solid var(--line); }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; }
+.label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); }
+.sec-head { display: grid; grid-template-columns: 300px 1fr; border-bottom: 1px solid var(--line); }
+.sec-head .idx { padding: var(--pad); border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.sec-head .idx b { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--text); display: inline-block; padding: 2px 6px; background: var(--text); color: var(--bg); }
+.sec-head .idx span { display: block; }
+.sec-head .head { padding: var(--pad); display: grid; gap: 16px; max-width: 900px; }
+h2 { font-family: var(--font-display); font-weight: 700; color: var(--text); font-size: clamp(40px, 5.4vw, 76px); line-height: .95; letter-spacing: -.005em; }
+.lead { font-size: 18px; line-height: 1.6; color: var(--t2); max-width: 60ch; }
+.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--text); }
+.inv { background: var(--text); color: var(--bg); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --h: 40px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--h); padding: 0 16px; border-radius: var(--r);
+  border: 1px solid var(--line-2); background: var(--s1); color: var(--text);
+  font-size: 14px; font-weight: 500; white-space: nowrap; line-height: 1;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.btn-primary:hover { background: var(--bg); color: var(--text); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--t2); }
+.btn-ghost:hover { background: transparent; border-color: transparent; color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.btn-danger { background: transparent; border-color: var(--err); color: var(--err); }
+.btn-danger:hover { background: var(--err); color: var(--bg); border-color: var(--err); }
+.btn:disabled, .btn[aria-disabled="true"] { background: transparent; color: var(--t4); border: 1px dashed var(--line-2); cursor: not-allowed; }
+.btn-sm { --h: 30px; padding: 0 11px; font-size: 13px; }
+.btn-lg { --h: 50px; padding: 0 22px; font-size: 15px; }
+.btn.loading { cursor: progress; }
+.loader { display: inline-flex; gap: 3px; }
+.loader i { width: 4px; height: 10px; background: currentColor; opacity: .25; animation: step 900ms steps(1) infinite; }
+.loader i:nth-child(2) { animation-delay: 300ms; }
+.loader i:nth-child(3) { animation-delay: 600ms; }
+@keyframes step { 0%, 33% { opacity: 1; } 34%, 100% { opacity: .25; } }
+
+/* ---------- Kbd ---------- */
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--text);
+  background: var(--s2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: var(--r);
+}
+
+/* ---------- Nav (v02 structure, flat) ---------- */
+.nav-wrap { position: sticky; top: 0; z-index: 60; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav { height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 16px 0 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+.brand-mark { width: 22px; height: 22px; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; color: var(--text); transform: translateY(-2px); }
+.nav-links { display: flex; gap: 26px; margin-left: 12px; }
+.nav-links a { font-size: 14px; color: var(--t2); }
+.nav-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.nav-actions .btn { --h: 34px; }
+.menu-btn { display: none; width: 38px; height: 38px; padding: 0; align-items: center; justify-content: center; background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r); color: var(--text); }
+.menu-btn svg { width: 18px; height: 18px; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.menu-btn[aria-expanded="true"] .i-open { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: block; }
+.mobile-panel { border-top: 1px solid var(--line); }
+.mobile-panel[hidden] { display: none; }
+.mobile-panel .m-link { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--line); }
+.mobile-panel .m-link:hover { background: var(--text); color: var(--bg); }
+.mobile-panel .m-link small { font-family: var(--font-mono); font-size: 11px; color: var(--t3); }
+.mobile-panel .m-link:hover small { color: var(--bg); }
+.m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px 16px; }
+
+/* ---------- Hero ---------- */
+.hero-top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.hero-main { padding: 56px var(--pad) 48px; display: grid; gap: 28px; align-content: end; }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.eyebrow .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; background: var(--text); color: var(--bg); }
+h1 { font-family: var(--font-display); font-weight: 700; color: var(--text); font-size: clamp(46px, 9.6vw, 140px); line-height: .98; letter-spacing: -.01em; }
+h1 mark { display: inline-block; background: var(--text); color: var(--bg); line-height: .86; padding: .02em .1em .1em; margin-top: .06em; white-space: nowrap; }
+.hero-side { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr auto; }
+.hero-side .meta { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.hero-side .meta div { padding: 16px 20px; display: grid; gap: 4px; }
+.hero-side .meta div + div { border-left: 1px solid var(--line); }
+.hero-side .meta strong { font-family: var(--font-mono); font-weight: 400; font-size: 15px; color: var(--text); }
+.hero-copy { padding: 32px 28px; display: grid; gap: 24px; align-content: end; }
+.hero-copy .lead { font-size: 18px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.fine { font-family: var(--font-mono); font-size: 12px; color: var(--t3); }
+.hero-shot { border-top: 1px solid var(--line); padding: 32px var(--pad) 40px; background: var(--s1); }
+.shot-caption { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+
+/* ---------- App window ---------- */
+.app { background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; color: var(--t2); font-size: 13px; }
+.strip { display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--s1); font-family: var(--font-mono); font-size: 11px; color: var(--t3); letter-spacing: .03em; }
+.strip .sq { display: flex; gap: 5px; }
+.strip .sq i { width: 9px; height: 9px; border: 1px solid var(--line-2); }
+.strip .sq i:first-child { background: var(--t3); border-color: var(--t3); }
+.strip b { font-weight: 400; color: var(--text); }
+.strip .r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.app-body { display: grid; grid-template-columns: 200px minmax(0, 1fr) 300px; min-height: 470px; }
+.side { border-right: 1px solid var(--line); padding: 14px 10px; display: grid; align-content: start; gap: 18px; background: var(--s1); }
+.side .ws { display: flex; align-items: center; gap: 8px; padding: 2px 6px; color: var(--text); font-weight: 600; }
+.side .ws i { width: 18px; height: 18px; background: var(--text); color: var(--bg); display: grid; place-items: center; font-style: normal; font-family: var(--font-display); font-size: 14px; }
+.side ul { display: grid; gap: 1px; }
+.side li { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: var(--r); color: var(--t2); }
+.side li svg { width: 14px; height: 14px; flex: none; }
+.side li em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--t3); }
+.side li.on { background: var(--text); color: var(--bg); font-weight: 600; }
+.side li.on em { color: var(--bg); }
+.side .grp { padding: 0 8px 4px; }
+.side .lst i { width: 8px; height: 8px; border: 1px solid var(--t3); flex: none; }
+.side .lst li:nth-child(1) i { background: var(--text); border-color: var(--text); }
+.side .lst li:nth-child(2) i { background: var(--t3); }
+.plan { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.cmd { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.cmd .p { font-family: var(--font-mono); color: var(--t3); }
+.cmd .typed { font-family: var(--font-mono); font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; min-width: 0; }
+.caret { display: inline-block; width: 7px; height: 15px; background: var(--text); vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cmd .k { margin-left: auto; display: flex; gap: 4px; flex: none; }
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 16px 12px; }
+.plan-head h3 { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.plan-head .mono { color: var(--t3); }
+.timeline { padding: 0 16px 16px; display: grid; gap: 6px; align-content: start; }
+.blk { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; }
+.blk .tm { font-family: var(--font-mono); font-size: 11px; color: var(--t3); padding-top: 9px; }
+.blk .bd { border: 1px solid var(--line-2); border-radius: var(--r); padding: 9px 12px; display: grid; gap: 4px; min-width: 0; }
+.blk .bd .t { display: flex; justify-content: space-between; gap: 10px; color: var(--text); font-weight: 600; font-size: 13px; }
+.blk .bd .t span:last-child { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--t3); white-space: nowrap; }
+.blk .bd .d { font-size: 12px; color: var(--t3); }
+.blk.now .bd { background: var(--text); border-color: var(--text); }
+.blk.now .bd .t, .blk.now .bd .t span:last-child, .blk.now .bd .d { color: var(--bg); }
+.blk.brk .bd { border-style: dashed; background: transparent; padding-block: 6px; }
+.blk.done .bd .t > span:first-child { text-decoration: line-through; color: var(--t3); }
+.blk.tall .bd { min-height: 92px; align-content: space-between; }
+.blk.mid .bd { min-height: 70px; align-content: space-between; }
+.chips-s { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip-s { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border: 1px solid currentColor; opacity: .8; }
+.focus { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; }
+.focus .fbody { padding: 22px 18px 18px; display: grid; gap: 14px; border-bottom: 1px solid var(--line); }
+.timer { font-family: var(--font-mono); font-size: 58px; line-height: 1; color: var(--text); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.timer-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--t3); }
+.bar { height: 6px; border: 1px solid var(--line-2); }
+.bar i { display: block; height: 100%; background: var(--text); }
+.fbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fbtns .btn { --h: 32px; font-size: 12.5px; }
+.tasks { padding: 12px 18px; display: grid; gap: 2px; align-content: start; }
+.tasks .label { margin-bottom: 6px; }
+.task { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--text); }
+.task:last-child { border-bottom: 0; }
+.task .cb { width: 14px; height: 14px; border: 1px solid var(--line-2); flex: none; display: grid; place-items: center; }
+.task.ok .cb { background: var(--text); border-color: var(--text); }
+.task.ok .cb svg { width: 10px; height: 10px; color: var(--bg); }
+.task.ok span.n { text-decoration: line-through; color: var(--t3); }
+.task .chip-s { margin-left: auto; color: var(--t3); }
+.qi { display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--s1); font-size: 12px; }
+.qi b { font-family: var(--font-mono); font-weight: 400; color: var(--text); }
+
+/* ---------- Logos ---------- */
+.logos { display: grid; grid-template-columns: 220px repeat(6, minmax(0, 1fr)); }
+.logos > * { min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 16px; border-left: 1px solid var(--line); color: var(--t3); }
+.logos > :first-child { border-left: 0; justify-content: flex-start; padding-left: var(--pad); }
+.logos .lg { transition: color var(--t-fast), background var(--t-fast); }
+.logos .lg:hover { background: var(--text); color: var(--bg); }
+.lg-halcyon { font-weight: 700; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; gap: 8px; }
+.lg-halcyon svg { width: 14px; height: 14px; }
+.lg-north { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1; }
+.lg-marrow { font-weight: 300; font-size: 19px; letter-spacing: -.01em; }
+.lg-marrow em { font-style: normal; font-family: var(--font-display); font-size: 24px; margin: 0 2px; }
+.lg-quill { font-family: var(--font-mono); font-size: 14px; }
+.lg-ash { font-weight: 800; font-size: 20px; letter-spacing: -.05em; gap: 6px; }
+.lg-ash svg { width: 16px; height: 16px; }
+.lg-lumen { font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.lg-lumen span { border: 1px solid currentColor; padding: 4px 7px; }
+.lg-lumen span + span { border-left: 0; }
+
+/* ---------- Ruled cell grids ---------- */
+.cells { display: grid; gap: 1px; background: var(--line); }
+.cells > * { background: var(--bg); min-width: 0; }
+
+/* ---------- Features ---------- */
+.feat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.feat { display: grid; grid-template-rows: auto auto 1fr; }
+.feat .strip { background: var(--bg); }
+.feat-copy { padding: 24px 28px 20px; display: grid; gap: 8px; }
+.feat-copy h3 { font-size: 21px; font-weight: 700; color: var(--text); letter-spacing: -.015em; }
+.feat-copy p { color: var(--t2); font-size: 15px; }
+.feat-vis { padding: 0 28px 28px; display: flex; align-items: flex-end; }
+.mini { width: 100%; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--s1); padding: 14px; font-size: 12px; }
+.mini-plan { display: grid; grid-template-columns: 36px 1fr; gap: 6px 8px; }
+.mini-plan .h { font-family: var(--font-mono); font-size: 10px; color: var(--t3); padding-top: 4px; }
+.mini-plan .s { height: 24px; border: 1px solid var(--line-2); display: flex; align-items: center; padding: 0 8px; color: var(--text); font-size: 11.5px; }
+.mini-plan .s.fill { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.mini-plan .s.ghost { border-style: dashed; color: var(--t3); }
+.mini-plan .s.drag { transform: translate(10px, -3px); background: var(--bg); border-color: var(--text); }
+.mini-focus { background: var(--bg); text-align: left; display: grid; gap: 8px; }
+.mini-focus .timer { font-size: 40px; }
+.mini-focus .row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--t3); }
+.mini-focus .dim { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.mini-focus .dim i { height: 14px; border: 1px dashed var(--line-2); }
+.mini-inbox { display: grid; gap: 0; padding: 0; }
+.mini-inbox .r { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.mini-inbox .r:last-child { border-bottom: 0; }
+.mini-inbox .av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700; background: var(--s3); color: var(--text); }
+.mini-inbox .r b { color: var(--text); font-weight: 600; display: block; font-size: 12px; }
+.mini-inbox .r span { color: var(--t3); font-size: 11px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-inbox .r em { font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--t3); }
+.mini-inbox .foot { background: var(--text); color: var(--bg); font-family: var(--font-mono); font-size: 10.5px; padding: 6px 12px; display: flex; justify-content: space-between; }
+.mini-curve .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 84px; }
+.mini-curve .bars i { display: block; border: 1px solid var(--line-2); }
+.mini-curve .bars i.hi { background: var(--text); border-color: var(--text); }
+.mini-curve .bars i.md { background: var(--t3); border-color: var(--t3); }
+.mini-curve .ax { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 6px; font-family: var(--font-mono); font-size: 9px; color: var(--t3); }
+.mini-curve .key { display: flex; gap: 12px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--t3); }
+.mini-curve .key span { display: inline-flex; align-items: center; gap: 5px; }
+.mini-curve .key i { width: 8px; height: 8px; display: inline-block; border: 1px solid var(--line-2); }
+.mini-curve .key i.hi { background: var(--text); border-color: var(--text); }
+.mini-brief { background: var(--text); color: var(--bg); border-color: var(--text); display: grid; gap: 8px; }
+.mini-brief .hd { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; border-bottom: 1px solid var(--bg); padding-bottom: 6px; }
+.mini-brief .ttl { font-family: var(--font-display); font-size: 26px; line-height: 1; }
+.mini-brief ul { display: grid; gap: 3px; font-size: 11.5px; }
+.mini-brief li { display: flex; gap: 8px; }
+.mini-brief li s { opacity: .55; }
+.mini-brief li b { font-family: var(--font-mono); font-weight: 400; font-size: 10px; min-width: 36px; }
+.mini-keys { display: grid; gap: 0; padding: 0; }
+.mini-keys .r { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 12px; }
+.mini-keys .r:last-child { border-bottom: 0; }
+.mini-keys .r span:last-child { display: flex; gap: 3px; }
+
+/* ---------- Stats ---------- */
+.stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 32px var(--pad) 36px; display: grid; gap: 14px; align-content: space-between; min-height: 220px; }
+.stat .num { font-size: clamp(52px, 5.6vw, 84px); font-weight: 600; color: var(--text); line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.stat .num small { font-size: .42em; letter-spacing: -.02em; font-weight: 500; margin-left: 4px; }
+.stat p { font-size: 15px; color: var(--t2); max-width: 24ch; }
+.stat:first-child { background: var(--text); }
+.stat:first-child .label, .stat:first-child .num, .stat:first-child p { color: var(--bg); }
+
+/* ---------- Tabs ---------- */
+.tabbar { display: flex; border-bottom: 1px solid var(--line); }
+.tabbar [role="tab"] {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px;
+  background: transparent; border: 0; border-right: 1px solid var(--line); color: var(--t2); font-size: 15px; font-weight: 500;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.tabbar [role="tab"] .mono { color: var(--t3); }
+.tabbar [role="tab"]:hover { color: var(--text); background: var(--s1); }
+.tabbar [role="tab"][aria-selected="true"] { background: var(--text); color: var(--bg); font-weight: 700; }
+.tabbar [role="tab"][aria-selected="true"] .mono { color: var(--bg); }
+.tabbar .hint { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 0 20px; }
+.tpanel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.tpanel[hidden] { display: none; }
+.tcopy { padding: var(--pad); border-right: 1px solid var(--line); display: grid; gap: 20px; align-content: start; }
+.tcopy h3 { font-size: 30px; font-weight: 700; color: var(--text); letter-spacing: -.025em; line-height: 1.1; }
+.tlist { display: grid; border-top: 1px solid var(--line); }
+.tlist li { display: grid; grid-template-columns: 34px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.tlist li span:first-child { font-family: var(--font-mono); font-size: 11px; color: var(--t3); padding-top: 3px; }
+.tvis { padding: var(--pad); background: var(--s1); }
+.tvis .app { font-size: 13px; }
+.review-row { display: grid; grid-template-columns: 70px 1fr 54px; gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.review-row:last-child { border-bottom: 0; }
+.review-row .mono { color: var(--t3); }
+.review-row .n { color: var(--text); text-align: right; font-family: var(--font-mono); font-size: 12px; }
+.focus-big { padding: 26px 22px; display: grid; gap: 16px; }
+.focus-big .timer { font-size: clamp(56px, 7vw, 96px); }
+.fq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.fq div { padding: 12px 14px; display: grid; gap: 2px; }
+.fq div + div { border-left: 1px solid var(--line); }
+.fq b { font-family: var(--font-mono); font-weight: 400; color: var(--text); font-size: 15px; }
+
+/* ---------- Component sheet ---------- */
+.sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cell { display: grid; grid-template-rows: auto 1fr; }
+.cell .strip { background: var(--bg); }
+.cell-body { padding: 22px 24px 26px; display: grid; gap: 18px; align-content: start; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+.span4 { grid-column: span 4; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sub { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .fl { font-size: 13px; font-weight: 600; color: var(--text); }
+.inp {
+  width: 100%; height: 40px; padding: 0 12px; border-radius: var(--r);
+  background: var(--s1); border: 1px solid var(--line-2); color: var(--text); font-size: 14px;
+  transition: border-color var(--t-fast);
+}
+.inp::placeholder { color: var(--t4); }
+.inp:hover { border-color: var(--t3); }
+.inp:focus { outline: none; border-color: var(--text); background: var(--bg); }
+.inp:focus-visible { outline: 1px solid var(--text); outline-offset: 0; }
+textarea.inp { height: auto; padding: 10px 12px; resize: vertical; min-height: 84px; line-height: 1.5; }
+.inp.bad { border-color: var(--err); }
+.help { font-size: 12px; color: var(--t3); }
+.help.err { color: var(--err); display: flex; gap: 6px; align-items: center; }
+.sel { position: relative; }
+.sel select { appearance: none; -webkit-appearance: none; padding-right: 34px; }
+.sel svg { position: absolute; right: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; pointer-events: none; color: var(--t3); }
+.search { position: relative; }
+.search .inp { padding-left: 36px; padding-right: 74px; }
+.search > svg { position: absolute; left: 12px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--t3); pointer-events: none; }
+.search .kh { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; gap: 3px; pointer-events: none; }
+.chk, .rad { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--t2); cursor: pointer; }
+.chk input, .rad input { appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; flex: none; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--s1); display: grid; place-items: center; cursor: pointer; transition: background var(--t-fast), border-color var(--t-fast); }
+.chk input::after { content: ""; width: 8px; height: 4px; border-left: 2px solid var(--bg); border-bottom: 2px solid var(--bg); transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+.chk input:checked { background: var(--text); border-color: var(--text); }
+.chk input:checked::after { opacity: 1; }
+.chk input:checked + span { color: var(--text); }
+.rad input { border-radius: 0; }
+.rad input::after { content: ""; width: 8px; height: 8px; background: var(--text); opacity: 0; }
+.rad input:checked { border-color: var(--text); }
+.rad input:checked::after { opacity: 1; }
+.rad input:checked + span { color: var(--text); font-weight: 600; }
+.radios { border: 1px solid var(--line); }
+.radios legend { padding: 0 6px; }
+fieldset { margin: 0; padding: 10px 12px 12px; display: grid; gap: 9px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.switch-row:last-child { border-bottom: 1px solid var(--line); }
+.switch-row span { font-size: 14px; color: var(--t2); }
+.switch { width: 40px; height: 22px; padding: 2px; flex: none; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--s1); position: relative; transition: background var(--t-state), border-color var(--t-state); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; background: var(--t3); transition: transform var(--t-state), background var(--t-state); }
+.switch[aria-checked="true"] { background: var(--text); border-color: var(--text); }
+.switch[aria-checked="true"]::after { transform: translateX(18px); background: var(--bg); }
+.range-wrap { display: grid; gap: 10px; }
+.range-top { display: flex; justify-content: space-between; align-items: baseline; }
+.range-top label { font-size: 13px; font-weight: 600; color: var(--text); }
+.range-top output { font-family: var(--font-mono); font-size: 13px; color: var(--bg); background: var(--text); padding: 1px 6px; }
+.range { position: relative; height: 22px; }
+.range .track { position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: var(--s3); border: 0; }
+.range .fill { position: absolute; left: 0; top: 9px; height: 4px; background: var(--text); width: 50%; }
+.range .ticks { position: absolute; left: 0; right: 0; top: 17px; display: flex; justify-content: space-between; pointer-events: none; }
+.range .ticks i { width: 1px; height: 5px; background: var(--line-2); }
+.range input { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.range input::-webkit-slider-runnable-track { height: 22px; background: transparent; }
+.range input::-moz-range-track { height: 22px; background: transparent; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; background: var(--text); border: 2px solid var(--bg); border-radius: 0; outline: 1px solid var(--text); }
+.range input::-moz-range-thumb { width: 12px; height: 20px; background: var(--text); border: 2px solid var(--bg); border-radius: 0; outline: 1px solid var(--text); }
+.range input:focus-visible { outline: none; }
+.range input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
+.range-ax { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--t3); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r); padding: 2px; gap: 2px; background: var(--s1); max-width: 100%; }
+.seg button { height: 30px; padding: 0 12px; background: transparent; border: 0; border-radius: 1px; font-size: 13px; color: var(--t2); font-weight: 500; transition: background var(--t-fast), color var(--t-fast); white-space: nowrap; }
+.seg button:hover { color: var(--text); background: var(--s3); }
+.seg button[aria-pressed="true"], .seg button[aria-checked="true"] { background: var(--text); color: var(--bg); font-weight: 700; }
+.seg-out { font-family: var(--font-mono); font-size: 12px; color: var(--t3); }
+.seg-out b { font-weight: 400; color: var(--text); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 1px solid var(--line-2); border-radius: var(--r); background: transparent; font-size: 13px; color: var(--t2); transition: background var(--t-fast), color var(--t-fast); }
+.chip:hover { border-color: var(--text); color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.chip .x { font-family: var(--font-mono); font-size: 11px; opacity: .6; }
+.badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--text); color: var(--text); }
+.badge.fill { background: var(--text); color: var(--bg); }
+.badge.dash { border-style: dashed; color: var(--t2); border-color: var(--t3); }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 9px; font-size: 12px; font-weight: 600; border: 1px solid var(--line-2); border-radius: var(--r); color: var(--text); white-space: nowrap; }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; }
+.pill.done { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pill.done .dot { background: var(--bg); border-color: var(--bg); }
+.pill.prog .dot { background: currentColor; clip-path: inset(0 50% 0 0); }
+.pill.prog { border-color: var(--text); }
+.pill.blocked, .pill.missed { border-style: dashed; color: var(--t3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.pill.blocked .dot, .pill.missed .dot { border-style: dashed; }
+.avatars { display: flex; }
+.avatars span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 2px solid var(--bg); background: var(--s3); color: var(--text); }
+.avatars span + span { margin-left: -9px; }
+.avatars span:nth-child(2) { background: var(--text); color: var(--bg); }
+.avatars span:nth-child(3) { background: var(--t3); color: var(--bg); }
+.avatars span.more { background: var(--bg); border: 1px solid var(--line-2); font-family: var(--font-mono); font-weight: 400; font-size: 11px; margin-left: -4px; }
+.prog-wrap { display: grid; gap: 6px; }
+.prog-wrap .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--text); }
+.prog-wrap .top span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--t3); }
+.progress { height: 8px; background: var(--s3); }
+.progress i { display: block; height: 100%; width: 68%; background: var(--text); }
+.tip { position: relative; display: inline-flex; }
+.tip .bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); font-size: 12px; font-weight: 600; padding: 6px 9px; white-space: nowrap; border-radius: var(--r);
+  opacity: 0; visibility: hidden; transition: opacity var(--t-fast), visibility var(--t-fast); pointer-events: none; z-index: 5;
+}
+.tip .bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--text); }
+.tip:hover .bubble, .tip:focus-within .bubble { opacity: 1; visibility: visible; }
+.alerts { display: grid; gap: 8px; }
+.alert { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 11px 13px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 13px; color: var(--t2); }
+.alert svg { width: 16px; height: 16px; margin-top: 2px; color: var(--text); }
+.alert b { color: var(--text); font-weight: 700; margin-right: 4px; }
+.alert.success { background: var(--text); border-color: var(--text); color: var(--bg); }
+.alert.success b, .alert.success svg { color: var(--bg); }
+.alert.warn { border-style: dashed; border-color: var(--t3); }
+.alert.error { border-color: var(--err); }
+.alert.error svg, .alert.error b { color: var(--err); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.crumbs a { color: var(--t3); }
+.crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.crumbs .sep { color: var(--t4); font-family: var(--font-mono); }
+.crumbs [aria-current] { color: var(--text); font-weight: 600; }
+.pager { display: flex; flex-wrap: wrap; gap: 4px; }
+.pager button { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: var(--r); background: transparent; font-family: var(--font-mono); font-size: 12px; color: var(--t2); transition: background var(--t-fast), color var(--t-fast); }
+.pager button:hover:not(:disabled) { background: var(--s2); color: var(--text); }
+.pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pager button:disabled { border-style: dashed; color: var(--t4); cursor: not-allowed; }
+.pager .gap { display: grid; place-items: center; width: 22px; color: var(--t4); font-family: var(--font-mono); }
+.code { border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; }
+.code .strip { justify-content: space-between; }
+.code .strip button { background: transparent; border: 1px solid var(--line-2); color: var(--t2); font-family: var(--font-mono); font-size: 10.5px; height: 22px; padding: 0 7px; border-radius: var(--r); }
+.code .strip button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; color: var(--t3); background: var(--bg); }
+.code .k { color: var(--t2); }
+.code .s { color: var(--text); }
+.code .n { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.overlay-demo { display: grid; gap: 12px; }
+.overlay-demo p { font-size: 13px; color: var(--t3); }
+
+/* ---------- Table ---------- */
+.table-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--line); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 14px; }
+th { text-align: left; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--s1); white-space: nowrap; }
+td { padding: 15px 16px; border-bottom: 1px solid var(--line); color: var(--t2); white-space: nowrap; }
+th:first-child, td:first-child { padding-left: var(--pad); }
+th:last-child, td:last-child { padding-right: var(--pad); }
+tbody tr { transition: background var(--t-fast); }
+tbody tr:hover { background: var(--s1); }
+tbody tr:last-child td { border-bottom: 0; }
+td.d { font-family: var(--font-mono); font-size: 12.5px; color: var(--text); }
+td.p { color: var(--text); font-weight: 600; }
+td.num { font-family: var(--font-mono); font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.cmp { display: flex; align-items: center; gap: 10px; }
+.cmp .t { width: 120px; height: 6px; background: var(--s3); }
+.cmp .t i { display: block; height: 100%; background: var(--text); }
+.cmp span { font-family: var(--font-mono); font-size: 12px; color: var(--text); min-width: 36px; }
+tfoot td { background: var(--s1); font-family: var(--font-mono); font-size: 12px; color: var(--t3); border-top: 1px solid var(--line); border-bottom: 0; }
+tfoot td b { color: var(--text); font-weight: 400; }
+
+/* ---------- Testimonials ---------- */
+.quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quote { padding: 32px var(--pad) 32px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; min-height: 340px; }
+.quote .qm { font-family: var(--font-display); font-size: 84px; line-height: .6; color: var(--text); height: 36px; }
+.quote blockquote { margin: 0; font-size: 21px; line-height: 1.42; color: var(--text); font-weight: 500; letter-spacing: -.012em; }
+.quote figcaption { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.quote figcaption .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--s3); color: var(--text); flex: none; }
+.quote figcaption b { display: block; color: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+.quote figcaption span { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--t3); }
+.quote.feat-q { background: var(--text); }
+.quote.feat-q .qm, .quote.feat-q blockquote, .quote.feat-q figcaption b { color: var(--bg); }
+.quote.feat-q figcaption { border-top-color: rgba(10,10,11,.2); }
+.quote.feat-q figcaption span { color: rgba(10,10,11,.6); }
+.quote.feat-q .av { background: var(--bg); color: var(--text); }
+
+/* ---------- Pricing ---------- */
+.price-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px var(--pad); border-bottom: 1px solid var(--line); }
+.price-bar .note { font-family: var(--font-mono); font-size: 12px; color: var(--t3); }
+.price-bar .note b { font-weight: 400; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tier { padding: 32px var(--pad) 36px; display: grid; gap: 22px; align-content: start; }
+.tier-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tier h3 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -.02em; }
+.tier .desc { font-size: 14.5px; color: var(--t2); min-height: 46px; }
+.amount { display: flex; align-items: baseline; gap: 8px; min-height: 66px; }
+.amount .v { font-size: 64px; font-weight: 600; letter-spacing: -.05em; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
+.amount .per { font-family: var(--font-mono); font-size: 12px; color: var(--t3); }
+.save { font-family: var(--font-mono); font-size: 11.5px; color: var(--t3); min-height: 18px; }
+.tier .btn { width: 100%; }
+.tier ul { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.tier li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tier li svg { width: 14px; height: 14px; margin-top: 4px; flex: none; color: var(--text); }
+.tier.hot { background: var(--text); color: rgba(10,10,11,.75); }
+.tier.hot h3, .tier.hot .amount .v, .tier.hot li svg { color: var(--bg); }
+.tier.hot .desc, .tier.hot li { color: rgba(10,10,11,.78); }
+.tier.hot .amount .per, .tier.hot .save { color: rgba(10,10,11,.6); }
+.tier.hot ul, .tier.hot li { border-color: rgba(10,10,11,.16); }
+.tier.hot .badge { background: var(--bg); color: var(--text); border-color: var(--bg); }
+.tier.hot .btn-primary { background: var(--bg); color: var(--text); border-color: var(--bg); }
+.tier.hot .btn-primary:hover { background: var(--text); color: var(--bg); }
+
+/* ---------- FAQ ---------- */
+.faq-grid { display: grid; grid-template-columns: 300px 1fr; }
+.faq-side h2 { font-size: clamp(40px, 3.8vw, 52px); }
+.faq-side { padding: var(--pad); border-right: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+.faq-side p { font-size: 14px; color: var(--t3); }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-item:last-child { border-bottom: 0; }
+.acc-item h3 { margin: 0; }
+.acc-btn { width: 100%; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 8px; padding: 22px var(--pad); background: transparent; border: 0; text-align: left; font-size: 19px; font-weight: 600; color: var(--text); letter-spacing: -.012em; transition: background var(--t-fast), color var(--t-fast); }
+.acc-btn .mono { color: var(--t3); }
+.acc-btn:hover { background: var(--s1); }
+.acc-btn .pm { width: 28px; height: 28px; border: 1px solid var(--line-2); display: grid; place-items: center; position: relative; }
+.acc-btn .pm::before, .acc-btn .pm::after { content: ""; position: absolute; width: 10px; height: 1.5px; background: currentColor; }
+.acc-btn .pm::after { transform: rotate(90deg); transition: transform var(--t-state); }
+.acc-btn[aria-expanded="true"] .pm { background: var(--text); color: var(--bg); border-color: var(--text); }
+.acc-btn[aria-expanded="true"] .pm::after { transform: rotate(0deg); }
+.acc-panel { padding: 0 var(--pad) 24px calc(var(--pad) + 52px); font-size: 16px; color: var(--t2); max-width: 760px; }
+.acc-panel[hidden] { display: none; }
+
+/* ---------- CTA ---------- */
+.cta-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.cta-main { padding: 64px var(--pad); display: grid; gap: 22px; align-content: end; }
+.cta-main h2 { font-size: clamp(46px, 7.4vw, 112px); }
+.cta-side { border-left: 1px solid var(--line); padding: 64px var(--pad); display: grid; align-content: end; gap: 14px; background: var(--s1); }
+.cta-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.cta-form .inp { height: 50px; font-size: 15px; }
+.cta-form .btn { --h: 50px; }
+.cta-msg { font-size: 13px; color: var(--t3); min-height: 20px; }
+.cta-msg.err { color: var(--err); }
+.cta-done { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; padding: 16px; background: var(--text); color: var(--bg); }
+.cta-done[hidden] { display: none; }
+.cta-done .ic { width: 40px; height: 40px; border: 1px solid var(--bg); display: grid; place-items: center; }
+.cta-done .ic svg { width: 18px; height: 18px; }
+.cta-done b { display: block; font-size: 17px; }
+.cta-done span { font-family: var(--font-mono); font-size: 12px; opacity: .7; }
+
+/* ---------- Footer ---------- */
+.foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
+.foot-grid > div { padding: 40px var(--pad) 48px; }
+.foot-grid > div + div { border-left: 1px solid var(--line); padding-inline: 28px; }
+.foot-brand { display: grid; gap: 16px; align-content: start; }
+.foot-brand p { font-size: 14px; color: var(--t3); max-width: 32ch; }
+.foot-col h4 { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); margin-bottom: 14px; }
+.foot-col ul { display: grid; gap: 9px; }
+.foot-col a { font-size: 14px; color: var(--t2); }
+.foot-col a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px var(--pad); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--t3); }
+.foot-base .made { display: inline-flex; align-items: center; gap: 8px; }
+.foot-base .made b { font-weight: 400; background: var(--text); color: var(--bg); padding: 1px 6px; }
+
+/* ---------- Toast + modal ---------- */
+.toast-host { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: grid; gap: 8px; width: min(360px, calc(100vw - 32px)); }
+.toast { display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: start; padding: 13px 14px; background: var(--text); color: var(--bg); border-radius: var(--r); box-shadow: var(--modal-shadow); font-size: 14px; animation: toast-in 120ms ease-out; }
+.toast svg { width: 16px; height: 16px; margin-top: 2px; }
+.toast b { display: block; font-weight: 700; }
+.toast span { font-size: 13px; opacity: .75; }
+.toast button { background: transparent; border: 1px solid rgba(10,10,11,.25); color: var(--bg); width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border-radius: var(--r); }
+.toast button:hover { background: var(--bg); color: var(--text); }
+.toast button svg { width: 12px; height: 12px; margin: 0; }
+.toast.out { animation: toast-out 100ms ease-in forwards; }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes toast-out { to { transform: translateY(6px); opacity: 0; } }
+.modal-back { position: fixed; inset: 0; z-index: 90; background: rgba(5,5,6,.78); display: grid; place-items: center; padding: 16px; }
+.modal-back[hidden] { display: none; }
+.modal { width: min(480px, 100%); background: var(--s1); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: var(--modal-shadow); animation: modal-in 120ms ease-out; }
+@keyframes modal-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal .strip { justify-content: space-between; }
+.modal .strip button { background: transparent; border: 1px solid var(--line-2); color: var(--t2); width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border-radius: var(--r); }
+.modal .strip button:hover { background: var(--text); color: var(--bg); }
+.modal .strip button svg { width: 11px; height: 11px; }
+.modal-body { padding: 24px; display: grid; gap: 14px; }
+.modal-body h3 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -.02em; }
+.modal-body p { font-size: 15px; }
+.modal-sum { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+.modal-sum div { padding: 10px 12px; display: grid; gap: 2px; }
+.modal-sum div + div { border-left: 1px solid var(--line); }
+.modal-sum b { font-family: var(--font-mono); font-weight: 400; color: var(--text); font-size: 15px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .app-body { grid-template-columns: 180px minmax(0, 1fr) 260px; }
+  .logos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .logos > :first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .logos > :nth-child(2) { border-left: 0; }
+  .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sheet .span4, .sheet .span3 { grid-column: span 4; }
+  .foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot-brand { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+  .foot-grid > div:nth-child(2) { border-left: 0; padding-left: var(--pad); }
+}
+@media (max-width: 960px) {
+  :root { --pad: 28px; }
+  .nav-links, .nav-actions .hide-m { display: none; }
+  .menu-btn { display: inline-flex; }
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-side { border-left: 0; border-top: 1px solid var(--line); }
+  .app-body { grid-template-columns: minmax(0, 1fr) 260px; }
+  .side { display: none; }
+  .sec-head, .faq-grid { grid-template-columns: 1fr; }
+  .sec-head .idx, .faq-side { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: center; padding-block: 16px; }
+  .feat-grid, .quotes, .tiers { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .tpanel { grid-template-columns: 1fr; }
+  .tcopy { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cta-grid { grid-template-columns: 1fr; }
+  .cta-side { border-left: 0; border-top: 1px solid var(--line); }
+  .tiers .tier.hot { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 700px) {
+  :root { --pad: 18px; }
+  .nav { padding: 0 10px 0 16px; gap: 12px; }
+  .wordmark { font-size: 27px; }
+  .hero-main { padding-top: 40px; padding-bottom: 32px; }
+  .hero-copy { padding: 24px var(--pad); }
+  .hero-side .meta div { padding: 12px var(--pad); }
+  .hero-shot { padding: 18px 12px 22px; }
+  .shot-caption { flex-direction: column; gap: 4px; }
+  .app-body { grid-template-columns: 1fr; min-height: 0; }
+  .focus { border-left: 0; border-top: 1px solid var(--line); }
+  .strip .r .hide-s { display: none; }
+  .cmd .k { display: none; }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos > :nth-child(2n) { border-left: 0; }
+  .logos > :nth-child(2n+1):not(:first-child) { border-left: 1px solid var(--line); }
+  .logos > .lg { border-bottom: 1px solid var(--line); min-height: 76px; }
+  .logos > .lg:nth-last-child(-n+2) { border-bottom: 0; }
+  .feat-grid, .quotes, .tiers, .stat-grid { grid-template-columns: 1fr; }
+  .feat-copy { padding: 20px var(--pad) 16px; }
+  .feat-vis { padding: 0 var(--pad) var(--pad); }
+  .stat { min-height: 0; padding-block: 24px 28px; }
+  .tabbar { overflow-x: auto; }
+  .tabbar [role="tab"] { padding: 0 16px; height: 50px; flex: 1 0 auto; }
+  .tabbar .hint { display: none; }
+  .tvis { padding: 14px 12px; }
+  .sheet { grid-template-columns: 1fr; }
+  .sheet > * { grid-column: 1 / -1 !important; }
+  .cell-body { padding: 18px var(--pad) 22px; }
+  .fields { grid-template-columns: 1fr; }
+  .quote { min-height: 0; }
+  .quote blockquote { font-size: 19px; }
+  .acc-btn { grid-template-columns: 30px 1fr 28px; font-size: 17px; padding-block: 18px; }
+  .acc-panel { padding-left: calc(var(--pad) + 38px); }
+  .cta-main, .cta-side { padding-block: 40px; }
+  .cta-form { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid > div { padding: 28px var(--pad); }
+  .foot-grid > div + div { padding-inline: var(--pad); }
+  .foot-grid > div:nth-child(2n) { border-left: 0; }
+  .foot-grid > div:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .modal-sum { grid-template-columns: 1fr; }
+  .modal-sum div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; }
+  html { scroll-behavior: auto; }
+  .caret { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="square"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="square"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6" y="6" width="4" height="4" fill="currentColor"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 16 16"><path d="M2 9h3.5l1 2h3l1-2H14M2 9l2-6h8l2 6v4H2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-curve" viewBox="0 0 16 16"><path d="M1.5 12.5h2v-3h2v-4h2v-3h2v5h2v3h2v2h1" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><rect x="5" y="5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 7h1M7 7h1M10 7h2M5 9.5h6" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4.5M8 4.5v1" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 1.8L15 14H1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/><path d="M8 6v4M8 11.5v1.2" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-err" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 8.2l2.3 2.3L11.5 5.5" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.8 9.5h6.4L12 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.5v11l9-5.5Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- 01 NAV -->
+<header class="nav-wrap" id="nav">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#hero" aria-label="Nocturne home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="currentColor"/><path d="M17.5 14.6A7 7 0 0 1 9.4 6.5a7 7 0 1 0 8.1 8.1Z" fill="#0A0A0B"/></svg>
+        <span class="wordmark">Nocturne</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#footer">Changelog</a>
+        <a href="#components">Docs</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost hide-m" href="#cta">Log in</a>
+        <a class="btn btn-primary" href="#cta">Start free</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+          <svg class="i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="i-close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <a class="m-link" href="#features">Features <small>01</small></a>
+      <a class="m-link" href="#pricing">Pricing <small>07</small></a>
+      <a class="m-link" href="#footer">Changelog <small>v3.2</small></a>
+      <a class="m-link" href="#components">Docs <small>04</small></a>
+      <div class="m-actions">
+        <a class="btn" href="#cta">Log in</a>
+        <a class="btn btn-primary" href="#cta">Start free</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 02 HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-main">
+        <div class="eyebrow">
+          <span class="tag">v3.2</span>
+          <span class="label">Focus + planning for the late shift</span>
+        </div>
+        <h1>Your best hours start <mark>after&nbsp;dark.</mark></h1>
+      </div>
+      <div class="hero-side">
+        <div class="meta">
+          <div><span class="label">Local time</span><strong id="clock">23:41</strong></div>
+          <div><span class="label">Tonight</span><strong>4 blocks</strong></div>
+        </div>
+        <div></div>
+        <div class="hero-copy">
+          <p class="lead">Nocturne plans tonight around <span class="u">when you actually focus</span>, runs the session, holds your messages, and hands you a one-page brief at 7am.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="#cta">Start free <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-lg" href="#tabs">See a night plan</a>
+          </div>
+          <p class="fine">Free for 14 days · No card needed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-shot">
+      <div class="shot-caption">
+        <span class="label">Fig. 1 · Tonight, 23:41, Deep Focus running</span>
+        <span class="label">Every action has a key</span>
+      </div>
+      <div class="app" role="img" aria-label="Nocturne app window showing tonight's plan, a running Deep Focus timer and a task list">
+        <div class="strip">
+          <span class="sq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>nocturne / <b>tonight.plan</b></span>
+          <span class="r"><span class="hide-s">Tue 09 Dec</span><span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+        </div>
+        <div class="app-body">
+          <aside class="side">
+            <div class="ws"><i>N</i> Sam's nights</div>
+            <ul>
+              <li class="on"><svg aria-hidden="true"><use href="#i-moon"/></svg>Tonight<em>4</em></li>
+              <li><svg aria-hidden="true"><use href="#i-focus"/></svg>Deep Focus</li>
+              <li><svg aria-hidden="true"><use href="#i-inbox"/></svg>Quiet Inbox<em>7</em></li>
+              <li><svg aria-hidden="true"><use href="#i-curve"/></svg>Energy Curve</li>
+              <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Morning Brief<em>07:00</em></li>
+            </ul>
+            <div>
+              <div class="grp label">Lists</div>
+              <ul class="lst">
+                <li><i></i>Writing<em>12</em></li>
+                <li><i></i>Engineering<em>8</em></li>
+                <li><i></i>Admin<em>3</em></li>
+              </ul>
+            </div>
+          </aside>
+          <div class="plan">
+            <div class="cmd">
+              <span class="p" aria-hidden="true">&gt;</span>
+              <span class="typed"><span id="typed">move "Sync queue" to 23:15</span><span class="caret" aria-hidden="true"></span></span>
+              <span class="k"><span class="kbd">Enter</span></span>
+            </div>
+            <div class="plan-head">
+              <h3>Tonight's plan</h3>
+              <span class="mono">21:30 → 01:00 · 3h 30m</span>
+            </div>
+            <div class="timeline">
+              <div class="blk done"><span class="tm">21:00</span><div class="bd"><div class="t"><span>Inbox sweep</span><span>15m</span></div></div></div>
+              <div class="blk now tall"><span class="tm">21:30</span><div class="bd"><div class="t"><span>Chapter 4 draft</span><span>21:30–23:00</span></div><div class="d">Peak energy · Deep Focus on</div><div class="chips-s"><span class="chip-s">writing</span><span class="chip-s">hard</span></div></div></div>
+              <div class="blk brk"><span class="tm">23:00</span><div class="bd"><div class="t"><span>Break, stretch, tea</span><span>15m</span></div></div></div>
+              <div class="blk mid"><span class="tm">23:15</span><div class="bd"><div class="t"><span>Refactor sync queue</span><span>23:15–00:30</span></div><div class="chips-s"><span class="chip-s">engineering</span></div></div></div>
+              <div class="blk"><span class="tm">00:30</span><div class="bd"><div class="t"><span>Quiet Inbox: reply once</span><span>00:30–01:00</span></div><div class="d">7 messages held</div></div></div>
+            </div>
+          </div>
+          <div class="focus">
+            <div class="strip"><span><b>DEEP FOCUS</b> · running</span><span class="r">1 / 3</span></div>
+            <div class="fbody">
+              <div class="timer" data-timer>24:17</div>
+              <div class="timer-meta"><span>of 50:00</span><span>notifications muted</span></div>
+              <div class="bar"><i data-timer-bar style="width:51%"></i></div>
+              <div class="fbtns">
+                <button class="btn" type="button" tabindex="-1">Pause</button>
+                <button class="btn btn-primary" type="button" tabindex="-1">End</button>
+              </div>
+            </div>
+            <div class="tasks">
+              <div class="label">In this block</div>
+              <div class="task ok"><span class="cb"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Outline beats 1–3</span><span class="chip-s">20m</span></div>
+              <div class="task ok"><span class="cb"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="n">Rewrite opening</span><span class="chip-s">25m</span></div>
+              <div class="task"><span class="cb"></span><span class="n">Draft diner scene</span><span class="chip-s">35m</span></div>
+              <div class="task"><span class="cb"></span><span class="n">Note for the morning</span><span class="chip-s">5m</span></div>
+            </div>
+            <div class="qi"><span>Quiet Inbox</span><b>7 held until 23:00</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LOGOS -->
+<section id="logos" class="sec" aria-label="Teams using Nocturne">
+  <div class="wrap">
+    <div class="logos">
+      <div><span class="label">Used after hours at</span></div>
+      <div class="lg lg-halcyon"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="7" width="12" height="6" fill="currentColor"/></svg>Halcyon Labs</div>
+      <div class="lg lg-north">Northwind Studio</div>
+      <div class="lg lg-marrow">marrow<em>&amp;</em>vane</div>
+      <div class="lg lg-quill">quillfeather_</div>
+      <div class="lg lg-ash"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5L15 14.5H1Z" fill="currentColor"/></svg>Ashgrove</div>
+      <div class="lg lg-lumen"><span>Lumen</span><span>Press</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FEATURES -->
+<section id="features" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>01</b><span class="label">Features</span></div>
+      <div class="head">
+        <h2>Six tools for the late shift.</h2>
+        <p class="lead">Plan it, run it, protect it, review it. Each one is a keypress away and none of them asks you to become a morning person.</p>
+      </div>
+    </div>
+    <div class="cells feat-grid">
+      <article class="feat">
+        <div class="strip"><b>F.01</b><span>night-plan</span><span class="r"><span class="kbd">P</span></span></div>
+        <div class="feat-copy"><h3>Night Plan</h3><p>Drag tomorrow's tasks into tonight's blocks; Nocturne sizes them to your energy curve.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-plan" aria-hidden="true">
+            <span class="h">21:30</span><span class="s fill">Chapter 4 draft · 90m</span>
+            <span class="h">23:00</span><span class="s ghost">drop here · sized to 45m</span>
+            <span class="h">23:15</span><span class="s drag">Sync queue refactor</span>
+            <span class="h">00:30</span><span class="s">Quiet Inbox</span>
+          </div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="strip"><b>F.02</b><span>deep-focus</span><span class="r"><span class="kbd">F</span></span></div>
+        <div class="feat-copy"><h3>Deep Focus</h3><p>A full-screen session timer that mutes notifications and dims everything else.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-focus" aria-hidden="true">
+            <div class="row"><span>SESSION 2 / 3</span><span>MUTED</span></div>
+            <div class="timer" data-timer>24:17</div>
+            <div class="bar"><i data-timer-bar style="width:51%"></i></div>
+            <div class="dim"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="strip"><b>F.03</b><span>quiet-inbox</span><span class="r"><span class="kbd">I</span></span></div>
+        <div class="feat-copy"><h3>Quiet Inbox</h3><p>Messages wait in one calm queue until your session ends.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-inbox" aria-hidden="true">
+            <div class="r"><span class="av">TM</span><span><b>Teo Marsh</b><span>PR review on sync-queue branch</span></span><em>22:04</em></div>
+            <div class="r"><span class="av">IO</span><span><b>Ines Okafor</b><span>Sketches for chapter 4 cover</span></span><em>22:31</em></div>
+            <div class="r"><span class="av">HL</span><span><b>Halcyon Labs</b><span>Invoice #0482 is ready</span></span><em>22:58</em></div>
+            <div class="foot"><span>7 HELD</span><span>RELEASE 23:00</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="strip"><b>F.04</b><span>energy-curve</span><span class="r"><span class="kbd">E</span></span></div>
+        <div class="feat-copy"><h3>Energy Curve</h3><p>Learns when you actually focus well and schedules hard work there.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-curve" aria-hidden="true">
+            <div class="bars">
+              <i style="height:22%"></i><i style="height:30%"></i><i class="md" style="height:48%"></i><i class="hi" style="height:78%"></i><i class="hi" style="height:96%"></i><i class="hi" style="height:88%"></i><i class="md" style="height:62%"></i><i class="hi" style="height:72%"></i><i class="md" style="height:50%"></i><i style="height:34%"></i><i style="height:20%"></i><i style="height:12%"></i>
+            </div>
+            <div class="ax"><span>19</span><span></span><span>21</span><span></span><span>23</span><span></span><span>01</span><span></span><span>03</span><span></span><span>05</span><span></span></div>
+            <div class="key"><span><i class="hi"></i>hard work</span><span><i></i>light tasks</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="strip"><b>F.05</b><span>morning-brief</span><span class="r"><span class="kbd">B</span></span></div>
+        <div class="feat-copy"><h3>Morning Brief</h3><p>A one-page recap at 7am of what you finished and what's next.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-brief" aria-hidden="true">
+            <div class="hd"><span>WED 10 DEC</span><span>07:00</span></div>
+            <div class="ttl">Good morning.</div>
+            <ul>
+              <li><b>DONE</b><s>Chapter 4 draft</s></li>
+              <li><b>DONE</b><s>Sync queue refactor</s></li>
+              <li><b>NEXT</b>Draft diner scene, 21:30</li>
+              <li><b>FOCUS</b>3h 12m across 4 sessions</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="strip"><b>F.06</b><span>shortcuts</span><span class="r"><span class="kbd">?</span></span></div>
+        <div class="feat-copy"><h3>Shortcuts</h3><p>Every action has a key. <span class="u">Ctrl K</span> opens the command bar.</p></div>
+        <div class="feat-vis">
+          <div class="mini mini-keys" aria-hidden="true">
+            <div class="r"><span>Command bar</span><span><span class="kbd">Ctrl</span><span class="kbd">K</span></span></div>
+            <div class="r"><span>New block</span><span><span class="kbd">N</span></span></div>
+            <div class="r"><span>Start Deep Focus</span><span><span class="kbd">F</span></span></div>
+            <div class="r"><span>Open Quiet Inbox</span><span><span class="kbd">G</span><span class="kbd">I</span></span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 STATS -->
+<section id="stats" class="sec" aria-label="Nocturne in numbers">
+  <div class="wrap">
+    <div class="cells stat-grid">
+      <div class="stat"><span class="label">Sessions logged</span><div class="num" data-count="2.4" data-dec="1" data-suf="M">2.4M</div><p>focus sessions logged since launch.</p></div>
+      <div class="stat"><span class="label">Avg session</span><div class="num"><span data-count="38" data-dec="0">38</span><small>min</small></div><p>average Deep Focus session length.</p></div>
+      <div class="stat"><span class="label">Plans finished</span><div class="num" data-count="91" data-dec="0" data-suf="%">91%</div><p>of people finish their night plan.</p></div>
+      <div class="stat"><span class="label">Rating</span><div class="num" data-count="4.9" data-dec="1">4.9</div><p>average rating across 12k reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 TABS -->
+<section id="tabs" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>03</b><span class="label">How a night runs</span></div>
+      <div class="head">
+        <h2>Plan. Focus. Review.</h2>
+        <p class="lead">Three modes, one loop. Most people run it in under five minutes of setup a night.</p>
+      </div>
+    </div>
+    <div class="tabbar" role="tablist" aria-label="Nocturne modes">
+      <button role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true" tabindex="0" type="button"><span class="mono">01</span>Plan</button>
+      <button role="tab" id="tab-focus" aria-controls="panel-focus" aria-selected="false" tabindex="-1" type="button"><span class="mono">02</span>Focus</button>
+      <button role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1" type="button"><span class="mono">03</span>Review</button>
+      <span class="hint"><span class="label">switch</span><span class="kbd">&larr;</span><span class="kbd">&rarr;</span></span>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan">
+      <div class="tcopy">
+        <span class="label">Mode 01 · 21:00</span>
+        <h3>Drop the day in. Get a night back.</h3>
+        <p>Paste a list or pull from your task app. Nocturne reads your Energy Curve and sizes each block so the hard work lands at your peak.</p>
+        <ul class="tlist">
+          <li><span>a</span><span>Drag tasks into blocks; lengths snap to your focus history.</span></li>
+          <li><span>b</span><span>Breaks get scheduled, not skipped.</span></li>
+          <li><span>c</span><span>Anything left over rolls into tomorrow's brief.</span></li>
+        </ul>
+      </div>
+      <div class="tvis">
+        <div class="app" aria-hidden="true">
+          <div class="strip"><span class="sq"><i></i><i></i><i></i></span><span>plan / <b>wed 10 dec</b></span><span class="r">energy: high 22–00</span></div>
+          <div class="timeline" style="padding-top:16px">
+            <div class="blk now mid"><span class="tm">21:30</span><div class="bd"><div class="t"><span>Draft diner scene</span><span>90m</span></div><div class="d">Peak window · sized from 6 past sessions</div></div></div>
+            <div class="blk brk"><span class="tm">23:00</span><div class="bd"><div class="t"><span>Break</span><span>15m</span></div></div></div>
+            <div class="blk"><span class="tm">23:15</span><div class="bd"><div class="t"><span>Write release notes</span><span>45m</span></div></div></div>
+            <div class="blk"><span class="tm">00:00</span><div class="bd"><div class="t"><span>Quiet Inbox: reply once</span><span>30m</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="panel-focus" aria-labelledby="tab-focus" hidden>
+      <div class="tcopy">
+        <span class="label">Mode 02 · 21:30</span>
+        <h3>One timer. Everything else goes quiet.</h3>
+        <p>Deep Focus takes the full screen, mutes notifications at the system level and sends every message to Quiet Inbox until you stop.</p>
+        <ul class="tlist">
+          <li><span>a</span><span>Press <span class="kbd">F</span> from anywhere to start.</span></li>
+          <li><span>b</span><span>Pause keeps your place; End writes the session to tonight.</span></li>
+          <li><span>c</span><span>Messages arrive together when you're done.</span></li>
+        </ul>
+      </div>
+      <div class="tvis">
+        <div class="app" aria-hidden="true">
+          <div class="strip"><span class="sq"><i></i><i></i><i></i></span><span><b>DEEP FOCUS</b> · draft diner scene</span><span class="r">full screen</span></div>
+          <div class="focus-big">
+            <span class="label">Remaining</span>
+            <div class="timer" data-timer>24:17</div>
+            <div class="bar"><i data-timer-bar style="width:51%"></i></div>
+          </div>
+          <div class="fq">
+            <div><span class="label">Held</span><b>7 msgs</b></div>
+            <div><span class="label">Session</span><b>2 of 3</b></div>
+            <div><span class="label">Tonight</span><b>1h 41m</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpanel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+      <div class="tcopy">
+        <span class="label">Mode 03 · 07:00</span>
+        <h3>Wake up to where you left off.</h3>
+        <p>Morning Brief compiles the night: what got done, how long you held focus, and the first block of tonight already waiting.</p>
+        <ul class="tlist">
+          <li><span>a</span><span>One page. Readable in a minute.</span></li>
+          <li><span>b</span><span>Unfinished tasks carry over with their notes.</span></li>
+          <li><span>c</span><span>Energy Curve updates from every session.</span></li>
+        </ul>
+      </div>
+      <div class="tvis">
+        <div class="app" aria-hidden="true">
+          <div class="strip"><span class="sq"><i></i><i></i><i></i></span><span>brief / <b>wed 10 dec</b></span><span class="r">07:00</span></div>
+          <div class="review-row"><span class="mono">21:30</span><span>Chapter 4 draft</span><span class="n">90m</span></div>
+          <div class="review-row"><span class="mono">23:15</span><span>Refactor sync queue</span><span class="n">75m</span></div>
+          <div class="review-row"><span class="mono">00:30</span><span>Quiet Inbox: 7 replied</span><span class="n">22m</span></div>
+          <div class="review-row" style="background:var(--text);color:var(--bg)"><span class="mono" style="color:var(--bg)">NEXT</span><span style="font-weight:700">Draft diner scene, 21:30</span><span class="n" style="color:var(--bg)">90m</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 COMPONENTS -->
+<section id="components" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>04</b><span class="label">Component sheet</span></div>
+      <div class="head">
+        <h2>The kit, without colour.</h2>
+        <p class="lead">No accent to lean on. Active means inverted, emphasis means weight or an underline, and only an error is allowed to turn red.</p>
+      </div>
+    </div>
+
+    <div class="cells sheet">
+      <!-- Buttons -->
+      <div class="cell span4">
+        <div class="strip"><b>C.01</b><span>buttons</span><span class="r">btn.*</span></div>
+        <div class="cell-body">
+          <div><p class="sub">Variants</p>
+            <div class="row">
+              <button class="btn btn-primary" type="button">Start session</button>
+              <button class="btn" type="button">Edit plan</button>
+              <button class="btn btn-ghost" type="button">Skip tonight</button>
+              <button class="btn btn-danger" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete night</button>
+              <button class="btn" type="button" disabled>Archived</button>
+            </div>
+          </div>
+          <div><p class="sub">Sizes</p>
+            <div class="row">
+              <button class="btn btn-sm" type="button">Small</button>
+              <button class="btn" type="button">Medium</button>
+              <button class="btn btn-lg" type="button">Large</button>
+            </div>
+          </div>
+          <div><p class="sub">With icon · Loading</p>
+            <div class="row">
+              <button class="btn btn-primary" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>New block</button>
+              <button class="btn" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Start focus <span class="kbd">F</span></button>
+              <button class="btn loading" type="button" aria-busy="true" id="load-btn"><span class="loader" aria-hidden="true"><i></i><i></i><i></i></span>Syncing plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selection -->
+      <div class="cell span2">
+        <div class="strip"><b>C.02</b><span>selection</span></div>
+        <div class="cell-body">
+          <div style="display:grid;gap:10px">
+            <label class="chk"><input type="checkbox" checked><span>Mute notifications in Deep Focus</span></label>
+            <label class="chk"><input type="checkbox"><span>Carry unfinished tasks to tomorrow</span></label>
+          </div>
+          <fieldset class="radios">
+            <legend class="label">Brief arrives at</legend>
+            <label class="rad"><input type="radio" name="brief" value="6"><span>06:30</span></label>
+            <label class="rad"><input type="radio" name="brief" value="7" checked><span>07:00</span></label>
+            <label class="rad"><input type="radio" name="brief" value="8"><span>08:00</span></label>
+          </fieldset>
+          <div>
+            <div class="switch-row"><span id="sw1-l">Quiet Inbox</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-l"></button></div>
+            <div class="switch-row"><span id="sw2-l">Dim other windows</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-l"></button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="cell span4">
+        <div class="strip"><b>C.03</b><span>inputs</span><span class="r">field.*</span></div>
+        <div class="cell-body">
+          <div class="fields">
+            <div class="field"><label for="f-name">Block name</label><input class="inp" id="f-name" type="text" value="Chapter 4 draft" aria-describedby="f-name-h"><span class="help" id="f-name-h">Shows up in your Morning Brief.</span></div>
+            <div class="field"><label for="f-mail">Email</label><input class="inp bad" id="f-mail" type="email" value="ines@halcyon" aria-invalid="true" aria-describedby="f-mail-h"><span class="help err" id="f-mail-h"><svg width="12" height="12" aria-hidden="true"><use href="#i-err"/></svg>That address is missing a domain, like .com</span></div>
+            <div class="field"><label for="f-len">Block length</label>
+              <div class="sel"><select class="inp" id="f-len"><option>Auto, from Energy Curve</option><option>25 minutes</option><option>50 minutes</option><option>90 minutes</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></div>
+            </div>
+            <div class="field"><span class="fl" id="f-search-l">Search</span>
+              <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="inp" id="f-search" type="search" aria-labelledby="f-search-l" placeholder="Tasks, nights, notes"><span class="kh" aria-hidden="true"><span class="kbd">Ctrl</span><span class="kbd">K</span></span></div>
+            </div>
+          </div>
+          <div class="field"><label for="f-note">Note for the morning</label><textarea class="inp" id="f-note" rows="3">Act two drags. Cut the diner scene down first, then the flashback.</textarea></div>
+        </div>
+      </div>
+
+      <!-- Slider + segmented -->
+      <div class="cell span2">
+        <div class="strip"><b>C.04</b><span>range · segmented</span></div>
+        <div class="cell-body">
+          <div class="range-wrap">
+            <div class="range-top"><label for="rng">Session length</label><output id="rng-out" for="rng">50 min</output></div>
+            <div class="range">
+              <span class="track"></span><span class="fill" id="rng-fill"></span>
+              <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <input type="range" id="rng" min="15" max="120" step="5" value="50">
+            </div>
+            <div class="range-ax"><span>15</span><span>60</span><span>120</span></div>
+          </div>
+          <div>
+            <p class="sub">View</p>
+            <div class="seg" role="radiogroup" aria-label="Plan view" id="seg">
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="Day">Day</button>
+              <button type="button" role="radio" aria-checked="true" tabindex="0" data-v="Night">Night</button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="Week">Week</button>
+            </div>
+            <p class="seg-out" style="margin-top:10px">Showing <b id="seg-out">Night</b> view · 21:00–03:00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chips, badges, pills -->
+      <div class="cell span2">
+        <div class="strip"><b>C.05</b><span>chips · badges · status</span></div>
+        <div class="cell-body">
+          <div><p class="sub">Chips</p>
+            <div class="row" id="chips">
+              <button class="chip" type="button" aria-pressed="true">Writing</button>
+              <button class="chip" type="button" aria-pressed="false">Engineering</button>
+              <button class="chip" type="button" aria-pressed="false">Admin</button>
+              <button class="chip" type="button" aria-pressed="false">Reading</button>
+            </div>
+          </div>
+          <div><p class="sub">Badges</p>
+            <div class="row"><span class="badge fill">New</span><span class="badge">Beta</span><span class="badge dash">Pro</span></div>
+          </div>
+          <div><p class="sub">Status</p>
+            <div class="row"><span class="pill done"><span class="dot"></span>Done</span><span class="pill prog"><span class="dot"></span>In progress</span><span class="pill blocked"><span class="dot"></span>Blocked</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatars, progress, tooltip, kbd -->
+      <div class="cell span2">
+        <div class="strip"><b>C.06</b><span>people · progress · keys</span></div>
+        <div class="cell-body">
+          <div><p class="sub">Coven members</p>
+            <div class="row" style="justify-content:space-between">
+              <div class="avatars" aria-label="Five members"><span>IO</span><span>TM</span><span>PL</span><span class="more">+2</span></div>
+              <span class="tip"><button class="btn btn-sm" type="button" aria-describedby="tip1">Hover me</button><span class="bubble" role="tooltip" id="tip1">Starts Deep Focus · F</span></span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="top"><span>Tonight's plan</span><span>68% · 2h 23m</span></div>
+            <div class="progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Tonight's plan progress"><i></i></div>
+          </div>
+          <div><p class="sub">Keys</p>
+            <div class="row"><span class="kbd">Ctrl</span><span class="kbd">K</span><span class="mono" style="color:var(--t3)">opens the command bar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="cell span2">
+        <div class="strip"><b>C.07</b><span>alerts</span></div>
+        <div class="cell-body">
+          <div class="alerts">
+            <div class="alert" role="status"><svg aria-hidden="true"><use href="#i-info"/></svg><div><b>Info</b>Energy Curve needs 3 more sessions to calibrate.</div></div>
+            <div class="alert success" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Saved</b>Tonight's plan synced to 2 devices.</div></div>
+            <div class="alert warn" role="status"><svg aria-hidden="true"><use href="#i-warn"/></svg><div><b>Heads up</b>Your 23:15 block runs past your usual stop.</div></div>
+            <div class="alert error" role="alert"><svg aria-hidden="true"><use href="#i-err"/></svg><div><b>Sync failed</b>Couldn't reach the server. Retrying in 30s.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlays -->
+      <div class="cell span2">
+        <div class="strip"><b>C.08</b><span>toast · modal</span></div>
+        <div class="cell-body">
+          <div class="overlay-demo">
+            <p>Toast confirms a quiet action. Modal guards a destructive one. Esc or a click outside closes it.</p>
+            <div class="row">
+              <button class="btn btn-primary" type="button" id="toast-btn">Save plan</button>
+              <button class="btn" type="button" id="modal-btn">End session…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="cell span2">
+        <div class="strip"><b>C.09</b><span>breadcrumb · pagination</span></div>
+        <div class="cell-body">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="#components">Nights</a></li><li class="sep" aria-hidden="true">/</li>
+            <li><a href="#components">December</a></li><li class="sep" aria-hidden="true">/</li>
+            <li><span aria-current="page">Tue 09</span></li>
+          </ol></nav>
+          <nav aria-label="Pagination"><div class="pager" id="pager">
+            <button type="button" data-p="prev" aria-label="Previous page" disabled>&larr;</button>
+            <button type="button" data-p="1" aria-current="page">1</button>
+            <button type="button" data-p="2">2</button>
+            <button type="button" data-p="3">3</button>
+            <span class="gap" aria-hidden="true">…</span>
+            <button type="button" data-p="9">9</button>
+            <button type="button" data-p="next" aria-label="Next page">&rarr;</button>
+          </div></nav>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="cell span2">
+        <div class="strip"><b>C.10</b><span>code</span></div>
+        <div class="cell-body">
+          <div class="code">
+            <div class="strip"><span>night-plan.json</span><button type="button" id="copy-btn">copy</button></div>
+<pre id="code-src"><code>{
+  <span class="k">"date"</span>: <span class="s">"2026-12-09"</span>,
+  <span class="k">"energy"</span>: <span class="s">"high"</span>,
+  <span class="k">"blocks"</span>: [
+    { <span class="k">"start"</span>: <span class="s">"21:30"</span>, <span class="k">"min"</span>: <span class="n">90</span>,
+      <span class="k">"task"</span>: <span class="s">"Chapter 4 draft"</span> },
+    { <span class="k">"start"</span>: <span class="s">"23:15"</span>, <span class="k">"min"</span>: <span class="n">75</span>,
+      <span class="k">"task"</span>: <span class="s">"Refactor sync queue"</span> }
+  ],
+  <span class="k">"quietInbox"</span>: <span class="n">true</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TABLE -->
+<section id="table" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>05</b><span class="label">Your week</span></div>
+      <div class="head">
+        <h2>Last 7 nights.</h2>
+        <p class="lead">Every session lands here. Done is filled, partial is outlined, missed is struck through.</p>
+      </div>
+    </div>
+    <div class="table-head">
+      <span class="label">02 Dec → 08 Dec · 7 rows</span>
+      <div class="row"><span class="pill done"><span class="dot"></span>Done</span><span class="pill prog"><span class="dot"></span>Partial</span><span class="pill missed"><span class="dot"></span>Missed</span></div>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Last 7 nights table">
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Plan</th><th scope="col">Focus time</th><th scope="col">Sessions</th><th scope="col">Completion</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Mon 08 Dec</td><td class="p">Release notes</td><td class="num">1h 22m</td><td class="num">3</td><td><div class="cmp"><span class="t"><i style="width:67%"></i></span><span>67%</span></div></td><td><span class="pill prog"><span class="dot"></span>Partial</span></td></tr>
+          <tr><td class="d">Sun 07 Dec</td><td class="p">Thesis ch. 2 edits</td><td class="num">3h 10m</td><td class="num">5</td><td><div class="cmp"><span class="t"><i style="width:100%"></i></span><span>100%</span></div></td><td><span class="pill done"><span class="dot"></span>Done</span></td></tr>
+          <tr><td class="d">Sat 06 Dec</td><td class="p">Portfolio cuts</td><td class="num">2h 05m</td><td class="num">4</td><td><div class="cmp"><span class="t"><i style="width:91%"></i></span><span>91%</span></div></td><td><span class="pill prog"><span class="dot"></span>Partial</span></td></tr>
+          <tr><td class="d">Fri 05 Dec</td><td class="p">Inbox zero + admin</td><td class="num">0h 46m</td><td class="num">2</td><td><div class="cmp"><span class="t"><i style="width:40%"></i></span><span>40%</span></div></td><td><span class="pill missed"><span class="dot"></span>Missed</span></td></tr>
+          <tr><td class="d">Thu 04 Dec</td><td class="p">Grant proposal</td><td class="num">2h 52m</td><td class="num">5</td><td><div class="cmp"><span class="t"><i style="width:100%"></i></span><span>100%</span></div></td><td><span class="pill done"><span class="dot"></span>Done</span></td></tr>
+          <tr><td class="d">Wed 03 Dec</td><td class="p">Sync queue refactor</td><td class="num">1h 38m</td><td class="num">3</td><td><div class="cmp"><span class="t"><i style="width:82%"></i></span><span>82%</span></div></td><td><span class="pill prog"><span class="dot"></span>Partial</span></td></tr>
+          <tr><td class="d">Tue 02 Dec</td><td class="p">Chapter 4 draft</td><td class="num">2h 14m</td><td class="num">4</td><td><div class="cmp"><span class="t"><i style="width:100%"></i></span><span>100%</span></div></td><td><span class="pill done"><span class="dot"></span>Done</span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Week total</td><td><b>14h 07m</b></td><td><b>26</b></td><td><b>83% avg</b></td><td>3 done · 3 partial · 1 missed</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TESTIMONIALS -->
+<section id="testimonials" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>06</b><span class="label">From the night shift</span></div>
+      <div class="head"><h2>Written after midnight.</h2></div>
+    </div>
+    <div class="cells quotes">
+      <figure class="quote feat-q" style="margin:0">
+        <span class="qm" aria-hidden="true">&ldquo;</span>
+        <blockquote>I stopped fighting my sleep schedule and started planning around it. My output doubled.</blockquote>
+        <figcaption><span class="av">IO</span><span><b>Ines Okafor</b><span>Illustrator</span></span></figcaption>
+      </figure>
+      <figure class="quote" style="margin:0">
+        <span class="qm" aria-hidden="true">&ldquo;</span>
+        <blockquote>The Quiet Inbox alone is worth it. I answer email once, at midnight, and I'm done.</blockquote>
+        <figcaption><span class="av">TM</span><span><b>Teo Marsh</b><span>Backend engineer</span></span></figcaption>
+      </figure>
+      <figure class="quote" style="margin:0">
+        <span class="qm" aria-hidden="true">&ldquo;</span>
+        <blockquote>Morning Brief is the first thing I read. It tells me exactly where I left off.</blockquote>
+        <figcaption><span class="av">PL</span><span><b>Priya Lund</b><span>PhD candidate</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PRICING -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>07</b><span class="label">Pricing</span></div>
+      <div class="head">
+        <h2>Pay for the nights you use.</h2>
+        <p class="lead">Start on Dusk for free. Move to Midnight when the plan sticks.</p>
+      </div>
+    </div>
+    <div class="price-bar">
+      <div class="seg" role="radiogroup" aria-label="Billing period" id="billing">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-bill="m">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-bill="y">Yearly</button>
+      </div>
+      <span class="note">Yearly = <b>2 months free</b></span>
+    </div>
+    <div class="cells tiers">
+      <div class="tier">
+        <div class="tier-top"><h3>Dusk</h3><span class="badge dash">Free</span></div>
+        <p class="desc">For trying the loop a few nights a week.</p>
+        <div class="amount"><span class="v" data-m="$0" data-y="$0">$0</span><span class="per" data-m="forever" data-y="forever">forever</span></div>
+        <p class="save" data-m="" data-y="">&nbsp;</p>
+        <a class="btn" href="#cta">Start on Dusk</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>3 night plans a week</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Deep Focus timer</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Basic shortcuts</li>
+        </ul>
+      </div>
+      <div class="tier hot">
+        <div class="tier-top"><h3>Midnight</h3><span class="badge">Most picked</span></div>
+        <p class="desc">The whole loop, every night, for one person.</p>
+        <div class="amount"><span class="v" data-m="$8" data-y="$80">$8</span><span class="per" data-m="/ month" data-y="/ year">/ month</span></div>
+        <p class="save" data-m="or $80 billed yearly" data-y="$6.67 / month · 2 months free">or $80 billed yearly</p>
+        <a class="btn btn-primary" href="#cta">Start 14-day trial</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited night plans</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quiet Inbox</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Energy Curve</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Morning Brief</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-top"><h3>Coven</h3><span class="badge">Teams</span></div>
+        <p class="desc">For studios and labs that keep the same late hours.</p>
+        <div class="amount"><span class="v" data-m="$14" data-y="$140">$14</span><span class="per" data-m="/ user / month" data-y="/ user / year">/ user / month</span></div>
+        <p class="save" data-m="or $140 per user yearly" data-y="$11.67 / user / month · 2 months free">or $140 per user yearly</p>
+        <a class="btn" href="#cta">Start a Coven</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Midnight</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Shared night plans</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Team focus stats</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Admin controls</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FAQ -->
+<section id="faq" class="sec">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="faq-side">
+        <b class="mono" style="font-weight:400;background:var(--text);color:var(--bg);padding:2px 6px;justify-self:start">08</b>
+        <h2>Questions.</h2>
+        <p>Still stuck? Press <span class="kbd">?</span> in the app and we'll answer, usually before midnight.</p>
+      </div>
+      <div class="acc" id="acc">
+        <div class="acc-item">
+          <h3><button class="acc-btn" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-b"><span class="mono">Q1</span><span>Does Nocturne work if I'm not a night owl?</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-b">Yes. Energy Curve learns your real focus hours, whenever they are.</div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-b"><span class="mono">Q2</span><span>What happens to notifications during a session?</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-b" hidden>They queue in Quiet Inbox and arrive together when you stop.</div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-b"><span class="mono">Q3</span><span>Can I import tasks?</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-b" hidden>From plain text, CSV, and most task apps through the import screen.</div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-b"><span class="mono">Q4</span><span>Is my data private?</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-b" hidden>Plans and sessions sync end-to-end encrypted. We never sell or train on your data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CTA -->
+<section id="cta" class="sec">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="cta-main">
+        <b class="mono" style="font-weight:400;background:var(--text);color:var(--bg);padding:2px 6px;justify-self:start">09</b>
+        <h2>Plan the night. <span class="u" style="text-decoration-thickness:3px;text-underline-offset:10px">Own the morning.</span></h2>
+      </div>
+      <div class="cta-side">
+        <span class="label">Get early access to v3.3</span>
+        <form class="cta-form" id="cta-form" novalidate>
+          <label class="sr" for="cta-email">Email address</label>
+          <input class="inp" id="cta-email" type="email" placeholder="you@studio.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Start free <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="cta-done" id="cta-done" role="status" hidden>
+          <span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span><b>You're on the list.</b><span id="cta-done-mail">We'll write after dark.</span></span>
+        </div>
+        <p class="cta-msg" id="cta-msg">Free for 14 days · No card needed</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 13 FOOTER -->
+<footer id="footer" class="sec">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#hero" aria-label="Nocturne home">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="currentColor"/><path d="M17.5 14.6A7 7 0 0 1 9.4 6.5a7 7 0 1 0 8.1 8.1Z" fill="#0A0A0B"/></svg>
+          <span class="wordmark">Nocturne</span>
+        </a>
+        <p>A focus and planning app for people who do their best work late at night.</p>
+      </div>
+      <div class="foot-col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#tabs">Night Plan</a></li><li><a href="#footer">Changelog</a></li></ul></div>
+      <div class="foot-col"><h4>Resources</h4><ul><li><a href="#components">Docs</a></li><li><a href="#components">Shortcuts</a></li><li><a href="#faq">Import guide</a></li><li><a href="#faq">Help</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#footer">About</a></li><li><a href="#footer">Careers</a></li><li><a href="#testimonials">Customers</a></li><li><a href="#footer">Press</a></li></ul></div>
+      <div class="foot-col"><h4>Legal</h4><ul><li><a href="#faq">Privacy</a></li><li><a href="#footer">Terms</a></li><li><a href="#footer">Security</a></li><li><a href="#footer">Status</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Nocturne Labs. Fictional product, design study r2-08.</span>
+      <span class="made">Made at <b>02:14</b> · shipped before sunrise</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<div class="modal-back" id="modal-back" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal">
+    <div class="strip"><span><b>CONFIRM</b> · end session</span><button type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <h3 id="modal-title">End this Deep Focus session?</h3>
+      <p>Your time so far is saved to tonight's plan. Quiet Inbox will release 7 held messages.</p>
+      <div class="modal-sum">
+        <div><span class="label">Focused</span><b>25:43</b></div>
+        <div><span class="label">Tasks</span><b>2 of 4</b></div>
+        <div><span class="label">Held</span><b>7 msgs</b></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-close>Keep going</button>
+      <button class="btn btn-primary" type="button" id="modal-confirm">End session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Mobile menu */
+  var menuBtn = $('.menu-btn');
+  var panel = $('#mobile-panel');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  $$('a', panel).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
+
+  /* Clock */
+  var clock = $('#clock');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tickClock() { var d = new Date(); clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* Live Deep Focus timer (counts down from 24:17 of 50:00) */
+  var total = 50 * 60, remain = 24 * 60 + 17;
+  var timers = $$('[data-timer]'), bars = $$('[data-timer-bar]');
+  function renderTimer() {
+    var t = pad(Math.floor(remain / 60)) + ':' + pad(remain % 60);
+    var w = ((total - remain) / total * 100).toFixed(1) + '%';
+    timers.forEach(function (el) { el.textContent = t; });
+    bars.forEach(function (el) { el.style.width = w; });
+  }
+  renderTimer();
+  setInterval(function () { remain = remain > 0 ? remain - 1 : total; renderTimer(); }, 1000);
+
+  /* Typed command */
+  var typed = $('#typed');
+  var cmds = ['move "Sync queue" to 23:15', 'focus 50m on Chapter 4 draft', 'hold inbox until 00:30', 'brief at 07:00'];
+  if (!reduce) {
+    var ci = 0, pos = cmds[0].length, dir = -1, wait = 0;
+    setInterval(function () {
+      if (wait > 0) { wait--; return; }
+      var s = cmds[ci];
+      if (dir > 0) {
+        pos++; typed.textContent = s.slice(0, pos);
+        if (pos >= s.length) { dir = -1; wait = 38; }
+      } else {
+        pos -= 2; if (pos < 0) pos = 0; typed.textContent = s.slice(0, pos);
+        if (pos === 0) { ci = (ci + 1) % cmds.length; dir = 1; wait = 6; }
+      }
+    }, 45);
+    wait = 40;
+  }
+
+  /* Stat count-up (final values are in the markup, so nothing is ever blank) */
+  var counters = $$('[data-count]');
+  function runCount(el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec'), 10) || 0;
+    var suf = el.getAttribute('data-suf') || '';
+    var start = null, dur = 650;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { io.observe(c); });
+  }
+
+  /* Tabs */
+  var tabs = $$('#tabs [role="tab"]');
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* Radio-style segmented groups */
+  function radioGroup(root, onChange) {
+    var opts = $$('[role="radio"]', root);
+    function pick(b, focus) {
+      opts.forEach(function (o) { var on = o === b; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
+      if (focus) b.focus();
+      onChange(b);
+    }
+    opts.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = opts[(i + 1) % opts.length];
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = opts[(i - 1 + opts.length) % opts.length];
+        if (n) { e.preventDefault(); pick(n, true); }
+      });
+    });
+  }
+  var segOut = $('#seg-out');
+  radioGroup($('#seg'), function (b) { segOut.textContent = b.getAttribute('data-v'); });
+
+  /* Pricing toggle */
+  radioGroup($('#billing'), function (b) {
+    var k = b.getAttribute('data-bill');
+    $$('#pricing [data-m]').forEach(function (el) {
+      var v = el.getAttribute('data-' + k);
+      el.textContent = v ? v : ' ';
+    });
+  });
+
+  /* Switches */
+  $$('.switch').forEach(function (s) {
+    s.addEventListener('click', function () { s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); });
+  });
+
+  /* Chips (single active) */
+  var chips = $$('#chips .chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); });
+  });
+
+  /* Slider */
+  var rng = $('#rng'), rngOut = $('#rng-out'), rngFill = $('#rng-fill');
+  function syncRange() {
+    var p = (rng.value - rng.min) / (rng.max - rng.min) * 100;
+    rngFill.style.width = p + '%';
+    var v = +rng.value;
+    rngOut.textContent = v >= 60 ? (Math.floor(v / 60) + 'h ' + pad(v % 60) + 'm') : (v + ' min');
+  }
+  rng.addEventListener('input', syncRange); syncRange();
+
+  /* Pagination */
+  var pager = $('#pager'), page = 1, maxPage = 9;
+  function setPage(p) {
+    page = Math.max(1, Math.min(maxPage, p));
+    $$('button[data-p]', pager).forEach(function (b) {
+      var d = b.getAttribute('data-p');
+      if (d === 'prev') b.disabled = page === 1;
+      else if (d === 'next') b.disabled = page === maxPage;
+      else if (+d === page) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  pager.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var d = b.getAttribute('data-p');
+    setPage(d === 'prev' ? page - 1 : d === 'next' ? page + 1 : +d);
+  });
+
+  /* Toast */
+  var host = $('#toast-host');
+  function toast(title, msg) {
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<svg aria-hidden="true"><use href="#i-ok"/></svg><div><b></b><span></span></div><button type="button" aria-label="Dismiss"><svg aria-hidden="true"><use href="#i-x"/></svg></button>';
+    t.querySelector('b').textContent = title;
+    t.querySelector('span').textContent = msg;
+    function kill() {
+      if (!t.parentNode) return;
+      t.classList.add('out');
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, reduce ? 0 : 110);
+    }
+    t.querySelector('button').addEventListener('click', kill);
+    host.appendChild(t);
+    while (host.children.length > 3) host.removeChild(host.firstChild);
+    setTimeout(kill, 3200);
+  }
+  $('#toast-btn').addEventListener('click', function () { toast('Plan saved', 'Tonight: 4 blocks, 3h 30m. Synced.'); });
+
+  /* Copy code */
+  $('#copy-btn').addEventListener('click', function () {
+    var txt = $('#code-src').textContent;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { toast('Copied', 'night-plan.json is on your clipboard.'); }, function () { toast('Copy blocked', 'Select the text and copy it manually.'); });
+      } else { toast('Copy blocked', 'Select the text and copy it manually.'); }
+    } catch (err) { toast('Copy blocked', 'Select the text and copy it manually.'); }
+  });
+
+  /* Modal */
+  var back = $('#modal-back'), modal = $('#modal'), lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    back.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#modal-confirm').focus();
+  }
+  function closeModal() {
+    if (back.hidden) return;
+    back.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('#modal-btn').addEventListener('click', openModal);
+  back.addEventListener('click', function (e) { if (e.target === back) closeModal(); });
+  $$('[data-close]', modal).forEach(function (b) { b.addEventListener('click', closeModal); });
+  $('#modal-confirm').addEventListener('click', function () { closeModal(); toast('Session ended', '25:43 saved. 7 messages released.'); });
+  modal.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = $$('button', modal);
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* Global keys: Esc closes overlays, Ctrl/Cmd K focuses search */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!back.hidden) { closeModal(); return; }
+      if (menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      var s = $('#f-search');
+      s.focus();
+      s.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  });
+
+  /* Accordion */
+  $$('.acc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+
+  /* CTA form */
+  var form = $('#cta-form'), email = $('#cta-email'), msg = $('#cta-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+      email.classList.add('bad');
+      email.setAttribute('aria-invalid', 'true');
+      msg.textContent = 'That email looks incomplete. Try name@domain.com';
+      msg.classList.add('err');
+      email.focus();
+      return;
+    }
+    email.classList.remove('bad');
+    email.removeAttribute('aria-invalid');
+    form.hidden = true;
+    form.style.display = 'none';
+    $('#cta-done-mail').textContent = 'Invite goes to ' + v + ' tonight.';
+    $('#cta-done').hidden = false;
+    msg.classList.remove('err');
+    msg.textContent = 'Free for 14 days · No card needed';
+  });
+  email.addEventListener('input', function () {
+    if (email.classList.contains('bad')) { email.classList.remove('bad'); email.removeAttribute('aria-invalid'); msg.classList.remove('err'); msg.textContent = 'Free for 14 days · No card needed'; }
+  });
+})();
+</script>
+</body>
+</html>

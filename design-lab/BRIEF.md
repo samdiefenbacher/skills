@@ -87,3 +87,29 @@ Treat it like a real studio pitch: specific, polished, cohesive, with real typog
 considered spacing. The direction must be **unmistakable** from the first screen and carried through
 every component (buttons, inputs, table, toast all speak the same language). Restraint where the
 direction calls for it, richness where it calls for it.
+
+---
+
+# Round 2 house rules (from Sam's round 1 ratings — see FINDINGS.md)
+
+Same product, copy, sections and ids as above. File name is `r2-NN.html`. These rules are **hard constraints**
+on every round 2 variant, on top of its own spec:
+
+- **No glow. No gradients. Anywhere.** No radial/linear/conic gradients (backgrounds, buttons, text, borders,
+  masks that fade content, ambient art). No colored blurred `box-shadow`/`text-shadow`/`filter: drop-shadow`
+  halos. No `backdrop-filter` frosted glass. Sam: "I hate glow so much".
+- **Shadows:** none, or a hard offset shadow with 0 blur when the spec says so. A subtle neutral shadow under a
+  floating modal/toast is the only exception.
+- **Sharp:** radius 0–3px. Circles only for avatars and status dots.
+- **Flat surfaces:** solid fills one step off the background, 1px solid borders, hairline rules.
+- **Snappy, functional motion only:** state changes ≤150ms, instant hover inversions, typing/counting effects,
+  a live timer. **No** slow fades, scroll reveals, drifting/ambient animation, parallax, tilt, letter slide-ins.
+- **One saturated accent** (unless the spec says none), used as solid fill or solid text, never as a glow.
+- **Top bar:** use Sam's favorite nav from round 1, `v02.html` `#nav`, as the structural reference (wordmark
+  left, plain links, a quiet "Log in" + a light solid "Start free" button, sticky, 1px bottom border).
+  Restyle it in your variant's type and color.
+- **Not centered-Raycast:** avoid the centered-intro + centered-H1 + bento skeleton. Headings left-aligned,
+  layouts structured on a visible or implied grid.
+- **Display face is the personality, body stays clean.** Display/gothic faces only at display sizes.
+- Reference files you may open for ideas: `v02.html` (nav, Grenze treatment), `v05.html` (ruled grid, hard
+  shadows, density), `v08.html` (terminal panel headers, component sheet). Do not copy their glow/gradients.
