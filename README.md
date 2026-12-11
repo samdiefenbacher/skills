@@ -6,6 +6,9 @@ Claude Code skills by Sam Diefenbacher. Each folder is one self-contained skill:
 |---|---|
 | [`design/`](design/) | A dark, precise UI design language modeled on Raycast's marketing site: near-black canvas, white-at-opacity type hierarchy, glassy hairline surfaces, tactile buttons, bento cards, product-UI mockups, and one restrained red accent. Ships with CSS tokens, component recipes, a Tailwind mapping, and a full example page. |
 | [`tiktok-promo/`](tiktok-promo/) | Plan, record and edit vertical promo videos (TikTok, Shorts, Reels) for a game or app: hook templates, Roblox Studio capture with a scripted camera, and an ffmpeg script that cuts clips into a captioned 1080x1920 MP4. Needs ffmpeg and Python. |
+| [`hevy-coach/`](hevy-coach/) | A hypertrophy coach on top of your Hevy log (via a `hevy` MCP server): weekly check-ins, progression and stall checks, volume audits, routine edits that respect Hevy's API quirks, and calorie tweaks from the bodyweight trend. Saves a short check-in summary so the next session starts small. |
+| [`roblox-workflow/`](roblox-workflow/) | House rules for working on Roblox games with Rojo and the Studio MCP: one place and one `rojo serve` at a time, verified syncs, playtesting without hijacking the player's camera, Creator Store asset slots with script stripping, sound and decor rules, and sim-verified economy balance. |
+| [`roblox-ads/`](roblox-ads/) | Roblox Sponsored ads that get clicked: the thumbnail formula that wins at 240 px, a Codex brief template for generating the art, Ads Manager creative swaps, and how to read CTR and ad plays correctly. |
 
 `design-lab/` is not a skill. It's the workbench used to sharpen `design`: the same landing page built in ten directions, compared and rated in a hub page. See [`design-lab/README.md`](design-lab/README.md).
 
