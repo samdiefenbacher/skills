@@ -22,3 +22,21 @@ What the ratings say:
 One new base (r2-01 Synthesis) built from the winners, then nine single-variable diffs from it:
 display face (Jacquard, Pirata One, Gloock, gothic-only-as-accent), accent (magenta, cobalt, none),
 light vs dark, density, magazine layout, and a refined industrial mode.
+
+## Round 2 results (rated 2026-12-10, applied 2026-12-12)
+
+Ratings: r2-01 Synthesis **love** (every aspect kept) · r2-02 Hexed **love** · r2-03 Foundry **love** ·
+r2-04 Ironclad like (type + colour kept) · r2-06 Console like (every aspect kept, "try some new palettes with this") ·
+r2-08 Monochrome like · r2-07 Broadsheet meh · r2-10 Gloock Night meh · r2-05 Bone **no** (colour, layout dropped) ·
+r2-09 Accent Gothic **no**. No per-section picks were saved; the verdicts are the picks.
+
+What changed in the `design` skill:
+
+- **Synthesis is the new base.** Grenze Gotisch display, Hanken Grotesk, Fragment Mono, ruled grid with mono rails, flat 1px panels with mono header strips, 2px radius, ember as a solid accent, snappy motion. `design/assets/example.html` is r2-01.
+- **Blackletter is all-in.** Pixel blackletter (Jacquard 24) and Pirata One also landed, so they're voice presets. Gothic-only-as-garnish was rejected, and a heavy serif in its place was only "meh".
+- **The accent is swappable.** Ember, magenta and cobalt all scored, and so did no accent at all. They're now palette presets. Sam wants more palettes tried.
+- **Dark only.** The light translation of the base was rejected outright.
+- **Modes:** Console (dense, app-first) and Foundry (industrial, hard offset shadows) are kept as named modes in `design/references/modes.md`.
+- **Brand override rule** added for company/client sites: keep the structure, swap the accent and, if blackletter clashes with the logo, the display face.
+
+Round 3 idea: palette exploration on the Console mode (Sam's note on r2-06).

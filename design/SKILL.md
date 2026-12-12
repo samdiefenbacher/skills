@@ -1,105 +1,75 @@
 ---
 name: design
-description: Sam's house design language for any UI he asks Claude to build or restyle, modeled on Raycast's marketing site (raycast.com/core-features/ai) — near-black canvas, white-at-opacity text hierarchy, Inter + JetBrains Mono eyebrows, glassy hairline-bordered surfaces, tactile light primary buttons, sharp small-radius cards, product-UI "window" mockups, and a single restrained red accent. Use this skill whenever Sam asks to design, style, restyle, polish, or "make it look good" for a landing page, marketing site, web app, dashboard, settings page, pricing page, component, Artifact page, or Svelte/React/HTML UI — or says "Raycast style", "dark and sleek", "premium dark UI", or "use my design skill" — unless the project already has its own established design system he wants kept.
+description: Sam's house design language for any UI he asks Claude to build or restyle. "Synthesis" style, chosen through two rounds of his Design Lab ratings — near-black canvas, warm off-white text at opacities, a heavy blackletter display face (Grenze Gotisch) for wordmark/H1/H2 with Hanken Grotesk + Fragment Mono, a ruled-grid layout with mono section rails, flat 1px-bordered panels with mono header strips, 2px corners, ONE solid accent (ember by default), snappy functional motion, dark only, and zero glow, gradients or frosted glass. Includes Console (dense app) and Foundry (industrial) modes plus palette/voice presets. Use this skill whenever Sam asks to design, style, restyle, polish, or "make it look good" for a landing page, marketing or company site, web app, dashboard, settings page, pricing page, component, Artifact page, or Svelte/React/HTML UI — or says "use my design skill" / "my style" — unless the project already has its own established design system he wants kept.
 ---
 
-# Design (Raycast-style design language)
+# Design (Synthesis)
 
-A dark, quiet, precise aesthetic: the page is almost black, content is white at different opacities, every surface is a faint translucent layer with a hairline border and a 1px top highlight, and color shows up only as a small red accent. It should feel like a well-made native macOS app, not a template.
+A dark, flat, engineered look with a bit of gothic attitude. The page is a framed 1280px sheet divided into cells by 1px rules. Each section opens with a mono "rail" (`02 · FEATURES · … · 6 tools`). Headlines are huge, bold blackletter; everything else is a clean grotesk with mono labels. Surfaces are flat fills with 1px borders and a mono header strip. One hot accent appears as **solid** colour (a word, an index, a status dot, a selected state). Never as light.
 
-**Reference:** https://www.raycast.com/core-features/ai (measured Dec 2026). Borrow the *language*: tokens, spacing, materials, rhythm. **Never** copy Raycast's name, logo, product copy, screenshots, or 3D artwork into Sam's projects.
+This replaced the earlier Raycast-style skill in Dec 2026, after Design Lab rounds 1–2 (`../design-lab/FINDINGS.md`). Sam rated Synthesis **love** on every aspect.
 
-## Files in this skill
+## Files
 
 | File | Use it for |
 |---|---|
-| `references/tokens.css` | Drop-in CSS variables + base component classes. **Start every build by pasting or importing this.** |
-| `references/components.md` | Recipes with exact values: nav, buttons, chips, cards/bento, app-window mock, command palette, kbd, segmented control, pricing, FAQ, footer, inputs, badges. |
-| `references/tailwind.md` | Tailwind v3/v4 theme mapping and class recipes, for Tailwind projects (Svelte/React). |
-| `assets/example.html` | A complete reference page using every pattern. Open it to see the target look; copy sections from it. |
+| `references/tokens.css` | Variables, palette + voice presets, base, type, frame/rail/cells, buttons, nav, panels, controls. **Start every build here.** |
+| `references/components.md` | Recipes with exact values: page skeleton, rail, section head, cells, buttons, nav, mockup window, inputs, chips/badges, alerts/toast/modal, table, stats, tabs, FAQ, CTA, footer, motion. |
+| `references/modes.md` | Console (dense app mode), Foundry (industrial mode), Hexed voice, Fogbound (resume), and what was rejected. |
+| `references/tailwind.md` | Tailwind v3/v4 theme mapping and class recipes. |
+| `assets/example.html` | The base, fully built (r2-01). Open it to see the target and copy sections from it. |
+| `assets/console.html`, `assets/foundry.html`, `assets/hexed.html` | Reference builds for the modes. |
 
-## The eight rules
+## The rules
 
-1. **Near-black canvas, never pure black or gray.** Page `#07080A`. Cards sit on it as *layers*: `rgba(255,255,255,0.02–0.05)` fills or a 137° gradient `#111214 → #0C0D0F`. No mid-gray panels.
-2. **Hierarchy by white opacity, not by color.** Headings `#fff`, lead/body `rgba(255,255,255,.5)`, captions `.4`, disabled or inactive `.35`, labels `.6`. Never reach for colored text to create hierarchy.
-3. **Hairlines + top highlight = material.** Surfaces get a `1px solid rgba(255,255,255,.06–.08)` border *and* an inset top highlight `inset 0 1px 0 rgba(255,255,255,.06–.15)`. This is what makes things look like glass instead of flat boxes.
-4. **One accent, used sparingly.** Red `#FF6363` for eyebrow labels, one glowing "selected" element per section, and ambient art. Blue `#56C2FF` only for tiny "New" badges. Everything else is grayscale. If a screen has more than ~3 red things, remove some.
-5. **Inter, medium weight, tight tracking at size.** Display headings are weight 500 (not bold) with negative letter-spacing (−0.04em at 48px, −0.025em at 32px). Body is 400. Eyebrows are JetBrains Mono, 12px, uppercase, +0.12em, red.
-6. **Show the product.** Instead of stock imagery or icon grids, show real UI: a framed app window, a command palette, a list of rows, a chat bubble. These mockups *are* the illustrations. Fade them out at the edges with `mask-image`.
-7. **Generous, calm rhythm.** Sections are separated by 120–170px of empty space. Content is narrow: section intros center at ~450px wide, bento grids at ~1020px, the nav at 1204px. Let it breathe.
-8. **Sharp corners.** Radii stay small: 8px for the biggest cards, 6px for nav and panels, 4–5px for buttons, inputs and chips, 2–3px for rows and tags. Nothing fully round except avatars and dots. Use the `--r-*` tokens; never reintroduce 16–30px rounding.
+1. **Dark only.** `--bg #0A0A0B`, surfaces step up flatly (`#131315`, `#18181B`, `#202024`). Text is `#F4F1EC` at .74 / .52 / .32. Sam rejected light themes (round 2: "no"). Only add a light block where a platform forces one (Artifacts), and keep dark as the default.
+2. **No glow, no gradients, no frosted glass. Anywhere.** "I hate glow so much." "Feels so AI." No `box-shadow` glows, no gradient fills or text, no `backdrop-filter`, no aurora/mesh backgrounds, no decorative noise. The only soft shadow allowed is under a floating toast, menu or modal.
+3. **One accent, solid.** Ember `#E5432F` by default. It marks the section index, one word of the H1, live/active states, the selected item's inset bar, status dots, chart highlights. Hover/active on neutrals is **inversion** (off-white fill, ink text), not colour.
+4. **Blackletter carries the headlines.** Grenze Gotisch 700 for the wordmark, H1 (`clamp(50px,10.4vw,152px)/.86`) and H2 (`clamp(40px,5.4vw,76px)/.92`). Everything else is Hanken Grotesk (body 15px/1.6, H3 600 18px) and Fragment Mono (labels 11px uppercase +.08em). Blackletter is all-in or out: using it as a one-word garnish over a condensed grotesk was rated "no".
+5. **Ruled grid, left-aligned.** A 1280px frame with left/right rules; sections divided by 1px rules; content in `.cells` (1px gaps on a `--line` background). Section = rail → sec-head (H2 cols 1–7, aside 9–12) → cells. No centered hero-plus-bento skeleton, no giant empty gaps.
+6. **Flat panels with mono header strips.** Every card, mockup, code block and modal: 1px border, flat fill, a 32–34px `--s1` strip with mono text on top. Mockup "traffic lights" are 8px outlined squares.
+7. **Sharp.** `--r: 2px` everywhere. Checkboxes, radios, switch thumbs, range thumbs and "lights" are squares. Circles only for avatars and status dots.
+8. **Snappy, functional motion.** 110ms colour/border/background transitions, press = `translateY(1px)`. Motion has to mean something: a typed command, a live timer, a blinking caret, a toast sliding 8px. No scroll reveals, load fades, parallax, drifting or tilting.
+
+## Presets and overrides
+
+- **Palettes** (`<html data-palette>`): `ember` (default, loved), `magenta` `#FF2E88` (loved), `cobalt` `#3D5AFE` (liked), `mono` (no accent hue, emphasis by inversion; liked). Sam asked to try new palettes, especially for Console UIs, so vary them across projects instead of always using ember.
+- **Voices** (`<html data-voice>`): default Grenze/Hanken/Fragment; `hexed` = Jacquard 24 / IBM Plex Sans / IBM Plex Mono (loved); `ironclad` = Pirata One / Familjen Grotesk / JetBrains Mono (liked).
+- **Brand override.** When a project has its own logo and colours (a company site, a client product), keep the structure, materials, motion and rules, and swap in:
+  - the brand colour as `--accent` (with a contrast-checked `--on-accent`);
+  - a display face that matches the logo if blackletter would clash. Pick a heavy, characterful face in the same spirit (e.g. an extended or condensed grotesk at 700–900), never a thin serif.
+  - If the brand colour is the CTA, use `.btn-accent` for the primary action.
+- **Modes**: Console for apps and dashboards, Foundry for industrial/dev-tool energy. See `references/modes.md`.
 
 ## Workflow
 
-1. **Check the project first.** If it already has a design system (Tailwind theme, CSS vars, component lib), map these tokens onto it rather than fighting it. If Sam wants his existing look kept, don't apply this skill.
-2. **Load the tokens.** Paste `references/tokens.css` (or the Tailwind mapping) into the project's global styles. Load fonts: Inter (400/500/600) and JetBrains Mono (500) from Google Fonts or the project's font pipeline.
-3. **Lay out with the page skeleton** (below), choosing sections that fit the content. Don't invent new spacing or radii; use the token scale.
-4. **Build components from `references/components.md`.** Copy values exactly, especially the button and chip shadow stacks; they carry the look.
-5. **Make product mockups** for the hero and feature cards from real app content (Sam's actual features, plausible data).
-6. **Run the checklist** at the bottom before calling it done. When possible, screenshot the result in a browser and compare it side by side with `assets/example.html`.
-
-## Page skeleton (marketing / landing)
-
-```
-[Floating glass nav: 1204px max, 6px radius, sticky, 12px from top]
-[Hero: centered H1 48px (2 lines max) → lead 16–18px @.5 → primary button → mono fine print @.4]
-[Hero visual: app window mock on dark abstract art, wide (1060–1204px), soft shadow]
-[Chip row: example prompts/use-cases, first chip active]
-[Bento: 2-col grid of 8px-radius cards, each = mini mockup + H3 + 1–2 line description]
-[Feature section ×N: eyebrow (mono, red) → H2 32px → lead @.5; alternate centered and two-column text/visual]
-[Privacy/trust: 2×2 small cards]
-[Pricing: segmented toggle → 3 cards, middle one elevated + lighter gradient]
-[FAQ: centered 700px column, rows with hairline dividers + chevrons]
-[Ambient red diagonal glow → footer: 6 link columns + newsletter row]
-```
-
-For **apps and dashboards** (not marketing): use the same tokens, but drop the big section gaps. The app shell *is* the "window mock": 240px sidebar with 13px items (selected = `rgba(255,255,255,.1)`, radius 2–3px), toolbar row, content area on `#07080A` or the window gradient, cards at radius 5–8px. Put a command bar (⌘K/Ctrl K) at the top center. Show kbd hints next to actions.
-
-## Type scale
-
-| Role | Size / line-height | Weight | Tracking | Color |
-|---|---|---|---|---|
-| Display H1 | 48 / 1.05 | 500 | −0.04em | #fff |
-| Section H2 | 32 / 1.2 | 500 | −0.025em | #fff |
-| Card / feature H3 | 16 / 1.5 | 500 | −0.015em | #fff |
-| Lead | 18 / 1.5 | 400 | +0.01em | .5 |
-| Body | 16 / 1.5 | 400 | 0 | .5 |
-| Small / card body | 14 / 1.5 | 400 | 0 | .4 |
-| UI label / button | 14 / 16px | 500 | +0.2px | — |
-| Row title | 14 / 20px | 500 | −0.01em | #fff |
-| Meta / caption | 12 / 18px | 500 | −0.01em | .4 |
-| App-chrome text | 13 / 16px | 400–500 | 0 | #fff / .6 |
-| Eyebrow | 12 / 16px, **JetBrains Mono**, uppercase | 500 | +0.12em | #FF6363 |
-| Price | 64 / 1 | 600 | 0 | #fff (unit in mono 14px @.4) |
-
-On mobile (<640px): H1 36px, H2 26px, lead 16px. Keep the tracking ratios.
+1. **Check the project.** If it has a design system Sam wants kept, map onto it. If it has a brand, plan the override first (accent + display face).
+2. **Pick mode, palette and voice.** Default to base + ember + default voice for marketing pages, Console for apps. Say which you picked in one line.
+3. **Load tokens and fonts.** Paste `tokens.css`. Google Fonts link at its top; self-host the woff2 files for public production sites (strict CSP, no third-party requests in the privacy policy).
+4. **Build from `assets/example.html` and `components.md`.** Reuse its rails, cells, strips and controls exactly; don't invent new radii, shadows or spacing.
+5. **Show the product.** Real UI mockups (window with strip, sidebar, timeline, table, command line) built from the project's actual features beat icons or stock imagery. For company sites, show the work (projects, services as spec cells, process) with the same panels.
+6. **Verify in a browser** at 1440 and 390px: screenshot, compare against `assets/example.html`, run the checklist.
 
 ## Don't
 
-- Don't use pure `#000`, flat `#1a1a1a` panels, or visible gray borders like `#333` at full opacity.
-- Don't bold headings (700+). 500 is the display weight; 600 only for prices and FAQ questions.
-- Don't use colorful gradients, purple/blue "AI" glows, or emoji as decoration.
-- **Don't put gradients on text or UI.** No gradient-filled headings, numbers, stats, step numbers, badges, borders, or buttons. Multi-color gradient text is the #1 tell of AI-generated design. Text is solid white at a token opacity, or solid accent for one or two small things. A gradient may live in at most **one** place per page, and only in ambient art (a hero backdrop or glow), never in type or controls.
-- Don't stack accents. If a project wants a second brand color, use it as a flat color in one role (e.g. the primary button), not blended with the first.
-- Don't give every card the red glow. One focal glow per view.
-- Don't use drop shadows on dark cards for elevation; use lighter fills plus hairlines. Big soft shadows are only for floating windows and popovers.
-- Don't center long paragraphs; center only short intros (2 lines max).
-- Don't use stock photos or generic illustrations; build UI mockups instead.
-- Don't use Raycast's logo, name, copy, or artwork.
+- Don't use glow, gradients, blur, glass, neon outer shadows or "AI" auroras. This is the hardest rule.
+- Don't use thin or elegant serifs (Cormorant, Bodoni, Cinzel) or a magazine/broadsheet layout as the default.
+- Don't go "seductive", ceremonial, manuscript-costume or 2002 (round 1 rejects).
+- Don't center everything or leave 150px voids between sections.
+- Don't round corners past 2px or use pill buttons.
+- Don't use more than one accent hue, or use the accent for big background areas (beyond small solid fills like a chip, badge or check tile).
+- Don't animate for decoration.
+- Don't copy the example's "Nocturne" brand, copy or data into real projects.
 
 ## Done checklist
 
-- [ ] Body background is `#07080A`; there is no pure black or flat gray panel anywhere.
-- [ ] Every text color is white at one of the token opacities (or the red/blue accent).
-- [ ] Headings are weight 500 with negative tracking; eyebrows are mono, uppercase, and red.
-- [ ] Cards have a hairline border, a translucent fill, and (for raised ones) a top inset highlight.
-- [ ] Primary CTA is the light tactile button (`#E6E6E6`, dark text, 4-layer shadow). Only one per view.
-- [ ] Red appears in ≤3 places per screen.
-- [ ] No gradient text, gradient buttons, or gradient borders anywhere; at most one gradient on the page, in background art only.
-- [ ] At least one real product mockup (window, palette, rows) instead of generic imagery.
-- [ ] Section spacing ≥120px on desktop; content widths follow 450 / 700 / 1060 / 1204.
-- [ ] Corners are sharp: no radius above 8px (except circles), using the `--r-*` tokens.
-- [ ] Hover states: background/border/color transitions at 150ms; press = `translateY(1px)` at 100ms.
-- [ ] Works at 375px wide: nav collapses, bento becomes 1 column, no horizontal scroll.
-- [ ] Focus rings are visible: `0 0 0 2px #07080A, 0 0 0 4px rgba(255,99,99,.6)`.
-- [ ] If it's a claude.ai Artifact, `artifact-design` still applies. Its light-mode requirement is met by the `[data-theme="light"]` block in `tokens.css`.
+- [ ] Background `#0A0A0B` (or the palette's), dark only; no gradient, glow, blur or glass anywhere.
+- [ ] Wordmark/H1/H2 in the display face; body grotesk; labels mono uppercase.
+- [ ] One accent hue, used as solid fills/text only; neutral hovers invert.
+- [ ] Page is a framed ruled grid; each section opens with a rail; headings left-aligned.
+- [ ] Panels have 1px borders and a mono header strip; radius 2px; square controls.
+- [ ] Primary CTA is the off-white `.btn-primary` (or `.btn-accent` for a brand CTA), one per view.
+- [ ] Motion is 110ms state changes plus functional animation only; `prefers-reduced-motion` respected.
+- [ ] Works at 375–390px: rails drop meta, grids stack, nothing overflows horizontally.
+- [ ] Focus: 2px accent outline, offset 2px.
+- [ ] Artifact pages still meet `artifact-design` (the light block in `tokens.css` is a fallback only).

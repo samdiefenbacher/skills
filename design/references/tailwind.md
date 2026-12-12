@@ -1,87 +1,79 @@
 # Tailwind mapping
 
-Use this in Tailwind projects instead of hand-writing CSS. Keep `tokens.css` variables in the global stylesheet, since the theme below points at them. Copy the component classes from `tokens.css` into `@layer components` too, or use the utility recipes further down.
+For Tailwind projects. Keep `tokens.css` in the global stylesheet: the theme below points at its variables, so palette and voice presets (`data-palette`, `data-voice`) and brand overrides keep working. Copy the component classes from `tokens.css` into `@layer components`, or use the recipes below.
 
 ## Tailwind v4 (`app.css`)
 
 ```css
 @import "tailwindcss";
-@import "./tokens.css";           /* the variables + base from this skill */
+@import "./tokens.css";
 
-@theme {
-  --color-bg: #07080a;
-  --color-ink: #ffffff;
-  --color-accent: #ff6363;
-  --color-info: #56c2ff;
-  --color-gray-1: #9c9c9d;
-  --color-gray-2: #6a6b6c;
-  --color-line-solid: #2f3031;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-tx: var(--tx);
+  --color-tx-2: var(--tx-2);
+  --color-tx-3: var(--tx-3);
+  --color-tx-4: var(--tx-4);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-hi: var(--accent-hi);
+  --color-on-accent: var(--on-accent);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-disp: var(--f-disp);
+  --font-sans: var(--f-sans);
+  --font-mono: var(--f-mono);
 
-  --radius-xs: 2px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 5px;
-  --radius-xl: 6px; --radius-2xl: 8px;
-
-  --text-display: 48px;  --text-display--line-height: 1.05; --text-display--letter-spacing: -0.04em; --text-display--font-weight: 500;
-  --text-section: 32px;  --text-section--line-height: 1.2;  --text-section--letter-spacing: -0.025em; --text-section--font-weight: 500;
-  --text-eyebrow: 12px;  --text-eyebrow--line-height: 16px; --text-eyebrow--letter-spacing: 0.12em;
-
-  --shadow-btn-primary: 0 0 0 2px rgba(0,0,0,.5), 0 0 14px rgba(255,255,255,.19), inset 0 -1px .4px rgba(0,0,0,.2), inset 0 1px .4px #fff;
-  --shadow-btn-secondary: inset 0 1px 0 rgba(255,255,255,.05), 0 0 0 1px rgba(255,255,255,.25), inset 0 -1px 0 rgba(0,0,0,.2);
-  --shadow-chip: inset 0 0 0 .5px rgba(255,255,255,.1), inset 0 0 10px rgba(255,255,255,.024);
-  --shadow-window: 0 12px 24px 6px rgba(0,0,0,.2);
-  --shadow-hl: inset 0 1px 0 rgba(255,255,255,.06);
+  --radius: 2px;            /* the only radius; use rounded (and rounded-full for dots/avatars) */
 }
 ```
 
 ## Tailwind v3 (`tailwind.config.js`)
 
 ```js
+const v = (n) => `var(--${n})`;
 export default {
   theme: {
     extend: {
-      colors: { bg: '#07080a', accent: '#ff6363', info: '#56c2ff', 'gray-1': '#9c9c9d', 'gray-2': '#6a6b6c', 'line-solid': '#2f3031' },
-      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], mono: ['"JetBrains Mono"', 'ui-monospace'] },
-      borderRadius: { xs: '2px', sm: '3px', md: '4px', lg: '5px', xl: '6px', '2xl': '8px' },
-      fontSize: {
-        display: ['48px', { lineHeight: '1.05', letterSpacing: '-0.04em', fontWeight: '500' }],
-        section: ['32px', { lineHeight: '1.2', letterSpacing: '-0.025em', fontWeight: '500' }],
-        eyebrow: ['12px', { lineHeight: '16px', letterSpacing: '0.12em', fontWeight: '500' }],
+      colors: {
+        bg: v('bg'), s1: v('s1'), s2: v('s2'), s3: v('s3'), line: v('line'), 'line-2': v('line-2'),
+        tx: v('tx'), 'tx-2': v('tx-2'), 'tx-3': v('tx-3'), 'tx-4': v('tx-4'), ink: v('ink'),
+        accent: v('accent'), 'accent-hi': v('accent-hi'), 'on-accent': v('on-accent'),
       },
-      boxShadow: {
-        'btn-primary': '0 0 0 2px rgba(0,0,0,.5), 0 0 14px rgba(255,255,255,.19), inset 0 -1px .4px rgba(0,0,0,.2), inset 0 1px .4px #fff',
-        'btn-secondary': 'inset 0 1px 0 rgba(255,255,255,.05), 0 0 0 1px rgba(255,255,255,.25), inset 0 -1px 0 rgba(0,0,0,.2)',
-        chip: 'inset 0 0 0 .5px rgba(255,255,255,.1), inset 0 0 10px rgba(255,255,255,.024)',
-        window: '0 12px 24px 6px rgba(0,0,0,.2)',
-        hl: 'inset 0 1px 0 rgba(255,255,255,.06)',
-      },
+      fontFamily: { disp: v('f-disp'), sans: v('f-sans'), mono: v('f-mono') },
+      borderRadius: { DEFAULT: '2px' },
+      transitionDuration: { DEFAULT: '110ms' },
     },
   },
 };
 ```
 
-## Utility recipes
+## Recipes
 
 | Element | Classes |
 |---|---|
-| Page | `bg-bg text-white font-sans antialiased` |
-| H1 | `text-display max-sm:text-[36px]` |
-| H2 | `text-section max-sm:text-[26px]` |
-| Lead | `text-lg leading-normal text-white/50` |
-| Eyebrow | `font-mono text-eyebrow uppercase text-accent` |
-| Caption | `text-xs font-medium text-white/40` |
-| Primary button | `inline-flex h-9 items-center gap-2 rounded-md bg-[#e6e6e6] px-3 text-sm font-medium tracking-[.2px] text-[#2f3031] shadow-btn-primary transition hover:bg-white active:translate-y-px` |
-| Secondary button | `inline-flex h-9 items-center gap-2 rounded-md bg-gradient-to-b from-white/[.03] to-white/10 px-3 text-sm font-medium shadow-btn-secondary transition active:translate-y-px` |
-| Ghost button | `inline-flex h-[30px] items-center gap-1 rounded-md bg-white/10 px-2 text-sm text-white/75 hover:bg-white/15 hover:text-white` |
-| Chip | `inline-flex h-[30px] items-center gap-1.5 rounded-lg pl-1.5 pr-2.5 text-sm text-white/35 shadow-chip aria-pressed:bg-white/[.07] aria-pressed:text-white/90` |
-| Bento card | `rounded-2xl border border-white/[.04] bg-white/[.02] p-6` |
-| Row | `flex items-center gap-3 rounded-[5px] border border-white/[.04] bg-white/[.03] px-5 py-4` |
-| Panel | `rounded-xl border border-line-solid bg-[linear-gradient(137deg,#111214_4.87%,#0c0d0f_75.88%)]` |
-| Raised panel | `rounded-xl border border-line-solid shadow-hl bg-[linear-gradient(137deg,#222326_4.87%,#151619_75.88%)]` |
-| Glass nav | `sticky top-3 mx-auto max-w-[1204px] rounded-xl border border-white/[.06] bg-[linear-gradient(137deg,rgba(17,18,20,.75)_4.87%,rgba(12,13,15,.9)_75.88%)] px-8 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,.15)] backdrop-blur-[5px]` |
-| Kbd | `inline-flex h-5 min-w-5 items-center justify-center rounded-sm px-1 text-[11px] text-white/60 shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)]` |
-| Input | `h-[42px] rounded-md border border-white/5 bg-white/5 px-3 text-sm placeholder:text-white/40 hover:border-white/[.08]` |
-| Window | `overflow-hidden rounded-md bg-[linear-gradient(rgba(38,38,38,.96),rgba(30,30,30,.96))] text-[13px] shadow-window ring-1 ring-white/[.06]` |
-| Fade bottom | `[mask-image:linear-gradient(#000_55%,transparent)]` |
-| Section spacing | `py-24 md:py-40` |
+| Page | `bg-bg text-tx font-sans text-[15px] leading-[1.6] antialiased` |
+| Frame | `mx-auto max-w-[1280px] border-x border-line max-sm:border-x-0` |
+| H1 | `font-disp font-bold text-[clamp(50px,10.4vw,152px)] leading-[.86] tracking-[-.012em]` |
+| H2 | `font-disp font-bold text-[clamp(40px,5.4vw,76px)] leading-[.92]` |
+| H3 | `font-sans font-semibold text-lg leading-snug tracking-[-.01em]` |
+| Lead | `text-lg leading-[1.55] text-tx-2 max-w-[46ch]` |
+| Label / rail text | `font-mono text-[11px] uppercase tracking-[.08em] text-tx-3` |
+| Rail | `flex h-10 items-stretch border-b border-line font-mono text-[11px] uppercase tracking-[.08em] text-tx-3 [&>span]:flex [&>span]:items-center [&>span]:border-r [&>span]:border-line [&>span]:px-4` |
+| Cells grid | `grid gap-px bg-line [&>*]:bg-bg` |
+| Primary button | `inline-flex h-[38px] items-center gap-2 rounded bg-tx px-4 text-sm font-semibold text-ink transition-colors hover:bg-white active:translate-y-px` |
+| Accent button | `inline-flex h-[38px] items-center gap-2 rounded bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hi active:translate-y-px` |
+| Secondary button | `inline-flex h-[38px] items-center gap-2 rounded border border-line-2 px-4 text-sm font-semibold transition-colors hover:border-tx hover:bg-tx hover:text-ink` |
+| Panel | `rounded border border-line-2 bg-bg` |
+| Panel header strip | `flex h-8 items-center gap-3 border-b border-line bg-s1 px-3 font-mono text-[11px] text-tx-3` |
+| Selected list item | `bg-s3 text-tx shadow-[inset_2px_0_0_var(--accent)]` |
+| Input | `h-[38px] w-full rounded border border-line-2 bg-bg px-3 text-sm placeholder:text-tx-4 hover:border-tx-4 focus:border-tx focus:shadow-[inset_0_0_0_1px_var(--tx)] focus:outline-none` |
+| Chip (pressed) | `h-7 rounded border border-line-2 px-[11px] text-[13px] font-medium text-tx-2 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent` |
+| Table header | `bg-s1 font-mono text-[11px] uppercase tracking-[.08em] text-tx-3 border-b border-line` |
+| Focus | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent` |
+
+Never use Tailwind's `bg-gradient-*`, `shadow-lg`-style soft glows on cards, `backdrop-blur`, or `rounded-lg`+ on anything but avatars and dots.

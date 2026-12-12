@@ -1,130 +1,103 @@
-# Component recipes
+# Component recipes (Synthesis)
 
-Exact values measured from raycast.com/core-features/ai. Class names refer to `tokens.css`. Each recipe lists the parts that carry the look; keep those values unless there's a reason to change them.
+Exact values from `assets/example.html` (Design Lab r2-01, rated **love** on every aspect). Class names match `tokens.css`. Open the example for the full markup and JS; copy from it rather than reinventing.
 
 ---
 
-## Floating glass nav
+## Page skeleton (marketing / landing)
 
-- Sticky, `top: 12px`, centered, `max-width: 1204px`, height ~60–76px, `padding: 16px 32px` (16px 16px on mobile).
-- Background `var(--panel-glass)` + `backdrop-filter: blur(5px)` (use 12px when content scrolls under it).
-- `border: 1px solid var(--line)`, `border-radius: 6px`, `box-shadow: var(--hl-top-strong)`.
-- Left: logo mark (20px) + wordmark at 15px/600. Center: links at 14px/400, `var(--text-body)`, hover `#fff`, gap 28px. Right: "Log in" text link + **one** `.btn-primary` (36px tall, with a platform icon if relevant).
-- Mobile (<860px): hide center links and show a 36px `.btn-ghost` menu button that opens a full-width sheet with the same glass material.
+```
+[Nav: sticky solid bar, bottom rule, framed 1280px: mark + wordmark | links | actions]
+[Frame: 1280px with 1px left/right rules. Every section below lives inside it.]
+  [Hero: tag row → huge H1 (blackletter, one accent word) | split grid 4fr copy / 8fr product shot on --s1]
+  [Section ×N:  rail (index · name · … · meta)  →  sec-head (H2 left, aside right)  →  cells]
+  [Stats: 4 cells, big grotesk numerals]
+  [Tabs: vertical tab list 4fr | panel 8fr on --s1]
+  [FAQ: 5fr intro | 7fr accordion with mono indices]
+  [CTA: 7fr giant H2 | 5fr form on --s1]
+[Footer: cells grid 4fr brand + 4×2fr link columns, then mono foot bar]
+```
+
+Headings are **left-aligned**. Don't center the page. Sections sit flush against each other, divided by 1px rules: rhythm comes from the rails and the grid, not from 150px of empty space.
+
+## Rail (section opener)
+
+40px mono strip, uppercase, `.08em` tracking, `--tx-3`. Spans separated by 1px rules:
+`<div class="rail"><span class="rail-idx">02</span><span>Features</span><span class="rail-meta">6 tools</span></div>`.
+The index is the only accent on the rail.
+
+## Section head
+
+12-col grid, `padding: var(--pad-y) var(--gut)`, bottom rule, `align-items: end`. H2 spans cols 1–7, a short paragraph or link spans 9–12. Stacks below 900px.
+
+## Cells
+
+`.cells` = grid with `gap: 1px; background: var(--line)`; children get `background: var(--bg)`. That draws perfect rules between cells at any column count. Hover a cell → `background: var(--s1)` (110ms). Typical: 3 feature cells, 4 stat cells, 6 logo cells.
+
+## Feature cell
+
+Padding `24px var(--gut) 32px`, column gap 16px: top row (mono index left, badge right) → mini UI (168px tall, 1px `--line` border, `--s1` fill, radius 2) → H3 → 14.5px body `--tx-2`. On hover the cell goes `--s1` and its mini UI flips to `--bg`.
 
 ## Buttons
 
 | Variant | Use | Recipe |
 |---|---|---|
-| `.btn-primary` | The one main CTA per view | `#E6E6E6` bg, `#2F3031` text, radius 4, 8×12 padding, 14/500 +0.2px, 4-layer `--shadow-btn-primary` (dark outer ring, soft white glow, inner bottom shade, inner top white highlight). Hover → `#fff`. |
-| `.btn-secondary` | Secondary CTA, pricing card buttons | Vertical gradient `rgba(255,255,255,.03) → .1`, white text, `--shadow-btn-secondary` (1px white-25% ring + inner highlights). Full-width inside cards. |
-| `.btn-ghost` | Inline "Explore ↗", "Documentation ↗" | `rgba(255,255,255,.1)` bg, radius 4, 6×8 padding, 30px tall, 14/400, trailing `↗` for external links or `→` for internal ones. |
-| Text link | "See all supported models ↗", "Learn more →" | 14/500, `var(--text-label)` → `#fff` on hover, arrow glyph after a thin space. |
+| `.btn-primary` | Main CTA | `--tx` fill, `--ink` text, 38px, 600 14px, radius 2. Hover `#fff`. |
+| `.btn-accent` | Brand CTA when the project's accent is the brand | `--accent` fill, `--on-accent` text. Use instead of primary, never next to it. |
+| `.btn-secondary` | Second action | Transparent, 1px `--line-2` border. Hover **inverts**: `--tx` fill, `--ink` text. |
+| `.btn-ghost` | Toolbar, tertiary | Transparent, `--tx-2`; hover `--s2`. |
+| `.btn-danger` | Destructive | Accent outline + accent text; hover fills accent. |
 
-Press state for all: `transform: translateY(1px)` over 100ms.
+Sizes: sm 30px, default 38px, lg 46px. Press = `translateY(1px)`. No shadows, no gradients.
 
-## Chips (prompt / use-case pills)
+## Nav
 
-- `.chip`: 30px tall, radius 5, padding `1px 10px 1px 6px`, 14/400.
-- Leading 16px app icon in a 3px-radius square.
-- Inactive: transparent, text `.35`, hairline via `--shadow-chip`. Active: `rgba(255,255,255,.07)`, text `.9`.
-- Lay them out in a wrapping row, gap 8px, centered under the hero visual. Clicking one swaps the mockup above it.
+Sticky, `top: 0`, solid `--bg`, bottom rule across the full width; inner bar 60px, framed with left/right rules. Mark (22px) + wordmark (blackletter 30px) → links 14px/500 `--tx-3` (hover `--tx`) → actions pushed right (ghost "Log in" + primary). Under 880px: links hide, a 38px square menu button opens a panel of full-width rows with mono hints.
 
-## Bento feature cards
+## Product mockup ("win")
 
-- 2-column grid, gap 30px (16px on mobile), max width 1020–1060px.
-- `.card`: `rgba(255,255,255,.02)` fill, radius **8px**, padding 24px, very faint border `rgba(255,255,255,.04)`.
-- Structure: text first (`.h3` + `.small` description, max 2 lines), then a mini-mockup that bleeds toward the bottom edge and fades out with `.fade-bottom`. Or put the mockup on top and the text at the bottom (alternate between cards).
-- Mockup ideas: a file tree in a 5px-radius inner panel (`rgba(255,255,255,.02)` + border `.08`); a stack of `.row`s (scheduled tasks: title 14/500 + meta 12/500 @.4, 30px icon tile); a grid of small agent/persona pills (`rgba(255,255,255,.024)`, radius 5, padding 6/10/6/6, 12/500 title + 11/400 subtitle @.4), with the outer ones faded.
-- Cards vary in height. Pair a tall card with two short ones for rhythm.
+1px `--line-2` border, radius 2, `--bg` fill, 13px UI text. Header **strip**: 32px, `--s1`, mono 11px `--tx-3`, three 8px **square** outlined "lights", title, right-aligned meta (live counts in accent). Inside: sidebar 172px (mono 10px section labels; selected item = `--s3` + `inset 2px 0 0 var(--accent)`), timeline blocks on `--s2`, the current block with an accent border + `inset 3px 0 0 accent`, a mono timer in accent, a command line at the bottom (`--s1`, accent prompt, blinking block caret). Put the mockup on an `--s1` stage, not on art.
 
-## App-window mockup (hero)
+## Panel header strip (`.cell-h`)
 
-- Outer "desktop": a wide frame (1060–1204px) with dark abstract art behind it (see *Ambient art*), radius 6, `overflow: hidden`, optional 30px taskbar strip at the bottom (`rgba(0,0,0,.55)`, clock text 11px).
-- Window: `.window` (`linear-gradient(rgba(38,38,38,.96), rgba(30,30,30,.96))`, radius 4, `--shadow-window`), ~1020×600 on desktop.
-- Title bar 36px: three 14px icon buttons at left (@.5), centered or left-aligned title 13/500, right-side model or status label 12px @.5.
-- Sidebar 240px: group labels 13/500 @.6 with a 14px folder icon; items 13/400 white, 32px tall, radius 2, selected `rgba(255,255,255,.1)`; date group headers 11px @.4.
-- Content: user message is a right-aligned bubble (`rgba(255,255,255,.05)`, radius 6, padding 6×12, 14px) with inline **mention tags** (`rgba(255,255,255,.1)`, radius 3, 12px, leading 12px icon). Assistant status lines are 14px @.4 with a tiny count badge. "Thinking…" is @.33.
-- Composer: 40px bar pinned 8px from the bottom, `#333` + subtle top-to-bottom gradient, radius 2, placeholder "Ask anything, @ tools, or / for commands…" @.4, leading `+` and trailing mic icon.
+34px, `--s1`, mono uppercase label left with an accent index (`data-n`), meta right. Use it on every panel, card, code block and modal: it's the signature detail.
 
-## Command palette
+## Inputs & choices
 
-- Width 430–640px, `.window` material, radius 6.
-- Search row 56px: 18px/350-weight input text, placeholder @.4, left icon, right "Action ⇥" hint with `.kbd`.
-- Section label 11px @.6 ("Suggestions", "Commands").
-- Rows 38px: 20px icon tile (radius 3), title 13/500 white + subtitle 13/400 @.5, right-aligned type label 12px @.5. Selected row `rgba(255,255,255,.1)`, radius 2–4.
-- Footer bar 40px, top hairline: left icon, right "Open Command ↵ | Actions Ctrl K" using `.kbd`.
-- The list fades at the bottom (`.fade-bottom`) when it's used as an illustration.
+`.inp`: 38px, `--bg`, 1px `--line-2`, radius 2; hover border `--tx-4`; focus border `--tx` + inset 1px ring (no glow). Error = accent border + accent help text. Checkbox/radio: 16px **squares**, checked = accent fill (radio = accent inner square). Switch: square track 38×22, square thumb, on = accent track. Segmented: `--line-2` frame, pressed = `--tx` fill with ink text. Range: 2px track, accent fill, 14×20 square thumb.
 
-## Kbd
+## Chips, badges, pills, status
 
-`.kbd`: 20×20 minimum, radius 3, inset 1px ring `rgba(255,255,255,.2)`, 11px @.6. Group keys with 4px gap: `Ctrl` `K`. Use ⌘ on macOS-facing copy and Ctrl on Windows-facing copy.
+Chip 28px outlined; pressed = accent fill. Badges are mono 10.5px uppercase: `New` = accent fill, `Beta` = outline, `Pro` = `--tx` fill. Status pills are mono with a 6px dot: done = `--tx` dot, in progress = accent dot, blocked = accent outline + hollow dot.
 
-## Section header
+## Alerts, toast, modal
 
-```html
-<div class="intro">
-  <span class="eyebrow">Quick AI</span>
-  <h2 class="h2">Ask anything, anytime, anywhere</h2>
-  <p class="lead">One or two short lines. Never three.</p>
-</div>
-```
+Alert: 1px `--line` border with a 3px left border (info `--tx-4`, ok `--tx`, warn accent); error = accent border + `--accent-wash` fill. Toast: `--s2`, 3px accent left border, the one place a soft shadow is allowed (`0 10px 30px rgba(0,0,0,.55)`), slides 8px in 120ms. Modal: `--s1`, header strip on `--bg`, `rgba(5,5,6,.82)` backdrop (no blur), mono stat row, footer with right-aligned actions.
 
-Two-column variant: left column (max 450px) holds eyebrow + H2 + lead + 2–3 sub-features (`.h3` 15px + `.small`) + a text link. Right column holds the mockup. Alternate sides between sections.
+## Table
 
-## Icon tile grid (integrations / models)
+Full-bleed in the frame. `th` = mono 11px uppercase on `--s1`; rows 14px with `--line` rules, hover `--s1`. Numbers in mono `--tx-2`. Inline bars are 6px flat rects (accent only for the winner). Foot bar in mono `--tx-3`.
 
-- 3×3 (or 5×5 with faded outer ring) of 80px tiles, gap 16px, radius 8px.
-- Tile: `rgba(49,49,49,.1)` + `--shadow-tile`; monochrome logo at 36px, `rgba(255,255,255,.6)`.
-- The **center** tile is the focal one: `--shadow-tile-focus` (red outer glow + red inner glow), logo pure white.
-- Fade the edges with a radial mask: `mask-image: radial-gradient(closest-side, #000 60%, transparent)`.
+## Stats
 
-## Small trust/feature cards (2×2)
+4 cells; numeral `600 clamp(48px,5.2vw,72px)` **grotesk** (not blackletter) with `-.045em` tracking and tabular figures; unit in a smaller `--tx-3` span.
 
-`.card` at radius 6, padding 20px, `.h3` 15px + `.small`. Equal-height rows, gap 16–20px. Follow with a centered text link ("Learn more about … →").
+## Tabs
 
-## Pricing
+Vertical list (4fr) beside a panel (8fr on `--s1`). Each tab: mono index + 20px/600 title + 14px line. Selected = `--s1` + `inset 3px 0 0 accent`, index in accent. Under 900px the list becomes a horizontal scroller with an accent underline.
 
-- Optional segmented toggle on top: pill container `rgba(255,255,255,.04)`, border `.06`, padding 4 (or a 62px tall dark-gradient toggle with radius 6 for a hero-style toggle). Discount badge: white pill, dark text, 11px/600 ("-20%").
-- 3 columns inside a `.panel` (radius 6, border `#2F3031`). The **middle** card is a `.panel-raised` that sticks out 10px above and below the row, padding 48×32.
-- Card: name 20/600, tagline 14/500 `#9C9C9D`, tier switcher (`.segmented`), price `64px/600` + unit `/ month` in mono 13px @.4, strikethrough old price `#6A6B6C`, then a full-width button (primary only in the featured card, secondary elsewhere).
-- Feature list: 14px rows with a 14px circle-check icon @.5, title 14/500 white, description 14/400 @.5, "New" `.badge-new` inline.
-- Enterprise strip below: a wide `.panel` split into a feature-list area and a right block with "Custom Pricing" 22/600 + a secondary button.
+## FAQ accordion
 
-## FAQ
+Grid 5fr/7fr. Rows: 40px mono index column, 17px/600 question, square plus/minus icon built from two 2px bars (minus turns accent when open). Answer indented to the text column, `--tx-2`, max 70ch.
 
-- Header: centered H2 at 20/500 + subtitle at 20/500 `#6A6B6C` directly below (no gap).
-- Column max 700px, rows separated by `1px solid var(--line)`, padding 20px 0.
-- Question 16/600 white; chevron 14px @.6 at right, rotates 180° over 180ms when open.
-- Answer 15/400 @.5, line-height 22px; links inside are `#78787C` with underline.
-- Use `<details>/<summary>` with `summary::-webkit-details-marker{display:none}`.
+## CTA
 
-## Ambient art & glows
-
-- **Hero backdrop:** dark, glossy, abstract shapes (diagonal glass shards, chrome ribbons) in near-black with a few red highlights. Without a 3D render, fake it with CSS: stacked `linear-gradient(115deg, transparent 40%, rgba(255,60,60,.55) 50%, transparent 60%)` strips on `#07080A`, blurred 1–2px, plus a `radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,.06), transparent)` sheen.
-- **Pre-footer glow:** 4–5 parallel diagonal red streaks centered above the footer divider, fading upward, about 400×120px. This is the page's sign-off.
-- **Focal glow:** `0 0 100px 20px rgba(255,73,57,.25)`. One per section at most.
+7fr giant H2 (`clamp(44px,6.4vw,96px)`) | 5fr form on `--s1` (46px input + button). Success state = accent-bordered box with a square accent check tile.
 
 ## Footer
 
-- Top border `1px solid var(--line)` full-bleed.
-- 6 columns (2 on mobile), column header 14/500 white, links 14/400 @.5 with 12px row gap, hover `#fff`, external links get a small `↗`.
-- Bottom row, separated by a hairline: "Subscribe to our newsletter." 14/500 + 14px @.5 description at left; `.input` (email) + `.btn-secondary` "Subscribe" at right, with 11px @.4 consent text below.
-
-## Inputs & forms
-
-`.input`: 42px, radius 4, `rgba(255,255,255,.05)` fill, border `.05` (hover `.08`), focus = `--focus-ring`. Labels 13/500 @.6, 6px above. Help text 12px @.4. A solid light input (`rgba(255,255,255,.9)` with dark text) works as a submit button inside a form row.
-
-## Badges & tags
-
-- "New": `.badge-new` (blue `#56C2FF`, 10/500).
-- Mention tag (inside chat): `rgba(255,255,255,.1)`, radius 3, 0×4 padding, 12px, leading app icon.
-- Count bubble: 14px circle, `rgba(255,255,255,.1)`, 10px @.6.
+Cells grid: brand column (52px wordmark + one line) and 4 link columns (mono 11px headers `--tx-4`, links 14px `--tx-2`). Foot bar below: mono 11.5px `--tx-4`, copyright left, status/legal right.
 
 ## Motion
 
-- Hover: color, background, and border over 150ms. Shadow over 200ms ease-in-out.
-- Press: `translateY(1px)` over 100ms.
-- Section reveal: `.reveal`, opacity plus 12px rise over 300ms ease-out, triggered by IntersectionObserver at 15%.
-- Demo mockups: type the prompt character by character (~35ms/char), then show status lines one at a time (400–700ms apart). Loop or swap when a chip is clicked.
-- Respect `prefers-reduced-motion` (tokens.css already does).
+110ms colour/background/border transitions. Press `translateY(1px)`. Functional motion only: a typed command, a live timer, a blinking caret, a toast sliding 8px. **No** scroll reveals, fades-in on load, parallax, floating, tilt or ambient loops.
